@@ -31,3 +31,13 @@ best/worst technical lists in MUSE-01 report, privacy/rights scan.
 ## Best / worst models (technical, MUSE-01 deep analysis)
 See FINAL_REPORT_MUSE-01.md best/worst 10 with red flags and reasons.
 Technical rank never overrides pronunciation/transitions verification.
+
+## Update after owner order 2026-12-22 (re-aggregation)
+- Repo re-checked: contributions/ contains only MUSE-01 and MUSE-03.
+  Root has 32 entries; MUSE-01 dir 26 entries; MUSE-03 dir 14 files.
+- MUSE-02 and MUSE-04: still NOT_RECEIVED on GitHub at check time.
+  Their revised uploads are pending per owner order; aggregation will be
+  re-run when they land. Cross-account dedupe remains UNKNOWN until
+  fingerprint indexes from 02/03/04 are in the repo.
+- Local-only (never uploaded): full REELS_INDEX with paths, analysis
+  checkpoints, contact sheets, original videos.

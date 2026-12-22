@@ -154,5 +154,24 @@
   "probe_all_wall": "3m49s for 1823",
   "render_time": "UNKNOWN per reel (not logged historically)"
  },
- "privacy": "public subset excludes local paths, unpublished frames/videos, secrets; scan clean"
+ "privacy": "public subset excludes local paths, unpublished frames/videos, secrets; scan clean",
+ "local_vs_github_verified_2026_12_22": {
+  "repo_root_entries": 32,
+  "MUSE-01_github_entries": 26,
+  "MUSE-03_github_files": 14,
+  "MUSE-02_github": "absent",
+  "MUSE-04_github": "absent",
+  "local_only_not_uploaded": [
+   "REELS_INDEX.json/csv (local paths)",
+   "analysis/ (checkpoint, all_videos, technical_all)",
+   "contact_sheets/ (unpublished frames)",
+   "original videos (never)"
+  ],
+  "pending_per_owner_order": {
+   "MUSE-02": "upload revised contribution: Astra fixes, infographic, motion, camera, physics, tests",
+   "MUSE-03": "add final updates, fingerprint indexes, error dictionary, pronunciation test bank, rights matrix, alternatives plan, sync tests",
+   "MUSE-04": "upload revised contribution: 100-hook bank, scenario/retention analysis, infographic, test plans",
+   "MUSE-01": "re-aggregate after 02/03/04 land; cross-account SHA-256 dedupe then computable"
+  }
+ }
 }
