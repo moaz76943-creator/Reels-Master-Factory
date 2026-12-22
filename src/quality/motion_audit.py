@@ -167,6 +167,10 @@ def analyze_frames(
     max_static_run_s: float = 0.50,
     max_loop_mae: float = 18.0,
     require_loop: bool = False,
+    hero_diff_px: int = 24,
+    min_hero_excess: float = 0.008,
+    max_hero_static_ratio: float = 0.15,
+    max_hero_static_run_s: float = 1.00,
 ) -> dict:
     """Analyze grayscale frame array (N, H, W) uint8. Pure function (testable)."""
     n, h, w = frames.shape
@@ -174,18 +178,26 @@ def analyze_frames(
         return {"verdict": "FAIL_MOTION_AUDIT", "problems": ["fewer than 2 sampled frames"], "samples": 0}
 
     cap_y0, cap_y1 = int(h * CAP_Y0_FRAC), int(h * CAP_Y1_FRAC)
+    hero_y0, hero_y1 = int(h * 0.22), int(h * 0.64)
+    hero_x0, hero_x1 = int(w * 0.08), int(w * 0.92)
+    bg_y0, bg_y1 = int(h * 0.85), int(h * 0.98)
+
     mask = np.ones((h, w), dtype=np.float32)
     mask[cap_y0:cap_y1, :] = 0.0
     mask_sum = float(mask.sum())
 
     masked_vals, cap_vals, shifts, pan_ratios, zoom_ratios = [], [], [], [], []
+    hero_strong_vals, bg_strong_vals, hero_excess_vals = [], [], []
     max_run_steps = 0
     cur_run = 0
+    max_hero_run_steps = 0
+    cur_hero_run = 0
     step_s = 1.0 / fps
 
     for i in range(1, n):
         prev, curr = frames[i - 1], frames[i]
-        diff = np.abs(curr.astype(np.float32) - prev.astype(np.float32)) / 255.0
+        abs_diff_u8 = np.abs(curr.astype(np.int16) - prev.astype(np.int16))
+        diff = abs_diff_u8.astype(np.float32) / 255.0
         masked = float((diff * mask).sum() / mask_sum)
         cap_m = float(diff[cap_y0:cap_y1, :].mean())
         masked_vals.append(masked)
@@ -195,6 +207,20 @@ def analyze_frames(
             max_run_steps = max(max_run_steps, cur_run)
         else:
             cur_run = 0
+
+        # Anti-cheat Hero vs Background strong pixel change (delta >= 24/255).
+        if h >= 200:
+            h_strong = float((abs_diff_u8[hero_y0:hero_y1, hero_x0:hero_x1] >= hero_diff_px).mean())
+            b_strong = float((abs_diff_u8[bg_y0:bg_y1, :] >= hero_diff_px).mean())
+            excess = h_strong - b_strong
+            hero_strong_vals.append(h_strong)
+            bg_strong_vals.append(b_strong)
+            hero_excess_vals.append(excess)
+            if excess < min_hero_excess:
+                cur_hero_run += 1
+                max_hero_run_steps = max(max_hero_run_steps, cur_hero_run)
+            else:
+                cur_hero_run = 0
 
         # Sample shift & zoom test every 2nd step for speed while keeping high coverage.
         if i % 2 == 1:
@@ -216,6 +242,15 @@ def analyze_frames(
     cam_shift_med = float(np.median(s_arr))
     pan_residual_med = float(np.median(p_arr))
     zoom_residual_med = float(np.median(z_arr))
+
+    hero_strong_mean = float(np.mean(hero_strong_vals)) if hero_strong_vals else None
+    bg_strong_mean = float(np.mean(bg_strong_vals)) if bg_strong_vals else None
+    hero_excess_mean = float(np.mean(hero_excess_vals)) if hero_excess_vals else None
+    hero_static_ratio = (
+        float((np.array(hero_excess_vals, dtype=np.float32) < min_hero_excess).mean())
+        if hero_excess_vals else None
+    )
+    max_hero_static_run = round(max_hero_run_steps * step_s, 3) if hero_excess_vals else None
 
     # True pan-only fake: large global shift AND shifting frame back cancels >65% of diff.
     shift_suspect = (cam_shift_med > 0.012) and (pan_residual_med < 0.35)
@@ -252,6 +287,17 @@ def analyze_frames(
             f"zoom_only_suspect (camera_shift_median={cam_shift_med:.4f}, "
             f"zoom_residual_ratio={zoom_residual_med:.3f})"
         )
+    if hero_static_ratio is not None and not zoom_only_suspect:
+        if hero_static_ratio > max_hero_static_ratio:
+            problems.append(
+                f"hero_static_ratio {hero_static_ratio:.3f} > {max_hero_static_ratio:.2f} "
+                f"(background motion masking static hero! excess_mean={hero_excess_mean:.4f})"
+            )
+        if max_hero_static_run is not None and max_hero_static_run > max_hero_static_run_s:
+            problems.append(
+                f"hero static run {max_hero_static_run:.2f}s > {max_hero_static_run_s:.2f}s "
+                f"(delta>={hero_diff_px} excess<{min_hero_excess:.3f})"
+            )
     if require_loop and loop_mae > max_loop_mae:
         problems.append(
             f"loop_match_mae {loop_mae:.2f} > {max_loop_mae:.2f} (start/end frame mismatch)"
@@ -265,6 +311,11 @@ def analyze_frames(
         "max_static_run_s": max_static_run,
         "caption_motion_mean": round(float(c_arr.mean()), 4),
         "frozen_behind_caption_ratio": round(frozen_behind_cap, 3),
+        "hero_strong_px_mean": round(hero_strong_mean, 4) if hero_strong_mean is not None else None,
+        "bg_strong_px_mean": round(bg_strong_mean, 4) if bg_strong_mean is not None else None,
+        "hero_excess_px_mean": round(hero_excess_mean, 4) if hero_excess_mean is not None else None,
+        "hero_static_ratio": round(hero_static_ratio, 3) if hero_static_ratio is not None else None,
+        "max_hero_static_run_s": max_hero_static_run,
         "camera_shift_median": round(cam_shift_med, 4),
         "zoom_residual_ratio_median": round(zoom_residual_med, 3),
         "zoom_only_suspect": zoom_only_suspect,

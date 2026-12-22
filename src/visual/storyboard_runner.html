@@ -30,13 +30,33 @@
     let CUES = [];
 
     window.initScene = async function (timingUrl, cuesUrl) {
+      // Force-load CairoLocal weights with Arabic glyphs BEFORE Frame 0 (Canvas2D does not trigger @font-face before draw).
+      await Promise.all([
+        document.fonts.load('800 52px "CairoLocal"', 'مقلاة أبرد تأثير لايدنفروست 120°'),
+        document.fonts.load('700 32px "CairoLocal"', 'توصيل مباشر عازل حراري 0.1 ملم'),
+      ]);
       await document.fonts.ready;
+      const loadedFaces = [...document.fonts]
+        .filter(f => f.family.includes("CairoLocal"))
+        .map(f => ({ family: f.family, weight: f.weight, status: f.status }));
+      const fontLoaded = loadedFaces.some(f => f.status === "loaded");
+
+      // Measure width divergence vs system Noto Sans Arabic to prove CairoLocal renders on Canvas2D.
+      const probeText = "تأثير لايدنفروست — مقلاة أبرد";
+      ctx.font = '800 52px "CairoLocal"';
+      const cairoWidthPx = Number(ctx.measureText(probeText).width.toFixed(2));
+      ctx.font = '800 52px "Noto Sans Arabic"';
+      const notoWidthPx = Number(ctx.measureText(probeText).width.toFixed(2));
+
       const [tRes, cRes] = await Promise.all([fetch(timingUrl), fetch(cuesUrl)]);
       TIMING = await tRes.json();
       const cRaw = await cRes.json();
       CUES = Array.isArray(cRaw) ? cRaw : (cRaw.cues || []);
       return {
-        fontLoaded: [...document.fonts].some(f => f.family.includes("CairoLocal") && f.status === "loaded"),
+        fontLoaded,
+        loadedFaces,
+        cairoWidthPx,
+        notoWidthPx,
         totalDurationS: TIMING.total_duration_s,
         cueCount: CUES.length,
       };

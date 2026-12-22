@@ -44,12 +44,17 @@
   ],
   "script_sources": [
     {
-      "title": "Bernardin & Mudawar (1999), Journal of Heat Transfer 121(4), 894-903",
+      "title": "The Leidenfrost Point: Experimental Study and Assessment of Existing Models (Bernardin & Mudawar, 1999)",
       "doi": "10.1115/1.2826080"
     },
     {
-      "title": "Gottfried, Lee & Bell (1966), Int. J. Heat Mass Transfer 9, 1167-1187",
-      "reference": "Film boiling of small liquid droplets on heated metal surfaces"
+      "title": "The Leidenfrost Phenomenon: Film Boiling of Liquid Droplets on a Flat Plate (Gottfried, Lee & Bell, 1966)",
+      "doi": "10.1016/0017-9310(66)90112-8"
+    },
+    {
+      "title": "Leidenfrost drops (Biance, Clanet & Quéré, 2003) / Leidenfrost Dynamics (Quéré, 2013)",
+      "doi": "10.1063/1.1572161 ; 10.1146/annurev-fluid-011212-140709",
+      "caveat": "Exact droplet lifetime (3s vs 60s) depends on drop volume (~2-3 mm), surface finish, and thermal history; commercial audio remains BLOCKED."
     }
   ]
 }

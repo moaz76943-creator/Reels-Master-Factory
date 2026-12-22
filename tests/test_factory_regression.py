@@ -150,17 +150,38 @@ class MotionAuditRegressionTests(unittest.TestCase):
         n = 24
         for i in range(n):
             fr = bg.copy()
-            # Cyclic internal object motion returning precisely to start pose!
+            # Cyclic internal object motion inside Hero ROI (y 22-64%, x 8-92%) returning to start!
             ph = 2 * np.pi * i / (n - 1)
             cx = int(135 + 65 * np.sin(ph))
-            cy = int(180 + 55 * np.cos(ph))
+            cy = int(205 + 48 * np.cos(ph))
             fr[cy - 28:cy + 28, cx - 28:cx + 28] = 220
             cx2 = int(135 - 50 * np.sin(ph * 2))
-            fr[60:95, cx2 - 25:cx2 + 25] = 170
+            fr[120:155, cx2 - 25:cx2 + 25] = 170
             frames.append(fr)
         r = motion_audit.analyze_frames(np.stack(frames), fps=4.0, require_loop=True)
         self.assertEqual(r["verdict"], "PASS_MOTION", r)
         self.assertLess(r["loop_match_mae"], 1.0)
+        self.assertEqual(r["hero_static_ratio"], 0.0, r)
+
+    def test_background_waves_and_particles_over_static_hero_fails(self):
+        yy, xx = np.mgrid[0:480, 0:270]
+        frames = []
+        for i in range(20):
+            # Strong moving background wave + scrolling dots covering the whole frame.
+            wave = (np.sin((yy + i * 18) * 0.08) * 28 + 38).astype(np.uint8)
+            fr = wave.copy()
+            for p in range(16):
+                px = (p * 17 + i * 9) % 260
+                py = (p * 37 + i * 21) % 470
+                fr[py:py + 6, px:px + 6] = 180
+            # Completely STATIC foreground hero card inside Hero ROI (y 22-64%, x 8-92%).
+            fr[125:285, 35:235] = 45
+            fr[155:255, 65:205] = 190
+            frames.append(fr)
+        r = motion_audit.analyze_frames(np.stack(frames), fps=4.0)
+        self.assertGreater(r["masked_motion_mean"], 0.012, r)
+        self.assertEqual(r["verdict"], "FAIL_MOTION_AUDIT", r)
+        self.assertGreater(r["hero_static_ratio"], 0.8, r)
 
 
 class ArabicAndScriptRegressionTests(unittest.TestCase):

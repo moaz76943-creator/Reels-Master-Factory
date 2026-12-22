@@ -15,12 +15,16 @@
   },
   "sources": [
     {
-      "title": "Boiling-Curve and Leidenfrost Point on Stainless Steel (Bernardin & Mudawar, 1999)",
-      "citation": "Journal of Heat Transfer, Vol. 121, Issue 4, pp. 894-903 (DOI: 10.1115/1.2826080) — Leidenfrost point on polished stainless steel ~193°C (range 190-210°C)."
+      "title": "The Leidenfrost Point: Experimental Study and Assessment of Existing Models (Bernardin & Mudawar, 1999)",
+      "citation": "ASME Journal of Heat Transfer, Vol. 121, Issue 4, pp. 894-903 (DOI: 10.1115/1.2826080) — Leidenfrost point on smooth stainless steel ~193°C (typically ~190-210°C depending on finish and thermal history)."
     },
     {
-      "title": "Film Boiling of Small Liquid Droplets (Gottfried, Lee & Bell, 1966)",
-      "citation": "Int. J. Heat Mass Transfer, Vol. 9, pp. 1167-1187 — insulating vapor film (~0.1 mm order); thermal conductivity of water (~0.60-0.68 W/m·K) vs water vapor (~0.025 W/m·K) yields ~24x slower conductive heat transfer."
+      "title": "The Leidenfrost Phenomenon: Film Boiling of Liquid Droplets on a Flat Plate (Gottfried, Lee & Bell, 1966)",
+      "citation": "Int. J. Heat Mass Transfer, Vol. 9, Issue 11, pp. 1167-1187 (DOI: 10.1016/0017-9310(66)90112-8) — film boiling lifetime peak; conductive heat transfer across water (~0.60-0.68 W/m·K) vs vapor (~0.025 W/m·K) ~24x slower."
+    },
+    {
+      "title": "Leidenfrost drops (Biance, Clanet & Quéré, 2003) & Leidenfrost Dynamics (Quéré, 2013)",
+      "citation": "Phys. Fluids 15(6):1632-1637 (DOI: 10.1063/1.1572161) and Annu. Rev. Fluid Mech. 45:197-215 (DOI: 10.1146/annurev-fluid-011212-140709) — vapor film thickness order ~100 µm (0.1 mm). Caveat: exact lifetime (3s vs 60s) depends on droplet size (~2-3 mm water drop), surface roughness, and thermal history."
     }
   ],
   "hooks_compared": [
