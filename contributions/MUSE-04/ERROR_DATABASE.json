@@ -1,0 +1,196 @@
+{
+ "account_id": "MUSE-04",
+ "basis": "unique sha256 only, analyzer v1.2.0 gates",
+ "errors": [
+  {
+   "error_id": "MUSE04-E001",
+   "flag": "duration_below_cultural_min_25s",
+   "unique_videos_affected": 579,
+   "pct_of_unique": 63.8,
+   "example_video_ids": [
+    "MUSE-04-R0001-V01",
+    "MUSE-04-R0002-V01",
+    "MUSE-04-R0003-V01",
+    "MUSE-04-R0004-V01",
+    "MUSE-04-R0005-V01",
+    "MUSE-04-R0015-V01",
+    "MUSE-04-R0016-V01",
+    "MUSE-04-R0017-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E002",
+   "flag": "not_1080x1920",
+   "unique_videos_affected": 554,
+   "pct_of_unique": 61.1,
+   "example_video_ids": [
+    "MUSE-04-R0003-V01",
+    "MUSE-04-R0005-V01",
+    "MUSE-04-R0006-V01",
+    "MUSE-04-R0009-V01",
+    "MUSE-04-R0010-V01",
+    "MUSE-04-R0011-V01",
+    "MUSE-04-R0012-V01",
+    "MUSE-04-R0013-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E003",
+   "flag": "no_audio_stream",
+   "unique_videos_affected": 516,
+   "pct_of_unique": 56.9,
+   "example_video_ids": [
+    "MUSE-04-R0003-V01",
+    "MUSE-04-R0004-V01",
+    "MUSE-04-R0007-V01",
+    "MUSE-04-R0007-V03",
+    "MUSE-04-R0010-V01",
+    "MUSE-04-R0011-V01",
+    "MUSE-04-R0012-V01",
+    "MUSE-04-R0013-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E004",
+   "flag": "dead_hook_window_first_3s",
+   "unique_videos_affected": 147,
+   "pct_of_unique": 16.2,
+   "example_video_ids": [
+    "MUSE-04-R0006-V01",
+    "MUSE-04-R0009-V01",
+    "MUSE-04-R0010-V01",
+    "MUSE-04-R0011-V01",
+    "MUSE-04-R0012-V01",
+    "MUSE-04-R0013-V01",
+    "MUSE-04-R0015-V01",
+    "MUSE-04-R0017-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E005",
+   "flag": "not_30fps",
+   "unique_videos_affected": 100,
+   "pct_of_unique": 11.0,
+   "example_video_ids": [
+    "MUSE-04-R0015-V01",
+    "MUSE-04-R0019-V01",
+    "MUSE-04-R0041-V01",
+    "MUSE-04-R0042-V01",
+    "MUSE-04-R0047-V01",
+    "MUSE-04-R0048-V01",
+    "MUSE-04-R0054-V01",
+    "MUSE-04-R0059-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E006",
+   "flag": "slideshow_risk_still_ratio_ge_0.5",
+   "unique_videos_affected": 40,
+   "pct_of_unique": 4.4,
+   "example_video_ids": [
+    "MUSE-04-R0015-V01",
+    "MUSE-04-R0019-V01",
+    "MUSE-04-R0042-V01",
+    "MUSE-04-R0081-V01",
+    "MUSE-04-R0097-V02",
+    "MUSE-04-R0103-V01",
+    "MUSE-04-R0104-V01",
+    "MUSE-04-R0106-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E007",
+   "flag": "duration_above_58s",
+   "unique_videos_affected": 33,
+   "pct_of_unique": 3.6,
+   "example_video_ids": [
+    "MUSE-04-R0057-V01",
+    "MUSE-04-R0063-V01",
+    "MUSE-04-R0064-V01",
+    "MUSE-04-R0065-V01",
+    "MUSE-04-R0066-V01",
+    "MUSE-04-R0067-V01",
+    "MUSE-04-R0069-V01",
+    "MUSE-04-R0072-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E008",
+   "flag": "still_gap_ge_3s",
+   "unique_videos_affected": 32,
+   "pct_of_unique": 3.5,
+   "example_video_ids": [
+    "MUSE-04-R0015-V01",
+    "MUSE-04-R0091-V01",
+    "MUSE-04-R0092-V01",
+    "MUSE-04-R0159-V01",
+    "MUSE-04-R0160-V01",
+    "MUSE-04-R0160-V02",
+    "MUSE-04-R0187-V01",
+    "MUSE-04-R0240-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E009",
+   "flag": "head_silence_ge_0.5s",
+   "unique_videos_affected": 27,
+   "pct_of_unique": 3.0,
+   "example_video_ids": [
+    "MUSE-04-R0047-V01",
+    "MUSE-04-R0053-V01",
+    "MUSE-04-R0057-V01",
+    "MUSE-04-R0065-V01",
+    "MUSE-04-R0066-V01",
+    "MUSE-04-R0112-V01",
+    "MUSE-04-R0143-V01",
+    "MUSE-04-R0189-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E010",
+   "flag": "audio_clipping_risk",
+   "unique_videos_affected": 20,
+   "pct_of_unique": 2.2,
+   "example_video_ids": [
+    "MUSE-04-R0049-V01",
+    "MUSE-04-R0087-V01",
+    "MUSE-04-R0099-V01",
+    "MUSE-04-R0103-V01",
+    "MUSE-04-R0150-V01",
+    "MUSE-04-R0160-V02",
+    "MUSE-04-R0228-V01",
+    "MUSE-04-R0246-V03"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E011",
+   "flag": "black_frames_gt_2pct",
+   "unique_videos_affected": 8,
+   "pct_of_unique": 0.9,
+   "example_video_ids": [
+    "MUSE-04-R0114-V01",
+    "MUSE-04-R0470-V01",
+    "MUSE-04-R0484-V01",
+    "MUSE-04-R0485-V01",
+    "MUSE-04-R0527-V01",
+    "MUSE-04-R0531-V01",
+    "MUSE-04-R0532-V01",
+    "MUSE-04-R0533-V01"
+   ]
+  },
+  {
+   "error_id": "MUSE04-E012",
+   "flag": "av_duration_diff_gt_0.05s",
+   "unique_videos_affected": 6,
+   "pct_of_unique": 0.7,
+   "example_video_ids": [
+    "MUSE-04-R0041-V01",
+    "MUSE-04-R0182-V01",
+    "MUSE-04-R0237-V01",
+    "MUSE-04-R0238-V01",
+    "MUSE-04-R0246-V09",
+    "MUSE-04-R0651-V01"
+   ]
+  }
+ ]
+}
