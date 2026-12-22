@@ -10,3 +10,6 @@
 | C6 | File management: MUSE-03 88% partial renders; MUSE-01 310/1823 no-audio, tests mixed with finals | Both | Agree: status labels + final/draft/intermediate separation mandatory. |
 | C7 | MUSE-02 (motion) and MUSE-04 (hooks) contributions absent from repo | Repo listing 2026-12-22 | NOT_RECEIVED. Aggregation incomplete; do not declare final handover complete. |
 | C8 | Scheduling priority | Owner 2026-12-22 | Best-first, never oldest-first; verified natural pronunciation + correct transitions; cultural >25s, preferably 30-40s. Overrides any oldest-first queue. |
+| C9 | All four contributions now on GitHub (02: 32 entries, 03: 22 files, 04: 37 entries 6/6) | Repo listing 2026-12-22 | Aggregation closed; earlier NOT_RECEIVED entries superseded. |
+| C10 | Cross-account duplicates: 01 vs 04 = 0 overlap; 02/03 hashes privacy-excluded | SHA-256 comparison 1823 vs 907 | UNKNOWN for 02/03 by privacy design, not missing work. |
+| C11 | Voice blocker agreed by all: no owner-approved rights-clean voice | 01/02/03/04 summaries | Top factory blocker; Hamed candidate blocked on rights. |

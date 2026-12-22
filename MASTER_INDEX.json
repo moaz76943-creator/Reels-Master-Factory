@@ -74,49 +74,33 @@
    "index_present": true
   },
   "MUSE-02": {
-   "status": "NOT_RECEIVED",
-   "files": [],
-   "note": "no contributions/MUSE-02 in repo as of check; motion/camera specialty pending"
+   "status": "RECEIVED_AND_VERIFIED",
+   "github_entries": 32,
+   "videos_discovered": 5544,
+   "unique_contents": 5215,
+   "groups_versions": 5389,
+   "probe_all": 5213,
+   "deep_analyzed": 642,
+   "note": "motion/camera/physics/infographic/tests present; hashes local, cross dedupe UNKNOWN"
   },
   "MUSE-03": {
-   "status": "RECEIVED_PARTIAL_INDEXES_MISSING",
-   "files": [
-    "contributions/MUSE-03/ANTIGRAVITY_ADVICE.md",
-    "contributions/MUSE-03/ENVIRONMENT.md",
-    "contributions/MUSE-03/FAILED_EXPERIMENTS.md",
-    "contributions/MUSE-03/IDENTITY.md",
-    "contributions/MUSE-03/OWNER_FEEDBACK.md",
-    "contributions/MUSE-03/RECOMMENDATIONS.md",
-    "contributions/MUSE-03/REPRODUCE.md",
-    "contributions/MUSE-03/ROOT_CAUSES.md",
-    "contributions/MUSE-03/START_HERE.md",
-    "contributions/MUSE-03/SUCCESSFUL_EXPERIMENTS.md",
-    "contributions/MUSE-03/SUMMARY.md",
-    "contributions/MUSE-03/TOOLS_BENCHMARKS.csv",
-    "contributions/MUSE-03/TOOLS_REGISTRY.json",
-    "contributions/MUSE-03/UNRESOLVED_PROBLEMS.md"
-   ],
+   "status": "RECEIVED_AND_VERIFIED",
+   "github_files": 22,
    "videos_discovered": 6594,
    "unique_contents": 5963,
    "probe_all": 6592,
    "audio_analyzed": 433,
-   "visual_analyzed": 120,
-   "index_present": false,
-   "missing_from_repo": [
-    "REELS_INDEX.json/csv",
-    "QUALITY_SCORES.csv",
-    "ERROR_DATABASE.json",
-    "MANIFEST.json",
-    "scripts/",
-    "tests/",
-    "contact_sheets (local only, correct)"
-   ],
-   "note": "counts from MUSE-03 SUMMARY.md; hashes not in repo, cross-account dedupe vs MUSE-03 = UNKNOWN"
+   "visual_analyzed": 779,
+   "note": "fingerprint index sanitized; raw hashes local-only by privacy design; error dictionary, pronunciation bank, license matrix, sync tests present"
   },
   "MUSE-04": {
-   "status": "NOT_RECEIVED",
-   "files": [],
-   "note": "no contributions/MUSE-04 in repo as of check; hooks/retention specialty pending"
+   "status": "RECEIVED_AND_VERIFIED",
+   "github_entries": 37,
+   "videos_discovered": 966,
+   "unique_contents": 907,
+   "groups_versions": 720,
+   "probe_all": 907,
+   "note": "100-hook bank, retention, infographic, AB plan present; batch 6/6 complete"
   }
  },
  "muse01_classification_heuristic": {
@@ -173,5 +157,30 @@
    "MUSE-04": "upload revised contribution: 100-hook bank, scenario/retention analysis, infographic, test plans",
    "MUSE-01": "re-aggregate after 02/03/04 land; cross-account SHA-256 dedupe then computable"
   }
- }
+ },
+ "aggregation_status": "CLOSED_WITH_DOCUMENTED_GAPS",
+ "cross_account_duplicates": {
+  "MUSE-01_vs_MUSE-04": "0 overlapping SHA-256 (1823 vs 907 hashes compared)",
+  "MUSE-02_MUSE-03": "UNKNOWN - raw hashes privacy-excluded from public repo, held locally by each account/owner",
+  "within_account": {
+   "MUSE-01": 85,
+   "MUSE-02": 329,
+   "MUSE-03": 631,
+   "MUSE-04": 59
+  }
+ },
+ "privacy_excluded_not_missing": [
+  "original videos (all accounts)",
+  "raw fingerprint indexes with local paths (MUSE-02/03)",
+  "contact sheets of unpublished reels",
+  "analysis checkpoints with local paths",
+  "secrets/credentials/account data"
+ ],
+ "real_remaining_gaps": [
+  "no owner-approved rights-clean Arabic male voice (top blocker, all accounts agree)",
+  "audience metrics UNKNOWN everywhere; no spread success proven",
+  "pronunciation per reel UNKNOWN without human listening",
+  "cross-account dedupe for MUSE-02/03 hashes UNKNOWN (privacy-excluded)",
+  "render time per reel UNKNOWN historically"
+ ]
 }

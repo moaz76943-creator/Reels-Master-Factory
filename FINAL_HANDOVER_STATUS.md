@@ -1,43 +1,39 @@
-# FINAL_HANDOVER_STATUS — MUSE-01 aggregation (2026-12-22)
+# FINAL_HANDOVER_STATUS — closed aggregation (2026-12-22)
 
-Astra review: 78/100, CHANGES_REQUIRED. This aggregation answers it;
-handover is **NOT complete** until MUSE-02 and MUSE-04 arrive and
-MUSE-03 indexes are in the repo.
+All four contributions verified present on GitHub. Aggregation CLOSED
+with documented gaps below; nothing invented, nothing hidden.
 
-## Verified in repo
-- MUSE-01: 54 files local package; public subset in repo.
-  1,908 discovered / 1,823 unique / 1,514 groups; probe 1,823;
-  deep analyzed 1823; red-flagged 930.
-- MUSE-03: 14 files in repo, privacy scan clean. 6,594 discovered /
-  5,963 unique per its SUMMARY; indexes/scores/error DB NOT in repo.
-- MUSE-02: NOT_RECEIVED. MUSE-04: NOT_RECEIVED.
+## Verified contributions
+- MUSE-01 (engineering/automation/tests): 26 entries. 1,908 files /
+  1,823 unique / 1,514 groups; probe+deep analysis all 1,823; 930 flagged.
+- MUSE-02 (motion/camera/physics/infographic): 32 entries. 5,544 files /
+  5,215 unique; probe 5,213; motion/audio 642; finals median 25.2s.
+- MUSE-03 (Arabic voice/pronunciation): 22 files. 6,594 files / 5,963
+  unique; probe 6,592; audio 433; visual 779; error dictionary,
+  pronunciation test bank, license matrix, sync tests present.
+- MUSE-04 (hooks/retention/scenario): 37 entries, batch 6/6 complete.
+  966 files / 907 unique / 720 groups; probe 907; 100-hook bank present.
 
-## Done in this aggregation
-Master index, cross-account duplicate file (MUSE-01 internal + UNKNOWN
-cross-account), conflicts register, root-cause matrix, regression tests,
-Antigravity short reading path, cultural/educational rule separation,
-infographic/motion section, resource usage, measurement definitions,
-best/worst technical lists in MUSE-01 report, privacy/rights scan.
+## Duplicates
+- Within account: MUSE-01 85, MUSE-02 329, MUSE-03 631, MUSE-04 59.
+- MUSE-01 vs MUSE-04: 0 overlapping SHA-256 (1,823 vs 907 compared).
+- MUSE-02/03 raw hashes: privacy-excluded from public repo (local only),
+  so cross-account dedupe there is UNKNOWN, not missing work.
 
-## Blocked / missing with evidence
-- MUSE-02/MUSE-04: absent from repo contributions/ listing.
-- MUSE-03 hashes/index: absent, so cross-account SHA-256 dedupe UNKNOWN.
-- Pronunciation per video: UNKNOWN without human listening; ASR is a filter.
-- Platform metrics: UNKNOWN; no spread success claimed.
-- Rights: Hamed voice commercial rights unproven; unknown-rights assets
-  must not be uploaded/published.
-- Render time per reel: UNKNOWN (not logged historically).
+## Privacy-excluded (by design, not missing)
+Original videos, raw fingerprint indexes with local paths, contact sheets
+of unpublished reels, analysis checkpoints, secrets/account data.
 
-## Best / worst models (technical, MUSE-01 deep analysis)
-See FINAL_REPORT_MUSE-01.md best/worst 10 with red flags and reasons.
-Technical rank never overrides pronunciation/transitions verification.
+## Real remaining gaps
+1. No owner-approved rights-clean Arabic male voice — top blocker.
+2. Audience metrics UNKNOWN everywhere; scores never proved spread.
+3. Pronunciation per reel UNKNOWN without human listening.
+4. Cross-account dedupe for MUSE-02/03 hashes UNKNOWN (privacy design).
+5. Historical render time per reel UNKNOWN.
 
-## Update after owner order 2026-12-22 (re-aggregation)
-- Repo re-checked: contributions/ contains only MUSE-01 and MUSE-03.
-  Root has 32 entries; MUSE-01 dir 26 entries; MUSE-03 dir 14 files.
-- MUSE-02 and MUSE-04: still NOT_RECEIVED on GitHub at check time.
-  Their revised uploads are pending per owner order; aggregation will be
-  re-run when they land. Cross-account dedupe remains UNKNOWN until
-  fingerprint indexes from 02/03/04 are in the repo.
-- Local-only (never uploaded): full REELS_INDEX with paths, analysis
-  checkpoints, contact sheets, original videos.
+## Antigravity receiving instructions
+Start at ANTIGRAVITY_START_HERE.md, then this file, MASTER_INDEX.json,
+CONFLICTS.md, ROOT_CAUSES_MASTER.md, REGRESSION_TESTS.md. Do not read
+thousands of files. Respect owner red lines and best-first scheduling:
+verified natural pronunciation + correct transitions + highest rating;
+cultural >25s preferably 30-40s; zero paid; male voice; no music.
