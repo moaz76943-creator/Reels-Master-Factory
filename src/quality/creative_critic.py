@@ -61,7 +61,7 @@ def _block_corr(a: np.ndarray, b: np.ndarray) -> float:
     return float(np.dot(fa, fb) / (na * nb))
 
 
-def analyze_frames_rgb(frames_rgb: np.ndarray, fps: float = 2.0) -> dict:
+def analyze_frames_rgb(frames_rgb: np.ndarray, fps: float = 2.0, timing_beats: list[dict] | None = None) -> dict:
     """Pure, testable deterministic creative critic over (N, H, W, 3) uint8 RGB frames."""
     n, h, w, _ = frames_rgb.shape
     gray = _luma(frames_rgb)
@@ -160,7 +160,47 @@ def analyze_frames_rgb(frames_rgb: np.ndarray, fps: float = 2.0) -> dict:
     if first_sec_delta < 0.012:
         flags.append(f"WEAK_HOOK_MOTION: first 1.5s hero delta {first_sec_delta:.4f} (< 0.012)")
 
-    return {
+    # 6. Optional beat-to-visual transition sync guard.
+    beat_sync: dict | None = None
+    if timing_beats and len(timing_beats) >= 2:
+        details = []
+        desynced: list[str] = []
+        offsets: list[float] = []
+        synced_count = 0
+        for b in timing_beats[1:]:
+            bid = str(b.get("id", "beat"))
+            ts = float(b.get("start_s", b.get("target_start_s", 0.0)))
+            near_cut = min((abs(ct - ts) for ct in cut_times_s), default=None)
+            local_corrs = [
+                min(_block_corr(l_desc[i - 1], l_desc[i + 1]), _block_corr(e_desc[i - 1], e_desc[i + 1]))
+                for i in range(1, n - 1)
+                if abs(i / fps - ts) <= 0.85
+            ]
+            min_local_corr = min(local_corrs, default=1.0)
+            synced = (near_cut is not None and near_cut <= 0.85) or (min_local_corr < 0.84)
+            if synced:
+                synced_count += 1
+            else:
+                desynced.append(bid)
+                flags.append(f"BEAT_VISUAL_DESYNC: beat '{bid}' at {ts:.2f}s has no visual transition within ±0.85s")
+            if near_cut is not None:
+                offsets.append(round(near_cut, 3))
+            details.append({
+                "id": bid,
+                "start_s": round(ts, 3),
+                "nearest_cut_offset_s": round(near_cut, 3) if near_cut is not None else None,
+                "min_local_corr": round(min_local_corr, 3),
+                "synced": synced,
+            })
+        beat_sync = {
+            "beats_checked": len(timing_beats) - 1,
+            "synced_beats": synced_count,
+            "desynced_beats": desynced,
+            "max_offset_s": round(max(offsets), 3) if offsets else None,
+            "details": details,
+        }
+
+    out = {
         "duration_s": round(n / fps, 2),
         "samples": n,
         "fps_sampled": fps,
@@ -178,11 +218,14 @@ def analyze_frames_rgb(frames_rgb: np.ndarray, fps: float = 2.0) -> dict:
         "note": "Heuristics catch known failure modes only; they NEVER prove creative mastery or virality.",
         "audience_metrics": "UNKNOWN",
     }
+    if beat_sync is not None:
+        out["beat_sync"] = beat_sync
+    return out
 
 
-def analyze_video(video_path: str, fps: float = 2.0) -> dict:
+def analyze_video(video_path: str, fps: float = 2.0, timing_beats: list[dict] | None = None) -> dict:
     frames = _extract_frames_rgb(video_path, fps=fps, width=180, height=320)
-    res = analyze_frames_rgb(frames, fps=fps)
+    res = analyze_frames_rgb(frames, fps=fps, timing_beats=timing_beats)
     res["video"] = str(video_path)
     return res
 
@@ -238,8 +281,14 @@ def format_markdown(report: dict, diff: dict | None = None) -> str:
         f"| Transition ghost spikes | `{len(report['transition_ghost_spikes_s'])}` ({report['transition_ghost_spikes_s']}) | `0` |",
         f"| Phone focal contrast | `{report['phone_focal_contrast']}` | `>= 1.8` |",
         f"| First 1.5s hero delta | `{report['first_second_kinetic_hook']}` | `>= 0.012` |",
-        f"| Shot lengths (s) | `{report['shot_lengths_s']}` | varied |",
     ])
+    if report.get("beat_sync"):
+        bs = report["beat_sync"]
+        lines.append(
+            f"| Beat-to-visual sync | `{bs['synced_beats']}/{bs['beats_checked']}` "
+            f"(max offset `{bs['max_offset_s']}s`, desynced={bs['desynced_beats']}) | `all synced (±0.85s)` |"
+        )
+    lines.append(f"| Shot lengths (s) | `{report['shot_lengths_s']}` | varied |")
     if diff:
         p, c, d = diff["prev"], diff["curr"], diff["deltas"]
         lines.extend([
@@ -258,22 +307,31 @@ def format_markdown(report: dict, diff: dict | None = None) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _load_timing_beats(timing_path: str | None) -> list[dict] | None:
+    if not timing_path:
+        return None
+    data = json.loads(Path(timing_path).read_text(encoding="utf-8"))
+    return data.get("beats") or None
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Harsh deterministic creative self-critic & A/B comparator.")
     ap.add_argument("video", help="path to MP4 video")
     ap.add_argument("--compare-prev", default=None, help="previous version MP4 for A/B comparison")
+    ap.add_argument("--timing", default=None, help="optional timing_plan.json to verify beat-to-visual sync")
     ap.add_argument("--fps", type=float, default=2.0)
     ap.add_argument("--json-out", default=None)
     ap.add_argument("--md-out", default=None)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
     try:
-        report = analyze_video(args.video, fps=args.fps)
+        beats = _load_timing_beats(args.timing)
+        report = analyze_video(args.video, fps=args.fps, timing_beats=beats)
         diff = None
         if args.compare_prev:
-            prev_report = analyze_video(args.compare_prev, fps=args.fps)
+            prev_report = analyze_video(args.compare_prev, fps=args.fps, timing_beats=beats)
             diff = compare_reports(report, prev_report)
-    except (OSError, RuntimeError, ValueError) as exc:
+    except (OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     payload = {"report": report, "comparison": diff} if diff else report

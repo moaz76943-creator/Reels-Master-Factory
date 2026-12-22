@@ -433,6 +433,111 @@ class EngineAndCriticRegressionTests(unittest.TestCase):
             self.assertGreaterEqual(int(cap.max()), 200, "Karaoke subtitle text must render bright pixels")
             self.assertGreaterEqual(int((cap >= 200).sum()), 500, "Karaoke subtitle text missing in caption band")
 
+    def test_webgl_3d_shot_schedule_locks_to_timing_beats(self):
+        import http.server
+        import socketserver
+        import threading
+        from urllib.parse import quote
+        from playwright.sync_api import sync_playwright
+        from src.visual.engines import webgl_3d
+
+        def _query_schedule(timing_dict: dict) -> list[float]:
+            with tempfile.TemporaryDirectory() as tmp:
+                td = Path(tmp)
+                (td / "timing.json").write_text(json.dumps(timing_dict), encoding="utf-8")
+                handler_cls = webgl_3d._make_handler(ROOT, td)
+                socketserver.TCPServer.allow_reuse_address = True
+                server = socketserver.TCPServer(("127.0.0.1", 0), handler_cls)
+                port = server.server_address[1]
+                threading.Thread(target=server.serve_forever, daemon=True).start()
+                try:
+                    exe = webgl_3d._chrome_executable()
+                    kw = {"headless": True, "args": webgl_3d.WEBGL_LAUNCH_ARGS}
+                    if exe:
+                        kw["executable_path"] = exe
+                    with sync_playwright() as p:
+                        browser = p.chromium.launch(**kw)
+                        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                        scene_url = webgl_3d._normalize_scene_url("src/visual/scenes/leidenfrost_cinema_3d.js")
+                        page.goto(
+                            f"http://127.0.0.1:{port}/src/visual/webgl_runner.html"
+                            f"?scene={quote(scene_url)}&variant=full_v2&scale=0.3",
+                            wait_until="load",
+                        )
+                        page.evaluate(
+                            "([tUrl, cUrl, sUrl, opts]) => window.initScene(tUrl, cUrl, sUrl, opts)",
+                            ["/__work__/timing.json", "", "", {"variant": "full_v2", "scale": 0.3, "totalDurationS": timing_dict["total_duration_s"]}],
+                        )
+                        sched = page.evaluate("() => window.getShotSchedule()")
+                        browser.close()
+                        return sched
+                finally:
+                    server.shutdown()
+                    server.server_close()
+
+        t_a = {
+            "total_duration_s": 36.0,
+            "beats": [
+                {"id": "b0", "start_s": 0.0},
+                {"id": "b1", "start_s": 9.8},
+                {"id": "b2", "start_s": 17.5},
+                {"id": "b3", "start_s": 24.0},
+                {"id": "b4", "start_s": 29.8},
+            ],
+        }
+        t_b = {
+            "total_duration_s": 36.0,
+            "beats": [
+                {"id": "b0", "start_s": 0.0},
+                {"id": "b1", "start_s": 6.5},
+                {"id": "b2", "start_s": 13.0},
+                {"id": "b3", "start_s": 19.5},
+                {"id": "b4", "start_s": 26.0},
+            ],
+        }
+        s_a = _query_schedule(t_a)
+        s_b = _query_schedule(t_b)
+        self.assertEqual(len(s_a), 9)
+        self.assertEqual(len(s_b), 9)
+        for idx, beat_idx in ((2, 1), (3, 2), (4, 3), (5, 4)):
+            self.assertLessEqual(abs(s_a[idx] - t_a["beats"][beat_idx]["start_s"]), 0.15)
+            self.assertLessEqual(abs(s_b[idx] - t_b["beats"][beat_idx]["start_s"]), 0.15)
+            self.assertNotAlmostEqual(s_a[idx], s_b[idx], places=1)
+
+    def test_creative_critic_flags_beat_desync_and_passes_synced_beats(self):
+        h, w = 160, 90
+        yy, xx = np.mgrid[0:h, 0:w]
+        # Distinct hard cuts every 5s (frames 10, 20, 30 @ 2fps) over a 20s (40-frame) clip.
+        frames = []
+        for i in range(40):
+            shot = i // 10
+            cx = (0.25 + 0.50 * (shot % 2)) * w
+            cy = (0.28 + 0.25 * ((shot // 2) % 2)) * h
+            dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+            blob = np.clip(245 * np.exp(-(dist ** 2) / (2 * 14 ** 2)), 0, 255)
+            bg = np.full((h, w), 16 + (shot % 3) * 12, dtype=np.float32)
+            frames.append(np.clip(np.stack([bg + blob, bg + blob * 0.6, bg + blob * 0.4], axis=-1), 0, 255).astype(np.uint8))
+        arr = np.stack(frames, axis=0)
+
+        synced_beats = [
+            {"id": "b0", "start_s": 0.0},
+            {"id": "b1", "start_s": 5.0},
+            {"id": "b2", "start_s": 10.0},
+            {"id": "b3", "start_s": 15.0},
+        ]
+        desynced_beats = [
+            {"id": "b0", "start_s": 0.0},
+            {"id": "b1", "start_s": 2.5},
+            {"id": "b2", "start_s": 7.5},
+            {"id": "b3", "start_s": 12.5},
+        ]
+        r_sync = creative_critic.analyze_frames_rgb(arr, fps=2.0, timing_beats=synced_beats)
+        r_bad = creative_critic.analyze_frames_rgb(arr, fps=2.0, timing_beats=desynced_beats)
+        self.assertFalse(any("BEAT_VISUAL_DESYNC" in f for f in r_sync["flags"]), r_sync["flags"])
+        self.assertEqual(r_sync["beat_sync"]["synced_beats"], 3)
+        self.assertTrue(any("BEAT_VISUAL_DESYNC" in f for f in r_bad["flags"]), r_bad["flags"])
+        self.assertGreaterEqual(len(r_bad["beat_sync"]["desynced_beats"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

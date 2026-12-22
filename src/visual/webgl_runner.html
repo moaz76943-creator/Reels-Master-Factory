@@ -136,6 +136,12 @@
       return true;
     };
 
+    window.getShotSchedule = function () {
+      return (SCENE && typeof SCENE.computeShotSchedule === "function")
+        ? SCENE.computeShotSchedule(STATE.totalDurationS, STATE.timing)
+        : null;
+    };
+
     window.renderAndPushFrame = async function (frameIdx, totalFrames, fps, startTimeS = 0.0) {
       const totalDur = STATE.totalDurationS || (totalFrames / fps);
       const tLocal = (frameIdx === totalFrames - 1 && totalFrames > 1)

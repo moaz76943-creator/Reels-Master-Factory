@@ -115,7 +115,7 @@
       "target_start_s": 14.5,
       "text_tts_vocalized": "الْمَاءُ يُوَصِّلُ الْحَرَارَةَ أَسْرَعَ مِنْ بُخَارِهِ بِأَكْثَرَ مِنْ عِشْرِينَ ضِعْفًا، فَتَعْمَلُ الطَّبَقَةُ كَدِرْعٍ عَازِلٍ.",
       "text_subtitle": "الماء يوصّل الحرارة أسرع من بخاره بأكثر من عشرين ضعفاً، فتعمل الطبقة كدرع عازل.",
-      "text_display": "تلامس مباشر مقابل درع بخار عازل بأكثر من عشرين ضعفاً",
+      "text_display": "توصيل البخار أبطأ بأكثر من عشرين ضعفاً",
       "visual_description": "مقطع ثلاثي الأبعاد حقيقي يظهر نبضات حرارة تنطلق نحو الماء المباشر يساراً وترتد وتبطؤ عند حاجز البخار يميناً دون أي صناديق لوحية."
     },
     {
@@ -138,16 +138,15 @@
   "sfx_events": [
     { "t": 0.35, "kind": "soft_pop", "gain_db": -14 },
     { "t": 0.55, "kind": "steam_hiss", "gain_db": -19 },
-    { "t": 3.70, "kind": "air_whoosh", "gain_db": -14 },
-    { "t": 7.20, "kind": "air_whoosh", "gain_db": -13 },
-    { "t": 8.60, "kind": "steam_hiss", "gain_db": -18 },
-    { "t": 11.70, "kind": "air_whoosh", "gain_db": -15 },
+    { "t": 3.40, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 7.40, "kind": "air_whoosh", "gain_db": -13 },
+    { "t": 9.40, "kind": "steam_hiss", "gain_db": -18 },
     { "t": 14.50, "kind": "tick_click", "gain_db": -17 },
-    { "t": 16.30, "kind": "lock_snap", "gain_db": -15 },
-    { "t": 20.90, "kind": "steam_hiss", "gain_db": -18 },
-    { "t": 25.50, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 16.20, "kind": "lock_snap", "gain_db": -15 },
+    { "t": 20.50, "kind": "steam_hiss", "gain_db": -18 },
     { "t": 26.80, "kind": "soft_pop", "gain_db": -15 },
-    { "t": 30.20, "kind": "air_whoosh", "gain_db": -15 },
-    { "t": 31.10, "kind": "lock_snap", "gain_db": -17 }
+    { "t": 28.93, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 31.39, "kind": "lock_snap", "gain_db": -17 },
+    { "t": 34.20, "kind": "air_whoosh", "gain_db": -15 }
   ]
 }

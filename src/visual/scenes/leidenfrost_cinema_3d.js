@@ -577,27 +577,30 @@ void main() {
           float tp = clamp(-p.y / refr.y, 0.0, 1.8);
           vec2 pp = (p + refr * tp * 1.15).xz;
           float streak = steelBrushFast(pp, vec2(0.0));
-          insideCol = vec3(0.06, 0.09, 0.14) * (0.65 + 0.85 * streak) + vec3(0.010, 0.032, 0.048);
+          insideCol = vec3(0.11, 0.16, 0.23) * (0.72 + 0.95 * streak) + vec3(0.025, 0.075, 0.115);
           // Droplet-relative luminous bottom caustic transmission (bright cyan-silver glow under Shot 2!)
           float bBase = smoothstep(0.55, 0.0, localY);
           float bLight = exp(-dot(pp - p.xz, pp - p.xz) * (u_shot == 2 ? 2.4 : 4.6)) * bBase;
-          insideCol += vec3(0.46, 0.80, 1.02) * bLight * (u_shot == 2 ? 1.15 : 0.55);
+          insideCol += vec3(0.55, 0.90, 1.12) * bLight * (u_shot == 2 ? 1.35 : 0.78);
         } else {
-          insideCol += studioEnv(refr) * 0.32;
+          insideCol += studioEnv(refr) * 0.36;
         }
+        float topCaustic = smoothstep(0.35, 0.92, localY) * (1.0 - om2) * 0.22;
+        insideCol += vec3(0.75, 0.92, 1.05) * topCaustic;
         // Subtle glowing meniscus transmission rim at bottom curve for Shot 2 readability
         if (u_shot == 2) {
-          insideCol += vec3(0.32, 0.68, 0.92) * smoothstep(0.42, 0.08, localY) * (0.35 + 0.65 * om2);
+          insideCol += vec3(0.38, 0.74, 0.98) * smoothstep(0.42, 0.08, localY) * (0.38 + 0.62 * om2);
         }
-        insideCol *= vec3(0.88, 0.96, 1.02);
+        insideCol *= vec3(0.92, 0.98, 1.03);
 
+        fres = 0.06 + 0.94 * om2 * om2 * om;
         vec3 reflCol = studioEnv(refl);
         float sp1 = pow(max(dot(refl, lKey), 0.0), 340.0);
         float sp2 = pow(max(dot(refl, lRim), 0.0), 220.0);
         col = mix(insideCol, reflCol, fres);
         col += vec3(2.9, 2.45, 1.95) * sp1;
         col += vec3(1.2, 2.15, 2.95) * sp2;
-        col += vec3(0.62, 0.88, 1.02) * (om2 * om2 * om) * 0.48;
+        col += vec3(0.76, 0.96, 1.12) * (om2 * om2) * 0.62;
       }
 
     } else {
@@ -611,6 +614,12 @@ void main() {
       vec3 froth = mix(vec3(0.07, 0.18, 0.28), vec3(0.76, 0.88, 0.96), frothTex);
       float sp1 = pow(max(dot(refl, lKey), 0.0), 110.0);
       col = mix(froth, studioEnv(refl), fres * 0.62) + vec3(1.4, 1.15, 0.9) * sp1 * 0.8;
+      if (u_shot != 3 && hit.rad.x > 0.16) {
+        float puddleEdge = length((p.xz - hit.center.xz) / max(vec2(0.05), hit.rad.xz));
+        float edgeFeather = smoothstep(1.0, 0.80, puddleEdge);
+        vec3 steelUnder = shadeSteel(p, vec3(0.0, 1.0, 0.0), rd, analyticShadow(p, lKey), lKey, lRim) * 0.85;
+        col = mix(steelUnder, col, edgeFeather);
+      }
     }
 
     col = mix(col, vec3(0.010, 0.015, 0.026), 1.0 - exp(-hit.t * hit.t * 0.016));
@@ -859,7 +868,52 @@ function buildScenePrimitives(st, t, dir) {
   return { dc, sc, px, py, pz, pr, cx, cz };
 }
 
-function evaluateDirector(t, dur, variant) {
+function sub3(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+function cross3(a, b) {
+  return [
+    a[1] * b[2] - a[2] * b[1],
+    a[2] * b[0] - a[0] * b[2],
+    a[0] * b[1] - a[1] * b[0],
+  ];
+}
+function norm3(a) {
+  const l = Math.hypot(a[0], a[1], a[2]) || 1.0;
+  return [a[0] / l, a[1] / l, a[2] / l];
+}
+
+function project3DToStage(pt, dir) {
+  const ww = norm3(sub3(dir.ta, dir.ro));
+  const up = [Math.sin(dir.roll || 0), Math.cos(dir.roll || 0), 0.0];
+  const uu = norm3(cross3(ww, up));
+  const vv = cross3(uu, ww);
+  const rel = sub3(pt, dir.ro);
+  const z = Math.max(0.05, dot3(rel, ww));
+  const stX = dir.fov * dot3(rel, uu) / z;
+  const stY = dir.fov * dot3(rel, vv) / z;
+  return { x: 540 + stX * 1080, y: 960 - stY * 1080, z };
+}
+
+export function computeShotSchedule(dur, timing) {
+  const safeDur = Math.max(1.0, Number(dur) || 35.0);
+  const beats = (timing && Array.isArray(timing.beats)) ? timing.beats : [];
+  if (beats.length >= 5) {
+    const b0Start = 0.0;
+    const b1Start = clamp(Number(beats[1].start_s) - 0.06, 1.0, safeDur * 0.45);
+    const b2Start = clamp(Number(beats[2].start_s) - 0.07, b1Start + 1.0, safeDur * 0.65);
+    const b3Start = clamp(Number(beats[3].start_s) - 0.07, b2Start + 1.0, safeDur * 0.82);
+    const b4Start = clamp(Number(beats[4].start_s) - 0.07, b3Start + 1.0, safeDur * 0.92);
+    const s1 = b0Start + (b1Start - b0Start) * 0.46;
+    const b4Span = Math.max(0.6, safeDur - b4Start);
+    const s6 = b4Start + b4Span * 0.26;
+    const s7 = b4Start + b4Span * 0.56;
+    return [0.0, s1, b1Start, b2Start, b3Start, b4Start, s6, s7, safeDur + 0.05];
+  }
+  const fallback = [0.0, 0.125, 0.270, 0.476, 0.653, 0.813, 0.862, 0.918, 1.01];
+  return fallback.map(f => f * safeDur);
+}
+
+function evaluateDirector(t, dur, variant, timing = null) {
   const breath = [
     Math.sin(t * 1.4) * 0.024,
     Math.cos(t * 1.9) * 0.016,
@@ -893,14 +947,14 @@ function evaluateDirector(t, dur, variant) {
     return { shot: 0, shotTime: t, shotDur: dur, ro, ta: [0.0, 0.22, 0.04], fov: lerp(1.42, 1.54, u), roll: lerp(0.015, -0.015, u), split: 1.0, heatGlow: 0.9, dropH: fall * fall * 1.05, loopEnd: 0.0 };
   }
 
-  const frac = Math.max(0, Math.min(1, t / Math.max(0.01, dur)));
-  const sBounds = [0.0, 0.11, 0.21, 0.34, 0.47, 0.60, 0.74, 0.87, 1.01];
-  let shot = 0;
+  const safeDur = Math.max(1.0, Number(dur) || 35.0);
+  const bounds = computeShotSchedule(safeDur, timing);
+  let shot = 7;
   for (let i = 0; i < 8; i++) {
-    if (frac >= sBounds[i] && frac < sBounds[i + 1]) { shot = i; break; }
+    if (t >= bounds[i] && t < bounds[i + 1]) { shot = i; break; }
   }
-  const s0 = sBounds[shot] * dur;
-  const s1 = Math.min(dur, sBounds[shot + 1] * dur);
+  const s0 = bounds[shot];
+  const s1 = Math.min(safeDur, bounds[shot + 1]);
   const st = Math.max(0, t - s0);
   const sd = Math.max(0.01, s1 - s0);
   const u = smooth01(st / sd);
@@ -912,43 +966,54 @@ function evaluateDirector(t, dur, variant) {
     const fall = Math.max(0, 1.0 - st / 0.34);
     const bScale = smooth01(st / 0.35);
     const ro = add3(lerp3(f0Ro, [0.42, 1.15, 3.30], u), [breath[0] * bScale, breath[1] * bScale, breath[2] * bScale]);
-    return { shot: 0, shotTime: st, shotDur: sd, ro, ta: f0Ta, fov: lerp(1.42, 1.52, u), roll: lerp(0.01, -0.015, u), split: 1.0, heatGlow: 0.9, dropH: (st < 0.34) ? fall * fall * 0.42 : 0.0, loopEnd: 0.0 };
+    return { shot: 0, shotTime: st, shotDur: sd, bounds, ro, ta: f0Ta, fov: lerp(1.42, 1.52, u), roll: lerp(0.01, -0.015, u), split: 1.0, heatGlow: 0.9, dropH: (st < 0.34) ? fall * fall * 0.42 : 0.0, loopEnd: 0.0 };
   }
   if (shot === 1) {
     const sx = Math.sin(t * 1.25) * 0.45;
     const sz = Math.cos(t * 0.85) * 0.30;
-    return { shot: 1, shotTime: st, shotDur: sd, ro: add3([sx + lerp(-1.15, 1.20, u), lerp(1.02, 0.56, u), sz + lerp(2.55, 2.15, u)], breath), ta: [sx, 0.28, sz], fov: lerp(1.48, 1.62, u), roll: lerp(-0.025, 0.025, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+    return { shot: 1, shotTime: st, shotDur: sd, bounds, ro: add3([sx + lerp(-1.15, 1.20, u), lerp(1.02, 0.56, u), sz + lerp(2.55, 2.15, u)], breath), ta: [sx, 0.28, sz], fov: lerp(1.48, 1.62, u), roll: lerp(-0.025, 0.025, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 2) {
-    const ro = add3(lerp3([0.38, 0.62, 3.55], [-0.14, 0.24, 2.95], u), [breath[0] * 0.25, breath[1] * 0.12, 0]);
-    const ta = lerp3([0.0, 0.42, 0.0], [0.0, 0.32, 0.0], u);
-    return { shot: 2, shotTime: st, shotDur: sd, ro, ta, fov: lerp(1.50, 1.66, u), roll: Math.sin(u * Math.PI) * 0.015, split: 0.0, heatGlow: 1.0, dropH: 0.0, loopEnd: 0.0 };
+    let roBase, ta, fov;
+    if (u <= 0.44) {
+      const u2a = smooth01(u / 0.44);
+      roBase = lerp3([0.65, 1.05, 3.85], [0.12, 0.34, 3.28], u2a);
+      ta = lerp3([0.0, 0.48, 0.0], [0.0, 0.34, 0.0], u2a);
+      fov = lerp(1.42, 1.62, u2a);
+    } else {
+      const u2b = smooth01((u - 0.44) / 0.56);
+      roBase = lerp3([0.12, 0.34, 3.28], [-0.36, 0.28, 3.12], u2b);
+      ta = lerp3([0.0, 0.34, 0.0], [0.04, 0.30, 0.0], u2b);
+      fov = lerp(1.62, 1.72, u2b);
+    }
+    const ro = add3(roBase, [breath[0] * 0.25, breath[1] * 0.12, 0]);
+    return { shot: 2, shotTime: st, shotDur: sd, bounds, ro, ta, fov, roll: Math.sin(u * Math.PI) * 0.015, split: 0.0, heatGlow: 1.0, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 3) {
-    const ro = add3(lerp3([-0.22, 0.56, 4.08], [0.22, 0.42, 3.72], u), [breath[0] * 0.30, breath[1] * 0.18, 0]);
-    return { shot: 3, shotTime: st, shotDur: sd, ro, ta: [0.0, 0.06, -0.22], fov: lerp(1.46, 1.54, u), roll: 0.0, split: 1.0, heatGlow: 0.92, dropH: 0.0, loopEnd: 0.0 };
+    const ro = add3(lerp3([-0.45, 0.78, 4.25], [0.42, 0.34, 3.52], u), [breath[0] * 0.30, breath[1] * 0.18, 0]);
+    return { shot: 3, shotTime: st, shotDur: sd, bounds, ro, ta: [0.0, 0.06, -0.22], fov: lerp(1.42, 1.58, u), roll: lerp(0.018, -0.018, u), split: 1.0, heatGlow: 0.92, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 4) {
-    // Pulled back to r=3.70 so all 4 orbiting crystal pearls stay inside 9:16 mobile margins
-    const ang = lerp(-0.48, 0.48, u);
-    return { shot: 4, shotTime: st, shotDur: sd, ro: add3([Math.sin(ang) * 3.70, lerp(1.92, 1.36, u), Math.cos(ang) * 3.70], breath), ta: [0.0, 0.22, 0.0], fov: 1.48, roll: lerp(0.015, -0.015, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+    const ang = lerp(-0.62, 0.62, u);
+    const rad = lerp(3.85, 3.45, u);
+    return { shot: 4, shotTime: st, shotDur: sd, bounds, ro: add3([Math.sin(ang) * rad, lerp(2.08, 1.24, u), Math.cos(ang) * rad], breath), ta: [0.0, 0.22, 0.0], fov: 1.48, roll: lerp(0.018, -0.018, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 5) {
     const ang = lerp(0.32, -0.32, u);
-    return { shot: 5, shotTime: st, shotDur: sd, ro: add3([Math.sin(ang) * 2.85, lerp(1.32, 0.86, u), Math.cos(ang) * 2.85], breath), ta: [0.0, 0.16, 0.0], fov: lerp(1.48, 1.62, u), roll: -0.015, split: 0.0, heatGlow: 0.0, dropH: 0.0, loopEnd: 0.0 };
+    return { shot: 5, shotTime: st, shotDur: sd, bounds, ro: add3([Math.sin(ang) * 2.85, lerp(1.32, 0.86, u), Math.cos(ang) * 2.85], breath), ta: [0.0, 0.16, 0.0], fov: lerp(1.48, 1.62, u), roll: -0.015, split: 0.0, heatGlow: 0.0, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 6) {
     const sx = Math.sin(t * 1.25) * 0.45;
     const sz = Math.cos(t * 0.85) * 0.30;
-    return { shot: 6, shotTime: st, shotDur: sd, ro: add3([sx + lerp(1.25, -0.95, u), lerp(1.18, 0.72, u), sz + lerp(2.65, 2.25, u)], breath), ta: [sx * 0.65, 0.26, sz * 0.65], fov: 1.56, roll: 0.015, split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+    return { shot: 6, shotTime: st, shotDur: sd, bounds, ro: add3([sx + lerp(1.25, -0.95, u), lerp(1.18, 0.72, u), sz + lerp(2.65, 2.25, u)], breath), ta: [sx * 0.65, 0.26, sz * 0.65], fov: 1.56, roll: 0.015, split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
   }
   const endLoop = smooth01((st - (sd - 0.45)) / 0.45);
-  return { shot: 7, shotTime: st, shotDur: sd, ro: lerp3([0.55, 2.05, 4.35], f0Ro, u), ta: lerp3([0.0, 0.14, 0.0], f0Ta, u), fov: lerp(1.36, 1.42, u), roll: lerp(-0.015, 0.01, u), split: 1.0, heatGlow: 0.9, dropH: endLoop * 0.42, loopEnd: endLoop };
+  return { shot: 7, shotTime: st, shotDur: sd, bounds, ro: lerp3([0.55, 2.05, 4.35], f0Ro, u), ta: lerp3([0.0, 0.14, 0.0], f0Ta, u), fov: lerp(1.36, 1.42, u), roll: lerp(-0.015, 0.01, u), split: 1.0, heatGlow: 0.9, dropH: endLoop * 0.42, loopEnd: endLoop };
 }
 
 export function render3D(gl, t, dur, state) {
   const { prog, u } = GL_STATE;
-  const dir = evaluateDirector(t, dur, state.variant || "full_v2");
+  const dir = evaluateDirector(t, dur, state.variant || "full_v2", state.timing);
   const prim = buildScenePrimitives(GL_STATE, t, dir);
   gl.viewport(0, 0, state.glWidth, state.glHeight);
   gl.useProgram(prog);
@@ -973,8 +1038,9 @@ export function render3D(gl, t, dur, state) {
   gl.uniform1fv(u.u_sphereId, GL_STATE.sphereId);
   gl.uniform4f(u.u_puddle, prim.px, prim.py, prim.pz, prim.pr);
   gl.uniform2f(u.u_causticPos, prim.cx, prim.cz);
-  gl.drawArrays(gl.TRIANGLES, 0, 3);
   state._lastDir = dir;
+  state._shotBounds = dir.bounds || computeShotSchedule(dur, state.timing);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 
 // ---------- Native 1080x1920 Minimal Hairline Callouts & Arabic Karaoke ----------
@@ -984,64 +1050,88 @@ function drawHairlineLabel(ctx, text, subtext, x, y, alignRight, accent, alpha) 
   ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
   const dir = alignRight ? 1 : -1;
 
-  ctx.shadowColor = "rgba(0,0,0,0.85)";
+  ctx.shadowColor = "rgba(0,0,0,0.88)";
   ctx.shadowBlur = 10;
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 3.0;
+  ctx.lineWidth = 3.2;
   ctx.beginPath();
   ctx.moveTo(x, y + 40);
   ctx.lineTo(x + dir * 26, y + 10);
-  ctx.lineTo(x + dir * 215, y + 10);
+  ctx.lineTo(x + dir * 235, y + 10);
   ctx.stroke();
 
   ctx.fillStyle = accent;
   ctx.beginPath();
-  ctx.arc(x, y + 40, 6.0, 0, Math.PI * 2);
+  ctx.arc(x, y + 40, 6.5, 0, Math.PI * 2);
   ctx.fill();
 
-  const tx = x + dir * 122;
+  const tx = clamp(x + dir * 130, 155, 925);
   ctx.direction = "rtl";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '800 38px "CairoLocal", sans-serif';
+  ctx.font = '800 44px "CairoLocal", sans-serif';
   ctx.lineJoin = "round";
-  ctx.strokeStyle = "rgba(0,0,0,0.88)";
-  ctx.lineWidth = 7;
-  ctx.strokeText(text, tx, y - 22);
+  ctx.strokeStyle = "rgba(0,0,0,0.90)";
+  ctx.lineWidth = 8;
+  ctx.strokeText(text, tx, y - 26);
   ctx.shadowColor = "rgba(0,0,0,0.95)";
   ctx.shadowBlur = 16;
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(text, tx, y - 22);
+  ctx.fillText(text, tx, y - 26);
 
   if (subtext) {
-    ctx.font = '700 25px "CairoLocal", sans-serif';
-    ctx.strokeStyle = "rgba(0,0,0,0.88)";
-    ctx.lineWidth = 6;
-    ctx.strokeText(subtext, tx, y + 36);
+    ctx.font = '700 33px "CairoLocal", sans-serif';
+    ctx.strokeStyle = "rgba(0,0,0,0.90)";
+    ctx.lineWidth = 7;
+    ctx.strokeText(subtext, tx, y + 42);
     ctx.shadowColor = "rgba(0,0,0,0.98)";
     ctx.shadowBlur = 12;
     ctx.fillStyle = accent;
-    ctx.fillText(subtext, tx, y + 36);
+    ctx.fillText(subtext, tx, y + 42);
   }
   ctx.restore();
 }
 
-function drawTopHeadline(ctx, title, accent, y, alpha) {
-  if (alpha <= 0.01) return;
+function drawTopHeadline(ctx, title, accent, y, alpha, subtitle = "", subAlpha = null) {
+  const showMain = alpha > 0.01;
+  const effSubA = (subAlpha === null) ? alpha : subAlpha;
+  const showSub = Boolean(subtitle) && effSubA > 0.01;
+  if (!showMain && !showSub) return;
   ctx.save();
-  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
   ctx.direction = "rtl";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = '800 54px "CairoLocal", sans-serif';
-  ctx.shadowColor = "rgba(0,0,0,0.95)";
-  ctx.shadowBlur = 24;
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(title, 540, y);
 
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = accent;
-  ctx.fillRect(492, y + 44, 96, 5);
+  if (showMain) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+    const fontSize = title.length > 28 ? 46 : 54;
+    ctx.font = `800 ${fontSize}px "CairoLocal", sans-serif`;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(0,0,0,0.85)";
+    ctx.lineWidth = 7;
+    ctx.strokeText(title, 540, y);
+    ctx.shadowColor = "rgba(0,0,0,0.95)";
+    ctx.shadowBlur = 24;
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(title, 540, y);
+
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = accent;
+    ctx.fillRect(492, y + 44, 96, 5);
+  }
+
+  if (showSub) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, effSubA));
+    ctx.font = '700 34px "CairoLocal", sans-serif';
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = "rgba(0,0,0,0.90)";
+    ctx.lineWidth = 7;
+    ctx.strokeText(subtitle, 540, y + 78);
+    ctx.shadowColor = "rgba(0,0,0,0.95)";
+    ctx.shadowBlur = 14;
+    ctx.fillStyle = accent;
+    ctx.fillText(subtitle, 540, y + 78);
+  }
   ctx.restore();
 }
 
@@ -1052,34 +1142,53 @@ function drawGapCaliper(ctx, x, yTop, yBot, label, sublabel, accent, alpha) {
   ctx.shadowColor = "rgba(0,0,0,0.92)";
   ctx.shadowBlur = 12;
   ctx.strokeStyle = accent;
-  ctx.lineWidth = 3.0;
-  // Vertical gap bracket
-  ctx.beginPath();
-  ctx.moveTo(x - 14, yTop); ctx.lineTo(x + 14, yTop);
-  ctx.moveTo(x, yTop); ctx.lineTo(x, yBot);
-  ctx.moveTo(x - 14, yBot); ctx.lineTo(x + 14, yBot);
+  ctx.lineWidth = 3.2;
   const ym = (yTop + yBot) * 0.5;
-  ctx.moveTo(x, ym); ctx.lineTo(x + 205, ym);
-  ctx.stroke();
-
   ctx.direction = "rtl";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.font = '800 38px "CairoLocal", sans-serif';
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = "rgba(0,0,0,0.88)";
-  ctx.lineWidth = 7;
-  ctx.strokeText(label, x + 115, ym - 28);
-  ctx.fillStyle = "#FFFFFF";
-  ctx.fillText(label, x + 115, ym - 28);
+  const mainW = ctx.measureText(label).width;
+  ctx.font = '700 30px "CairoLocal", sans-serif';
+  const subW = ctx.measureText(sublabel).width;
+  const maxW = Math.max(mainW, subW);
+  const labelX = Math.min(1080 - maxW * 0.5 - 42, Math.max(x + maxW * 0.5 + 18, x + 115));
+  const armEnd = Math.min(1038, labelX + maxW * 0.5 + 10);
 
-  ctx.font = '700 25px "CairoLocal", sans-serif';
-  ctx.strokeStyle = "rgba(0,0,0,0.88)";
-  ctx.lineWidth = 6;
-  ctx.strokeText(sublabel, x + 115, ym + 26);
+  // Vertical gap bracket + short horizontal arm to safe right margin
+  ctx.beginPath();
+  ctx.moveTo(x - 14, yTop); ctx.lineTo(x + 14, yTop);
+  ctx.moveTo(x, yTop); ctx.lineTo(x, yBot);
+  ctx.moveTo(x - 14, yBot); ctx.lineTo(x + 14, yBot);
+  ctx.moveTo(x, ym); ctx.lineTo(armEnd, ym);
+  ctx.stroke();
+
+  ctx.font = '800 38px "CairoLocal", sans-serif';
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(0,0,0,0.90)";
+  ctx.lineWidth = 8;
+  ctx.strokeText(label, labelX, ym - 28);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(label, labelX, ym - 28);
+
+  ctx.font = '700 30px "CairoLocal", sans-serif';
+  ctx.strokeStyle = "rgba(0,0,0,0.90)";
+  ctx.lineWidth = 7;
+  ctx.strokeText(sublabel, labelX, ym + 30);
   ctx.fillStyle = accent;
-  ctx.fillText(sublabel, x + 115, ym + 26);
+  ctx.fillText(sublabel, labelX, ym + 30);
   ctx.restore();
+}
+
+function drawProjectedGapCaliper(ctx, t, dir, label, sublabel, accent, alpha) {
+  if (alpha <= 0.01) return;
+  const gap = 0.22 + 0.022 * Math.sin(t * 4.4);
+  const pTop = project3DToStage([0.82, gap, 0.0], dir);
+  const pBot = project3DToStage([0.82, 0.0, 0.0], dir);
+  const calX = clamp(pTop.x + 12, 700, 775);
+  const yMid = (pTop.y + pBot.y) * 0.5;
+  const halfH = Math.max(24, Math.abs(pBot.y - pTop.y) * 0.5);
+  drawGapCaliper(ctx, calX, yMid - halfH, yMid + halfH, label, sublabel, accent, alpha);
 }
 
 function drawKaraokeCue(ctx, t, cues) {
@@ -1152,11 +1261,14 @@ function drawKaraokeCue(ctx, t, cues) {
 }
 
 export function drawOverlay(ctx, t, dur, state) {
-  const dir = state._lastDir || evaluateDirector(t, dur, state.variant || "full_v2");
+  const dir = state._lastDir || evaluateDirector(t, dur, state.variant || "full_v2", state.timing);
   const variant = state.variant || "full_v2";
   const st = dir.shotTime;
   const sd = dir.shotDur;
-  const safeFade = (a, b, ramp = 0.24) => smooth01((st - a) / ramp) * (1 - smooth01((st - (b - ramp)) / ramp));
+  const safeFade = (a, b, ramp = 0.24) => {
+    if (b <= a) return 0;
+    return smooth01((st - a) / ramp) * (1 - smooth01((st - (b - ramp)) / ramp));
+  };
 
   ctx.save();
   ctx.fillStyle = "rgba(255,255,255,0.10)";
@@ -1168,34 +1280,44 @@ export function drawOverlay(ctx, t, dur, state) {
   if (variant === "opening_a_3d_track") {
     drawTopHeadline(ctx, "قطرة لا تلمس المعدن", "#67E8F9", 285, safeFade(0.0, sd - 0.12, 0.12));
   } else if (variant === "opening_b_micro_dive") {
-    drawTopHeadline(ctx, "وسادة بخار مجهرية", "#67E8F9", 285, safeFade(0.0, sd - 0.12, 0.12));
-    drawGapCaliper(ctx, 805, 1082, 1152, "نحو عشر ملم", "فجوة بخار عازلة", "#67E8F9", safeFade(0.9, sd - 0.15));
+    drawTopHeadline(ctx, "وسادة بخار مجهرية", "#67E8F9", 215, safeFade(0.0, sd - 0.12, 0.12));
+    drawProjectedGapCaliper(ctx, t, dir, "نحو عشر ملم", "فجوة بخار عازلة", "#67E8F9", safeFade(0.9, sd - 0.15));
   } else if (variant === "opening_c_slomo_paradox") {
     drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 265, 1 - smooth01((st - (sd - 0.24)) / 0.18));
     drawHairlineLabel(ctx, "نحو 120°", "غليان مباشر", 300, 620, false, "#60A5FA", safeFade(0.45, sd - 0.18));
     drawHairlineLabel(ctx, "فوق 200°", "ارتداد وطفو", 780, 620, true, "#FFAD5A", safeFade(0.45, sd - 0.18));
   } else {
     if (dir.shot === 0) {
-      drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 268, 1 - smooth01((st - (sd - 0.34)) / 0.22));
-      drawHairlineLabel(ctx, "نحو 120°", "غليان سريع", 300, 620, false, "#60A5FA", safeFade(0.55, sd - 0.22));
-      drawHairlineLabel(ctx, "فوق 200°", "تطفو لؤلؤة", 780, 620, true, "#FFAD5A", safeFade(0.55, sd - 0.22));
+      drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 268, 1 - smooth01((st - (sd - 0.30)) / 0.22));
+      drawHairlineLabel(ctx, "نحو 120°", "غليان سريع", 300, 620, false, "#60A5FA", safeFade(0.45, sd - 0.22));
+      drawHairlineLabel(ctx, "فوق 200°", "تطفو لؤلؤة", 780, 620, true, "#FFAD5A", safeFade(0.45, sd - 0.22));
     } else if (dir.shot === 1) {
-      drawTopHeadline(ctx, "لا تلمس سطح المعدن!", "#67E8F9", 285, safeFade(0.20, sd - 0.25));
+      drawTopHeadline(ctx, "ترتدّ وتطفو كلؤلؤة!", "#67E8F9", 285, safeFade(0.18, sd - 0.22));
     } else if (dir.shot === 2) {
-      drawTopHeadline(ctx, "تحت القطرة مباشرةً", "#67E8F9", 280, safeFade(0.20, sd - 0.25));
-      drawGapCaliper(ctx, 805, 1082, 1152, "نحو عشر ملم", "وسادة بخار", "#67E8F9", safeFade(0.65, sd - 0.25));
+      const splitT = sd * 0.38;
+      drawTopHeadline(ctx, "لا تلمس سطح المعدن!", "#67E8F9", 215, safeFade(0.15, splitT, 0.20));
+      drawTopHeadline(ctx, "تحت القطرة مباشرةً", "#67E8F9", 215, safeFade(splitT, sd - 0.22, 0.22));
+      drawProjectedGapCaliper(ctx, t, dir, "نحو عشر ملم", "وسادة بخار", "#67E8F9", safeFade(splitT + 0.10, sd - 0.22));
     } else if (dir.shot === 3) {
-      drawTopHeadline(ctx, "البخار أبطأ بأكثر من عشرين ضعفاً", "#FFAD5A", 272, safeFade(0.25, sd - 0.25));
-      drawHairlineLabel(ctx, "تلامس مباشر", "انتقال سريع", 315, 505, false, "#FFAD5A", safeFade(0.60, sd - 0.25));
-      drawHairlineLabel(ctx, "درع بخار", "عزل حراري", 765, 505, true, "#67E8F9", safeFade(0.60, sd - 0.25));
+      drawTopHeadline(ctx, "توصيل البخار أبطأ بأكثر من عشرين ضعفاً", "#FFAD5A", 272, safeFade(0.20, sd - 0.22));
+      drawHairlineLabel(ctx, "تلامس مباشر", "توصيل سريع", 315, 505, false, "#FFAD5A", safeFade(0.50, sd - 0.22));
+      drawHairlineLabel(ctx, "درع بخار", "عزل حراري", 765, 505, true, "#67E8F9", safeFade(0.50, sd - 0.22));
     } else if (dir.shot === 4) {
-      drawTopHeadline(ctx, "تأثير لايدنفروست", "#FFD166", 290, safeFade(0.30, sd - 0.25));
+      drawTopHeadline(
+        ctx,
+        "تأثير لايدنفروست",
+        "#FFD166",
+        290,
+        safeFade(0.22, sd - 0.22),
+        "يتغيّر حسب الحجم وخشونة السطح",
+        safeFade(sd * 0.35, sd - 0.22)
+      );
     } else if (dir.shot === 5) {
-      drawHairlineLabel(ctx, "نحو 120°", "تتفرّق وتلتصق", 605, 580, true, "#60A5FA", safeFade(0.25, sd - 0.25));
+      drawHairlineLabel(ctx, "نحو 120°", "تغلي وتلتصق", 605, 580, true, "#60A5FA", safeFade(0.18, sd - 0.18));
     } else if (dir.shot === 6) {
-      drawHairlineLabel(ctx, "فوق 200°", "تنزلق بسلاسة", 605, 580, true, "#4ADE80", safeFade(0.25, sd - 0.25));
+      drawHairlineLabel(ctx, "فوق 200°", "تنزلق بسلاسة", 605, 580, true, "#4ADE80", safeFade(0.18, sd - 0.18));
     } else if (dir.shot === 7) {
-      drawTopHeadline(ctx, "للستانلس غير المطلي فقط", "#FFD166", 285, safeFade(0.22, sd - 0.95));
+      drawTopHeadline(ctx, "للستانلس غير المطلي فقط", "#FFD166", 285, safeFade(0.18, sd - 0.65));
       const loopHeadA = smooth01((st - (sd - 0.45)) / 0.35);
       drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 268, loopHeadA);
     }
@@ -1204,4 +1326,4 @@ export function drawOverlay(ctx, t, dur, state) {
   drawKaraokeCue(ctx, t, state.cues);
 }
 
-export default { init, render3D, drawOverlay };
+export default { init, render3D, drawOverlay, computeShotSchedule };
