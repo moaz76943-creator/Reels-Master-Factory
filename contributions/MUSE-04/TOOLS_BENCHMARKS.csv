@@ -1,0 +1,14 @@
+tool,version,status,score_total_100,quality25,fit20,perf15,license15,integration10,maintenance10,docs5,test_seconds,decision,license,url
+FFmpeg/FFprobe,9.1,INSTALLED_AND_TESTED,96,24,20,14,13,10,10,5,0.46,ADOPT_CORE,LGPL/GPL بحسب البناء (تحقق من بناءك),https://ffmpeg.org/
+OpenCV (headless),5.1.0.95 / cv2 5.1.0,INSTALLED_AND_TESTED,86,22,17,10,15,8,9,5,15.33,ADOPT_ON_DEMAND,Apache-2.0 (حزمة opencv-python-headless),https://github.com/opencv/opencv
+PySceneDetect,0.7.4,INSTALLED_AND_TESTED,87,22,18,11,15,8,9,4,7.56,ADOPT_CANDIDATE_GT80,BSD-3-Clause,https://github.com/Breakthrough/PySceneDetect
+Whisper (OpenAI أصلي),غير مثبت,INCOMPATIBLE,66,20,12,4,13,5,8,4,,REJECT_THIS_ENV,MIT (الكود؛ الأوزان بحسب النموذج),https://github.com/openai/whisper
+faster-whisper + sherpa-onnx whisper-base int8,faster-whisper 1.2.1، sherpa-onnx 2.0.4، base int8 محلي 433MB,INSTALLED_AND_TESTED,85,20,19,12,13,9,8,4,42,ADOPT_CANDIDATE_GT80,MIT (faster-whisper)؛ أوزان Whisper بحسب مصدرها,https://github.com/SYSTRAN/faster-whisper
+MediaInfo عبر pymediainfo,pymediainfo 8.0.0,INSTALLED_AND_TESTED,81,20,15,13,13,8,8,4,1.29,OPTIONAL_REDUNDANT_WITH_FFPROBE,MIT (pymediainfo)؛ libmediainfo بحسب بنائها,https://github.com/MediaArea/MediaInfo
+librosa,1.0.1,INSTALLED_AND_TESTED,77,20,15,8,15,6,8,5,19.6,ADOPT_ON_DEMAND,ISC,https://github.com/librosa/librosa
+ImageHash,5.0.3,INSTALLED_AND_TESTED,79,18,16,10,15,9,7,4,16.76,OPTIONAL,BSD-2-Clause,https://github.com/JohannesBuchner/imagehash
+hook_windows.py (داخلي),2026-12-21,INSTALLED_AND_TESTED,87,20,20,14,15,9,6,3,,ADOPT_CANDIDATE_GT80,ملك المشروع,داخلي: ops/reels-factory/tools/hook_windows.py
+pymunk,7.4.0 مثبت في venv-timing,INSTALLED_NOT_TESTED_BY_MUSE04_TODAY,83,20,18,12,13,8,8,4,,CANDIDATE_NEEDS_REEL_TEST,MIT (موثق في بحث root-fix؛ لم أعد فحصه اليوم),https://github.com/viblo/pymunk
+rembg,2.0.93 في venv-rembg,INSTALLED_NOT_TESTED,72,18,16,8,11,7,8,4,,CANDIDATE_NEEDS_WEIGHTS_AND_TEST,MIT (موثق سابقاً؛ الأوزان بحسب النموذج),https://github.com/danielgatis/rembg
+hook-analyzer (GitHub),غير مثبت,UNAVAILABLE_NOT_ADOPTED,43,10,8,12,0,6,4,3,,REJECT_UNKNOWN_LICENSE,UNKNOWN في نتيجة البحث,https://github.com/hsnmzhrr/hook-analyzer
+ai-virality-predictor (GitHub),غير مثبت,UNAVAILABLE_NOT_ADOPTED,46,6,10,6,13,4,4,3,,REJECT_UNVERIFIED_CLAIMS,MIT بحسب البحث,https://github.com/123angmish/ai-virality-predictor

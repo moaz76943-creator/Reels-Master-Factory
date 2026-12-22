@@ -1,0 +1,521 @@
+[
+ {
+  "video_id": "MUSE-04-R0713-V02",
+  "relative_path": "your_files/ضفدع_تجمّد_ثم_قفز_v1.mp4",
+  "category": "delivered_to_owner_copy",
+  "sample_reason": "best5_measured",
+  "measured_band_mean": 90.0,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0713-V02.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0306-V01",
+  "relative_path": "ops/reels-factory/popcorn-v06-1958/popcorn_v06_1958_1080.mp4",
+  "category": "popcorn_experiment",
+  "sample_reason": "best5_measured",
+  "measured_band_mean": 89.8,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0306-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0332-V01",
+  "relative_path": "ops/reels-factory/popcorn-v13-2143/popcorn_v13_2143_1080.mp4",
+  "category": "popcorn_experiment",
+  "sample_reason": "best5_measured",
+  "measured_band_mean": 89.8,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0332-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0337-V01",
+  "relative_path": "ops/reels-factory/popcorn-v14-2158/popcorn_v14_2158_1080.mp4",
+  "category": "popcorn_experiment",
+  "sample_reason": "best5_measured",
+  "measured_band_mean": 89.8,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0337-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0392-V01",
+  "relative_path": "ops/reels-factory/popcorn-v24-0028/popcorn_v24_0028_1080.mp4",
+  "category": "popcorn_experiment",
+  "sample_reason": "best5_measured",
+  "measured_band_mean": 89.8,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0392-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0114-V01",
+  "relative_path": "autonomous-program/science-factory/f1-quality/evidence/synthetic_black_180x320.mp4",
+  "category": "early_autonomous_experiment",
+  "sample_reason": "worst5_measured",
+  "measured_band_mean": 26.5,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5",
+   "black_frames_gt_2pct"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0114-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0260-V01",
+  "relative_path": "ops/reels-factory/gemini-loop/peel-balloon-01-consult/consult-states.mp4",
+  "category": "gemini_loop_experiment",
+  "sample_reason": "worst5_measured",
+  "measured_band_mean": 26.4,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "not_30fps",
+   "no_audio_stream",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0260-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0269-V01",
+  "relative_path": "ops/reels-factory/oss-brain/pipelines/arabic_ass_test.mp4",
+  "category": "test_or_preview",
+  "sample_reason": "worst5_measured",
+  "measured_band_mean": 20.5,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5",
+   "still_gap_ge_3s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0269-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0270-V01",
+  "relative_path": "ops/reels-factory/oss-brain/pipelines/arabic_fix.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "worst5_measured",
+  "measured_band_mean": 20.5,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5",
+   "still_gap_ge_3s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0270-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0271-V01",
+  "relative_path": "ops/reels-factory/oss-brain/pipelines/bad_static.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "worst5_measured",
+  "measured_band_mean": 20.5,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5",
+   "still_gap_ge_3s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0271-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0617-V01",
+  "relative_path": "ops/reels-factory/second-proof/work/seg_9x16/s14.mp4",
+  "category": "second_proof_batch",
+  "sample_reason": "median5_measured",
+  "measured_band_mean": 74.5,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0617-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0617-V03",
+  "relative_path": "ops/reels-factory/hundred/eternal-flame/work/seg_9x16/s14.mp4",
+  "category": "hundred_batch_legacy",
+  "sample_reason": "median5_measured",
+  "measured_band_mean": 74.5,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0617-V03.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0619-V02",
+  "relative_path": "ops/reels-factory/hundred/cloud-weight/work/seg_9x16/s16.mp4",
+  "category": "hundred_batch_legacy",
+  "sample_reason": "median5_measured",
+  "measured_band_mean": 74.5,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0619-V02.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0620-V01",
+  "relative_path": "ops/reels-factory/hundred/cloud-weight/work/seg_9x16/s17.mp4",
+  "category": "hundred_batch_legacy",
+  "sample_reason": "median5_measured",
+  "measured_band_mean": 74.5,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0620-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0620-V02",
+  "relative_path": "ops/reels-factory/hundred/eternal-flame/work/seg_9x16/s17.mp4",
+  "category": "hundred_batch_legacy",
+  "sample_reason": "median5_measured",
+  "measured_band_mean": 74.5,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0620-V02.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0214-V02",
+  "relative_path": "autonomous-program/science-factory/ai-visual-styles/media/style06_video_shrimp_raw.mp4",
+  "category": "early_autonomous_experiment",
+  "sample_reason": "category_sample:early_autonomous_experiment",
+  "measured_band_mean": 80.4,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "not_30fps"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0214-V02.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0145-V01",
+  "relative_path": "ops/reels-factory/gemini-loop/frost-01-gate-2026-12-21/send-copy.mp4",
+  "category": "gemini_loop_experiment",
+  "sample_reason": "category_sample:gemini_loop_experiment",
+  "measured_band_mean": 81.9,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [
+   "not_1080x1920"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0145-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0079-V01",
+  "relative_path": "ops/reels-factory/hundred/cloud-weight/cloud_weight_9x16.mp4",
+  "category": "hundred_batch_legacy",
+  "sample_reason": "category_sample:hundred_batch_legacy",
+  "measured_band_mean": 86.5,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0079-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0516-V02",
+  "relative_path": "ops/reels-factory/prototype-48h-01/prototype-48h-01.mp4",
+  "category": "prototype_48h",
+  "sample_reason": "category_sample:prototype_48h",
+  "measured_band_mean": 73.0,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "not_30fps",
+   "head_silence_ge_0.5s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0516-V02.jpg",
+  "script_first_sentence": "هٰذَا الْوَبَرُ الرَّمَادِيُّ قَدْ يَجْعَلُ مُجَفِّفَكَ أَبْطَأَ وَأَسْخَنَ مِمَّا يَنْبَغِي"
+ },
+ {
+  "video_id": "MUSE-04-R0008-V01",
+  "relative_path": "ops/reels-factory/arrow-01/arrow-01-fixed.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "category_sample:reel_or_experiment",
+  "measured_band_mean": 88.1,
+  "classification": "OWNER_REJECTED",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0008-V01.jpg",
+  "script_first_sentence": "انظر إلى السهمين خلف الكأس، فكلاهما يشير إلى اليمين"
+ },
+ {
+  "video_id": "MUSE-04-R0548-V01",
+  "relative_path": "ops/reels-factory/second-proof/starlings_9x16.mp4",
+  "category": "second_proof_batch",
+  "sample_reason": "category_sample:second_proof_batch",
+  "measured_band_mean": 86.5,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0548-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0014-V01",
+  "relative_path": "space-versions/lwh-qyd-l-mlyt/v1/tree/assets/sunflower-phyllotaxis_preview.mp4",
+  "category": "test_or_preview",
+  "sample_reason": "category_sample:test_or_preview",
+  "measured_band_mean": 71.4,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "not_1080x1920",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0014-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0236-V01",
+  "relative_path": "ops/reels-factory/needle-v1/needle_v1_ar_voiced.mp4",
+  "category": "voice_test",
+  "sample_reason": "category_sample:voice_test",
+  "measured_band_mean": 87.7,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0236-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0251-V02",
+  "relative_path": "ops/reels-factory/yasmin-06/out/سباغيتي_ترفض_الانكسار_نصفين_v2.mp4",
+  "category": "yasmin_method_experiment",
+  "sample_reason": "category_sample:yasmin_method_experiment",
+  "measured_band_mean": 86.8,
+  "classification": "MEASURED_CANDIDATE_ONLY_human_gate_still_required",
+  "gate_flags": [],
+  "contact_sheet": "contact_sheets/MUSE-04-R0251-V02.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0142-V01",
+  "relative_path": "ops/reels-factory/fridge-airflow-01/fridge-airflow-01.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "random_seeded_404",
+  "measured_band_mean": 86.3,
+  "classification": "OWNER_REJECTED",
+  "gate_flags": [
+   "duration_below_cultural_min_25s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0142-V01.jpg",
+  "script_first_sentence": "ثلاجة ممتلئة حتى الباب قد لا تبرد جيداً"
+ },
+ {
+  "video_id": "MUSE-04-R0563-V01",
+  "relative_path": "ops/reels-factory/second-proof/work/seg_1x1/s00.mp4",
+  "category": "second_proof_batch",
+  "sample_reason": "random_seeded_404",
+  "measured_band_mean": 72.3,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0563-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0005-V01",
+  "relative_path": "ops/reels-factory/apple-01/consult-small.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "random_seeded_404",
+  "measured_band_mean": 81.0,
+  "classification": "OWNER_REJECTED",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0005-V01.jpg",
+  "script_first_sentence": "خمّن: نصفا تفاحة، واحد بالليمون وواحد بلا، أيّهما يسمرّ"
+ },
+ {
+  "video_id": "MUSE-04-R0602-V03",
+  "relative_path": "ops/reels-factory/popcorn-footage-v2/seg_4x5/f0.mp4",
+  "category": "popcorn_experiment",
+  "sample_reason": "random_seeded_404",
+  "measured_band_mean": 71.8,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0602-V03.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0151-V01",
+  "relative_path": "oss-supercharge/generation-editing/shrimp_crf23_720.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "random_seeded_404",
+  "measured_band_mean": 71.4,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0151-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0049-V01",
+  "relative_path": "ops/reels-factory/gemini-loop/clay-01-consult/consult-small.mp4",
+  "category": "gemini_loop_experiment",
+  "sample_reason": "unique_problem:audio_clipping_risk",
+  "measured_band_mean": 78.3,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "audio_clipping_risk"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0049-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0041-V01",
+  "relative_path": "ops/reels-factory/candle-01/consult-small.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "unique_problem:av_duration_diff_gt_0.05s",
+  "measured_band_mean": 51.2,
+  "classification": "OWNER_REJECTED",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "not_30fps",
+   "dead_hook_window_first_3s",
+   "av_duration_diff_gt_0.05s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0041-V01.jpg",
+  "script_first_sentence": "خمّن: شمعة مشتعلة تحت كوب في ماء ملوّن، هل يصعد الماء أم ينخفض"
+ },
+ {
+  "video_id": "MUSE-04-R0006-V01",
+  "relative_path": "ops/reels-factory/gemini-loop/arrow-01-gate-2026-12-21/send-copy.mp4",
+  "category": "gemini_loop_experiment",
+  "sample_reason": "unique_problem:dead_hook_window_first_3s",
+  "measured_band_mean": 63.8,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "not_1080x1920",
+   "dead_hook_window_first_3s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0006-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0072-V01",
+  "relative_path": "ops/reels-factory/second-proof/clips/starlings_strumpshaw_ccby2.webm",
+  "category": "second_proof_batch",
+  "sample_reason": "unique_problem:duration_above_58s",
+  "measured_band_mean": 78.8,
+  "classification": "NEEDS_TREATMENT_measured70_80",
+  "gate_flags": [
+   "duration_above_58s",
+   "not_1080x1920"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0072-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0001-V01",
+  "relative_path": "ops/reels-factory/ac-filter-01/ac-filter-01.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "unique_problem:duration_below_cultural_min_25s",
+  "measured_band_mean": 86.3,
+  "classification": "OWNER_REJECTED",
+  "gate_flags": [
+   "duration_below_cultural_min_25s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0001-V01.jpg",
+  "script_first_sentence": "قبل أن تلوم المكيف، انظر إلى فلتره"
+ },
+ {
+  "video_id": "MUSE-04-R0047-V01",
+  "relative_path": "autonomous-program/science-factory/priority-visual-audio/cinematography/media-generation-cinematography-soap-film-macro-0-21adefdd-afed-4607-954a-59058b9257f5.mp4",
+  "category": "early_autonomous_experiment",
+  "sample_reason": "unique_problem:head_silence_ge_0.5s",
+  "measured_band_mean": 69.2,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "not_30fps",
+   "head_silence_ge_0.5s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0047-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0003-V01",
+  "relative_path": "capability-expansion/03-media-tests/animation/orbit-wave-720x1280.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "unique_problem:no_audio_stream",
+  "measured_band_mean": 69.1,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_1080x1920",
+   "no_audio_stream"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0003-V01.jpg",
+  "script_first_sentence": null
+ },
+ {
+  "video_id": "MUSE-04-R0015-V01",
+  "relative_path": "audit-tests/probe_5s.mp4",
+  "category": "reel_or_experiment",
+  "sample_reason": "unique_problem:not_30fps",
+  "measured_band_mean": 36.5,
+  "classification": "REJECT_REBUILD_measured<70",
+  "gate_flags": [
+   "duration_below_cultural_min_25s",
+   "not_30fps",
+   "dead_hook_window_first_3s",
+   "slideshow_risk_still_ratio_ge_0.5",
+   "still_gap_ge_3s"
+  ],
+  "contact_sheet": "contact_sheets/MUSE-04-R0015-V01.jpg",
+  "script_first_sentence": null
+ }
+]

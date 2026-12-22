@@ -1,0 +1,39 @@
+{
+ "scripted": 111,
+ "A_scripted": 105,
+ "first_sentence_words_median": 7,
+ "first_sentence_gt14": 0.0,
+ "meta_intro": 0.0,
+ "benefit_in_first_sentence": 47.7,
+ "benefit_time_median_s": 0.0,
+ "benefit_after_5s": 28.8,
+ "no_benefit_sentence": 6.3,
+ "repeated_word_videos": 8.1,
+ "first_1s_motion_median": 3.832,
+ "first_3s_motion_median": 5.795,
+ "dead_window0": 12.6,
+ "A_first_frame_brightness_median": 160.5,
+ "A_first_frame_edge_median": 0.089,
+ "A_loop_hamming_median": 19,
+ "A_loop_close_le10": 20.5,
+ "ending_types": {
+  "imperative": 70,
+  "statement": 40,
+  "question": 1
+ },
+ "benefit_after_5s_fixed": 28.8,
+ "benefit_sentence_index_dist": {
+  "1": 22,
+  "0": 53,
+  "5": 1,
+  "2": 17,
+  "3": 8,
+  "4": 3,
+  "None": 7
+ },
+ "question_videos": 33.3,
+ "cuts_median": 4,
+ "sentences_median": 4,
+ "weak_dead_or_no_benefit_first": 60.4,
+ "A_duration_30_40": 0.0
+}
