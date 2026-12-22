@@ -1,0 +1,158 @@
+{
+ "generated": "2026-12-22",
+ "aggregator": "MUSE-01",
+ "repo": "https://github.com/moaz76943-creator/Reels-Master-Factory",
+ "astra_review": {
+  "score": "78/100",
+  "status": "CHANGES_REQUIRED",
+  "date": "2026-12-22"
+ },
+ "accounts": {
+  "MUSE-01": {
+   "status": "RECEIVED_AND_VERIFIED",
+   "files": [
+    "contributions/MUSE-01/ANTIGRAVITY_ADVICE.md",
+    "contributions/MUSE-01/ENVIRONMENT.md",
+    "contributions/MUSE-01/ERROR_DATABASE.json",
+    "contributions/MUSE-01/FAILED_EXPERIMENTS.md",
+    "contributions/MUSE-01/FINAL_REPORT_MUSE-01.md",
+    "contributions/MUSE-01/IDENTITY.md",
+    "contributions/MUSE-01/MANIFEST.json",
+    "contributions/MUSE-01/OWNER_FEEDBACK.md",
+    "contributions/MUSE-01/QUALITY_SCORES.csv",
+    "contributions/MUSE-01/RECOMMENDATIONS.md",
+    "contributions/MUSE-01/REELS_INDEX.csv",
+    "contributions/MUSE-01/REELS_INDEX.json",
+    "contributions/MUSE-01/REELS_INDEX_PUBLIC.json",
+    "contributions/MUSE-01/REPRODUCE.md",
+    "contributions/MUSE-01/ROOT_CAUSES.md",
+    "contributions/MUSE-01/START_HERE.md",
+    "contributions/MUSE-01/SUCCESSFUL_EXPERIMENTS.md",
+    "contributions/MUSE-01/SUMMARY.md",
+    "contributions/MUSE-01/TOOLS_BENCHMARKS.csv",
+    "contributions/MUSE-01/TOOLS_REGISTRY.json",
+    "contributions/MUSE-01/TOOLS_RESEARCH.md",
+    "contributions/MUSE-01/UNRESOLVED_PROBLEMS.md",
+    "contributions/MUSE-01/analysis/all_videos.json",
+    "contributions/MUSE-01/analysis/checkpoint.jsonl",
+    "contributions/MUSE-01/analysis/report_full.json",
+    "contributions/MUSE-01/analysis/sample_ids.json",
+    "contributions/MUSE-01/analysis/summary.json",
+    "contributions/MUSE-01/analysis/technical_all.json",
+    "contributions/MUSE-01/audio_reports/asr_sample.json",
+    "contributions/MUSE-01/benchmarks/requirements-venv.txt",
+    "contributions/MUSE-01/benchmarks/tool_tests.json",
+    "contributions/MUSE-01/benchmarks/tool_tests.py",
+    "contributions/MUSE-01/contact_sheets/best_MUSE-01-R1376-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/best_MUSE-01-R1390-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/best_MUSE-01-R1428-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/best_MUSE-01-R1431-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/best_MUSE-01-R1444-V02.jpg",
+    "contributions/MUSE-01/contact_sheets/index.json",
+    "contributions/MUSE-01/contact_sheets/median_MUSE-01-R0497-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/median_MUSE-01-R0524-V08.jpg",
+    "contributions/MUSE-01/contact_sheets/median_MUSE-01-R0532-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/median_MUSE-01-R0958-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/median_MUSE-01-R1096-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/worst_MUSE-01-R0507-V02.jpg",
+    "contributions/MUSE-01/contact_sheets/worst_MUSE-01-R0776-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/worst_MUSE-01-R1100-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/worst_MUSE-01-R1120-V01.jpg",
+    "contributions/MUSE-01/contact_sheets/worst_MUSE-01-R1436-V01.jpg",
+    "contributions/MUSE-01/motion_reports/summary.json",
+    "contributions/MUSE-01/scene_reports/summary.json",
+    "contributions/MUSE-01/scripts/__pycache__/reels_analyzer.cpython-312.pyc",
+    "contributions/MUSE-01/scripts/make_final_report.py",
+    "contributions/MUSE-01/scripts/reels_analyzer.py",
+    "contributions/MUSE-01/tests/test_reels_analyzer.py"
+   ],
+   "videos_discovered": 1908,
+   "unique_contents": 1823,
+   "groups_versions": 1514,
+   "probe_all": 1823,
+   "deep_analyzed": 1823,
+   "index_present": true
+  },
+  "MUSE-02": {
+   "status": "NOT_RECEIVED",
+   "files": [],
+   "note": "no contributions/MUSE-02 in repo as of check; motion/camera specialty pending"
+  },
+  "MUSE-03": {
+   "status": "RECEIVED_PARTIAL_INDEXES_MISSING",
+   "files": [
+    "contributions/MUSE-03/ANTIGRAVITY_ADVICE.md",
+    "contributions/MUSE-03/ENVIRONMENT.md",
+    "contributions/MUSE-03/FAILED_EXPERIMENTS.md",
+    "contributions/MUSE-03/IDENTITY.md",
+    "contributions/MUSE-03/OWNER_FEEDBACK.md",
+    "contributions/MUSE-03/RECOMMENDATIONS.md",
+    "contributions/MUSE-03/REPRODUCE.md",
+    "contributions/MUSE-03/ROOT_CAUSES.md",
+    "contributions/MUSE-03/START_HERE.md",
+    "contributions/MUSE-03/SUCCESSFUL_EXPERIMENTS.md",
+    "contributions/MUSE-03/SUMMARY.md",
+    "contributions/MUSE-03/TOOLS_BENCHMARKS.csv",
+    "contributions/MUSE-03/TOOLS_REGISTRY.json",
+    "contributions/MUSE-03/UNRESOLVED_PROBLEMS.md"
+   ],
+   "videos_discovered": 6594,
+   "unique_contents": 5963,
+   "probe_all": 6592,
+   "audio_analyzed": 433,
+   "visual_analyzed": 120,
+   "index_present": false,
+   "missing_from_repo": [
+    "REELS_INDEX.json/csv",
+    "QUALITY_SCORES.csv",
+    "ERROR_DATABASE.json",
+    "MANIFEST.json",
+    "scripts/",
+    "tests/",
+    "contact_sheets (local only, correct)"
+   ],
+   "note": "counts from MUSE-03 SUMMARY.md; hashes not in repo, cross-account dedupe vs MUSE-03 = UNKNOWN"
+  },
+  "MUSE-04": {
+   "status": "NOT_RECEIVED",
+   "files": [],
+   "note": "no contributions/MUSE-04 in repo as of check; hooks/retention specialty pending"
+  }
+ },
+ "muse01_classification_heuristic": {
+  "experiment_or_test": 180,
+  "final_candidate": 689,
+  "version_or_draft": 1039
+ },
+ "id_scheme": "MUSE-0X-R####-V## stable; old IDs preserved, never renumbered",
+ "measurement_definitions": {
+  "still_ratio": "share of 0.5s steps with mean abs gray frame diff < 1.2 (72x128, 2fps)",
+  "frozen": "step diff < 0.35; frozen run > 0.5s = red flag",
+  "scene_cut": "step diff > 28",
+  "leading_silence": "silencedetect -45dB, first segment from 0",
+  "technical_score": "measurable technical aspects only; hook/script/pronunciation UNKNOWN without human review",
+  "wer_cer": "only with trusted reference script; ASR match != pronunciation correctness"
+ },
+ "tool_versions_unified": {
+  "ffmpeg_ffprobe": "9.1 (MUSE-01 system)",
+  "opencv": "5.1.0",
+  "pyscenedetect": "0.7.4",
+  "imagehash": "5.0.3",
+  "librosa": "1.0.1",
+  "faster-whisper": "1.2.1",
+  "pins": {
+   "av": "18.0.0",
+   "huggingface_hub": "0.36.0"
+  },
+  "note": "MUSE-03 also tested pymediainfo + jiwer; MediaInfo CLI unavailable both"
+ },
+ "resource_usage_muse01": {
+  "vm": "4 vCPU visible, ~1.5 shared CPU, 8GB RAM, ~0.75GB free at start",
+  "deep_analysis_cpu_s_total": 21487.1,
+  "deep_per_reel_cpu_s_typical": "~15",
+  "inventory_hash_wall": "4m19s for 1908 files / 13.57GB",
+  "probe_all_wall": "3m49s for 1823",
+  "render_time": "UNKNOWN per reel (not logged historically)"
+ },
+ "privacy": "public subset excludes local paths, unpublished frames/videos, secrets; scan clean"
+}

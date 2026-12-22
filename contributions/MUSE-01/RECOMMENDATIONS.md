@@ -17,3 +17,10 @@
    tests never counted as production.
 10. Identity/session readiness checklist per brand account before
     scheduling; never owner's personal account/name.
+11. Scheduling priority is always best-first, never oldest-first, on every
+    account/platform (owner, 2026-12-22): highest rated only when
+    pronunciation is verified correct and natural (not a foreigner
+    speaking Arabic), transitions are correct (no dry cuts/freezes), and
+    cultural reels are >25s, preferably 30-40s. A new strong reel jumps
+    ahead of older >80 reels. Rating alone never decides; pronunciation
+    and transitions are part of the rank.
