@@ -1,0 +1,153 @@
+{
+  "reel_id": "R0001_leidenfrost_v2",
+  "title": "لماذا تطفو قطرة الماء فوق مقلاة أشد حرارة؟",
+  "topic": "تأثير لايدنفروست — سينما ثلاثية الأبعاد وفيزياء يومية",
+  "kind": "cultural",
+  "target_duration_s": 35.0,
+  "visual_engine": "webgl_3d",
+  "scene_module": "src/visual/scenes/leidenfrost_cinema_3d.js",
+  "scene_variant": "full_v2",
+  "render_scale": 0.5,
+  "style_profile": {
+    "version": "v2",
+    "topic_family": "phase_change_kitchen_physics",
+    "primary_style": "cinematic_3d",
+    "secondary_styles": ["slow_motion", "macro_microscopic_journey", "scientific_simulation"],
+    "hook_type": "visual_paradox_slomo",
+    "opening_composition": "twin_drop_impact_split_brushed_steel",
+    "palette_family": "obsidian_steel_amber_cyan"
+  },
+  "hook_text": "مِقْلَاةٌ أَبْرَدُ تُبَخِّرُ الْقَطْرَةَ فَوْرًا، وَالْأَسْخَنُ تَجْعَلُهَا تَطْفُو!",
+  "hook_complete_by_s": 1.0,
+  "benefit_promise_by_s": 3.0,
+  "closing_question": "هَلْ جَرَّبْتَ اخْتِبَارَ الْقَطْرَةِ؟",
+  "scientific_term_reveal": {
+    "term": "تأثير لايدنفروست",
+    "beat_index": 3,
+    "after_phenomenon_beat_index": 2
+  },
+  "sources": [
+    {
+      "title": "The Leidenfrost Point: Experimental Study and Assessment of Existing Models (Bernardin & Mudawar, 1999)",
+      "citation": "ASME Journal of Heat Transfer 121(4):894-903 (DOI: 10.1115/1.2826080) — Leidenfrost point on smooth stainless steel is ~193 C (typically ~190-210 C depending on surface finish and thermal history)."
+    },
+    {
+      "title": "The Leidenfrost Phenomenon: Film Boiling of Liquid Droplets on a Flat Plate (Gottfried, Lee & Bell, 1966)",
+      "citation": "Int. J. Heat Mass Transfer 9(11):1167-1187 (DOI: 10.1016/0017-9310(66)90112-8) — film boiling reduces heat transfer sharply; exact lifetime depends strongly on droplet volume, roughness, and plate temperature."
+    },
+    {
+      "title": "Leidenfrost drops (Biance, Clanet & Quéré, 2003) & Leidenfrost Dynamics (Quéré, 2013)",
+      "citation": "Phys. Fluids 15(6):1632-1637 (DOI: 10.1063/1.1572161) and Annu. Rev. Fluid Mech. 45:197-215 (DOI: 10.1146/annurev-fluid-011212-140709) — vapor cushion thickness order ~100 micrometres (0.1 mm)."
+    },
+    {
+      "title": "NIST / IAPWS Representative Equations for the Thermal Conductivity of Water Substance",
+      "citation": "Liquid water (~0.68 W/m·K near 100 C) conducts heat >20x faster than saturated/superheated water vapor (~0.025-0.033 W/m·K across 100-200 C); ratio varies with film temperature."
+    }
+  ],
+  "hooks_compared": [
+    {
+      "id": "C",
+      "type": "visual_paradox_slomo",
+      "text": "سقوط بطيء متزامن لقطرتين على لوح فولاذي مقسوم (نحو 120° مقابل فوق 200°): اليسرى تغلي وتتناثر واليمنى ترتد وتطفو!",
+      "selected": true,
+      "reason": "مفارقة فيزيائية ثلاثية الأبعاد فورية تعمل بلا صوت من الإطار الأول وتوضح السبب بصرياً قبل أي رقم."
+    },
+    {
+      "id": "A",
+      "type": "3d_tracking_chase",
+      "text": "مطاردة كاميرا منخفضة خلف قطرة بلورية تتزلج دون أن تلمس المعدن المتوهّج.",
+      "selected": false,
+      "reason": "مبهرة بصرياً لكنها تفتقر للمقارنة الفورية داخل الإطار الأول — أُدمجت كلقطة ثانية (3.8–7.3s)!"
+    },
+    {
+      "id": "B",
+      "type": "microscopic_plunge",
+      "text": "غوص كاميرا مجهري مباشر تحت القطرة لكشف وسادة البخار بسمك نحو عشر ملم.",
+      "selected": false,
+      "reason": "قوية جداً في الشرح المكبّر لكنها أبطأ قليلاً في تعريف اللغز بالثانية الصفر — أُدمجت كلقطة ثالثة!"
+    }
+  ],
+  "visual_options": [
+    {
+      "id": "V1",
+      "engine": "webgl_3d GLSL ES 3.00 Analytical 3D Raytracing + Volumetric Vapor (scale=0.50 + native 1080x1920 CairoLocal overlay)",
+      "selected": true,
+      "reason": "أسرع ~78× من Blender Cycles على CPU (~2.09 fps مقابل 0.027 fps) مع انكسار ضوئي IOR=1.333 وصناديق إضاءة مستطيلة وظلال مفصولة وبخار حجمي."
+    },
+    {
+      "id": "V2",
+      "engine": "Blender 4.0.2 Cycles CPU (samples=16)",
+      "selected": false,
+      "reason": "جودة ممتازة لكن 37.41 ثانية للإطار الواحد تعني ~10.9 ساعة لريل 35 ثانية دون GPU."
+    },
+    {
+      "id": "V3",
+      "engine": "Canvas2D v1 infographic engine",
+      "selected": false,
+      "reason": "مناسب للموشن جرافيك التحريري لكنه يبدو مسطحاً ومزدحماً بالبطاقات مقارنةً بالسينما ثلاثية الأبعاد."
+    }
+  ],
+  "on_screen_numbers": [
+    { "display": "نحو 120°", "spoken_arabic": ["مئة وعشرين", "مائة وعشرين"] },
+    { "display": "فوق 200°", "spoken_arabic": ["مئتي درجة", "مئتين", "مائتين"] },
+    { "display": "نحو عشر ملم", "spoken_arabic": ["عشر مليمتر", "عشر ملليمتر"] },
+    { "display": "عشرين ضعفاً", "spoken_arabic": ["عشرين ضعفا", "عشرين"] }
+  ],
+  "beats": [
+    {
+      "id": "b1_paradox_impact",
+      "target_start_s": 0.0,
+      "text_tts_vocalized": "مِقْلَاةٌ أَبْرَدُ عِنْدَ نَحْوِ مِئَةٍ وَعِشْرِينَ دَرَجَةً تُبَخِّرُ الْقَطْرَةَ سَرِيعًا، وَفَوْقَ مِئَتَيْ دَرَجَةٍ تَرْتَدُّ وَتَطْفُو كَلُؤلُؤَةٍ! هَذَا سِرُّ الْمِقْلَاةِ غَيْرِ اللَّاصِقَةِ.",
+      "text_subtitle": "مقلاة أبرد عند نحو مئة وعشرين درجة تبخّر القطرة سريعاً، وفوق مئتي درجة ترتدّ وتطفو كلؤلؤة! هذا سرّ المقلاة غير اللاصقة.",
+      "text_display": "الأبرد تبخّر… والأسخن تحفظ | نحو 120° مقابل فوق 200°",
+      "visual_description": "لقطة افتتاحية ثلاثية الأبعاد بطيئة لسقوط قطرتين على لوح فولاذي مقسوم ومصقول: اليسرى تغلي وتتناثر واليمنى ترتد وتطفو بظل مفصول."
+    },
+    {
+      "id": "b2_chase_and_dive",
+      "target_start_s": 7.4,
+      "text_tts_vocalized": "رَاقِبْهَا مِنْ تَحْتٍ: لَا تَلْمِسُ الْمَعْدِنَ، فَأَسْفَلُهَا يَتَبَخَّرُ فَوْرًا وَيَصْنَعُ وِسَادَةَ بُخَارٍ بِنَحْوِ عُشْرِ مِلِيمِتْرٍ تَحْمِلُهَا.",
+      "text_subtitle": "راقبها من تحت: لا تلمس المعدن، فأسفلها يتبخّر فوراً ويصنع وسادة بخار بنحو عشر مليمتر تحملها.",
+      "text_display": "لا تلمس المعدن | تحت القطرة مباشرةً — نحو عشر ملم",
+      "visual_description": "مطاردة كاميرا منخفضة خلف اللؤلؤة المنزلقة ثم غوص مجهري مباشر تحت السطح المتموج داخل فجوة البخار المضيئة."
+    },
+    {
+      "id": "b3_cutaway_shield",
+      "target_start_s": 14.5,
+      "text_tts_vocalized": "الْمَاءُ يُوَصِّلُ الْحَرَارَةَ أَسْرَعَ مِنْ بُخَارِهِ بِأَكْثَرَ مِنْ عِشْرِينَ ضِعْفًا، فَتَعْمَلُ الطَّبَقَةُ كَدِرْعٍ عَازِلٍ.",
+      "text_subtitle": "الماء يوصّل الحرارة أسرع من بخاره بأكثر من عشرين ضعفاً، فتعمل الطبقة كدرع عازل.",
+      "text_display": "تلامس مباشر مقابل درع بخار عازل بأكثر من عشرين ضعفاً",
+      "visual_description": "مقطع ثلاثي الأبعاد حقيقي يظهر نبضات حرارة تنطلق نحو الماء المباشر يساراً وترتد وتبطؤ عند حاجز البخار يميناً دون أي صناديق لوحية."
+    },
+    {
+      "id": "b4_term_reveal",
+      "target_start_s": 20.5,
+      "text_tts_vocalized": "هَذَا تَأثِيرُ لَايْدِنْفُرُوسْت، وَيَتَغَيَّرُ زَمَنُ بَقَائِهِ حَسَبَ حَجْمِ الْقَطْرَةِ وَخُشُونَةِ السَّطْحِ.",
+      "text_subtitle": "هذا تأثير لايدنفروست، ويتغيّر زمن بقائه حسب حجم القطرة وخشونة السطح.",
+      "text_display": "تأثير لايدنفروست",
+      "visual_description": "لقطة عريضة سينمائية لعدّة لآلئ مائية تتراقص فوق سطح الفولاذ الدافئ مع ظهور هادئ لعنوان الظاهرة بعد اكتمال الفهم."
+    },
+    {
+      "id": "b5_practical_and_loop",
+      "target_start_s": 26.8,
+      "text_tts_vocalized": "عِنْدَ مِئَةٍ وَعِشْرِينَ تَلْتَصِقُ، وَفَوْقَ مِئَتَيْ دَرَجَةٍ تَنْزَلِقُ؛ لِلسَّطْحِ غَيْرِ الْمَطْلِيِّ فَقَط. هَلْ جَرَّبْتَهُ؟",
+      "text_subtitle": "عند مئة وعشرين تلتصق، وفوق مئتي درجة تنزلق؛ للسطح غير المطلي فقط. هل جرّبته؟",
+      "text_display": "نحو 120° تلتصق | فوق 200° تنزلق | للستانلس غير المطلي فقط",
+      "visual_description": "مقربة للسطح الأبرد ثم انزلاقة سريعة نحو السطح الأسخن ثم ارتفاع تدريجي سلس بالكاميرا يعيد المشهد إلى نفس إطار الصفر تماماً."
+    }
+  ],
+  "sfx_events": [
+    { "t": 0.35, "kind": "soft_pop", "gain_db": -14 },
+    { "t": 0.55, "kind": "steam_hiss", "gain_db": -19 },
+    { "t": 3.70, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 7.20, "kind": "air_whoosh", "gain_db": -13 },
+    { "t": 8.60, "kind": "steam_hiss", "gain_db": -18 },
+    { "t": 11.70, "kind": "air_whoosh", "gain_db": -15 },
+    { "t": 14.50, "kind": "tick_click", "gain_db": -17 },
+    { "t": 16.30, "kind": "lock_snap", "gain_db": -15 },
+    { "t": 20.90, "kind": "steam_hiss", "gain_db": -18 },
+    { "t": 25.50, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 26.80, "kind": "soft_pop", "gain_db": -15 },
+    { "t": 30.20, "kind": "air_whoosh", "gain_db": -15 },
+    { "t": 31.10, "kind": "lock_snap", "gain_db": -17 }
+  ]
+}

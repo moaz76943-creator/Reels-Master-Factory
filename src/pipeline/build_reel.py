@@ -32,7 +32,8 @@ if str(ROOT) not in sys.path:
 from src.arabic import arabic_tts_lint, script_validator  # noqa: E402
 from src.audio import sfx_synth, voice_engine  # noqa: E402
 from src.quality import qa_gate  # noqa: E402
-from src.visual import renderer  # noqa: E402
+from src.visual.engines import engine_dependency_files, resolve_engine  # noqa: E402
+from src.visual.engines.base import compute_content_digest  # noqa: E402
 
 DICT_DEFAULT = ROOT / "contributions/MUSE-03/ARABIC_ERROR_DICTIONARY.json"
 
@@ -166,6 +167,10 @@ def run_pipeline(
     resume: bool = False,
     preset: str = "medium",
     crf: int = 18,
+    engine_override: str | None = None,
+    variant_override: str | None = None,
+    scale_override: float | None = None,
+    max_frames: int | None = None,
 ) -> dict:
     spec_path = reel_dir / "reel_spec.json"
     rights_path = reel_dir / "rights_manifest.json"
@@ -173,12 +178,19 @@ def run_pipeline(
     base_rights = json.loads(rights_path.read_text(encoding="utf-8"))
     reel_id = spec["reel_id"]
 
+    sel = resolve_engine(
+        spec,
+        engine_override=engine_override,
+        variant_override=variant_override,
+        scale_override=scale_override,
+    )
+
     out_dir.mkdir(parents=True, exist_ok=True)
     state_path = out_dir / "state.json"
     state = _load_state(state_path) if resume else {"reel_id": reel_id, "stages": {}}
     stages = state["stages"]
 
-    spec_hash = _sha256_text(spec_path.read_text(encoding="utf-8"))
+    spec_hash = compute_content_digest([spec_path], params={"stage": "spec"})
     t_start = time.time()
 
     # Stage 1: validate_script
@@ -243,12 +255,40 @@ def run_pipeline(
     else:
         print("[2/5] build_audio (cached)", flush=True)
 
-    # Stage 3: render_visual
-    vis_hash = _sha256_text(f"{audio_hash}:{preset}:{crf}:{Path(ROOT / 'src/visual/scenes/leidenfrost_reel.js').read_text(encoding='utf-8')[:2000]}")
+    # Stage 3: render_visual (full-file SHA-256 digest across scene, engine, runner, font, timing, cues, spec)
+    dep_files = [*engine_dependency_files(sel), spec_path, timing_path, cues_path]
+    vis_hash = compute_content_digest(
+        dep_files,
+        params={
+            "audio_hash": audio_hash,
+            "engine": sel.name,
+            "scene_module": sel.scene_module,
+            "scene_variant": sel.scene_variant,
+            "render_scale": sel.render_scale,
+            "preset": preset,
+            "crf": crf,
+            "max_frames": max_frames,
+        },
+    )
     visual_mp4 = out_dir / "visual_only.mp4"
     if not (resume and stages.get("render_visual", {}).get("hash") == vis_hash and visual_mp4.is_file()):
-        print("[3/5] render_visual (Chromium Canvas2D/3D -> FFmpeg H.264)...", flush=True)
-        rmet = renderer.render_video(timing_path, cues_path, visual_mp4, preset=preset, crf=crf)
+        print(
+            f"[3/5] render_visual (engine={sel.name}, scene={sel.scene_module}, "
+            f"variant={sel.scene_variant}, scale={sel.render_scale})...",
+            flush=True,
+        )
+        rmet = sel.module.render_video(
+            timing_path,
+            cues_path,
+            visual_mp4,
+            scene_module=sel.scene_module,
+            spec_json=spec_path,
+            scene_variant=sel.scene_variant,
+            render_scale=sel.render_scale,
+            preset=preset,
+            crf=crf,
+            max_frames=max_frames,
+        )
         (out_dir / "render_metrics.json").write_text(
             json.dumps(rmet, ensure_ascii=False, indent=2), encoding="utf-8"
         )
@@ -318,6 +358,10 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--resume", action="store_true", help="reuse cached stages from state.json")
     ap.add_argument("--preset", default="medium")
     ap.add_argument("--crf", type=int, default=18)
+    ap.add_argument("--engine", choices=("canvas2d", "webgl_3d", "blender_cli"), default=None)
+    ap.add_argument("--scene-variant", default=None)
+    ap.add_argument("--render-scale", type=float, default=None)
+    ap.add_argument("--max-frames", type=int, default=None)
     args = ap.parse_args(argv)
     if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
         print("error: ffmpeg/ffprobe required on PATH", file=sys.stderr)
@@ -335,6 +379,10 @@ def main(argv: list[str] | None = None) -> int:
             resume=args.resume,
             preset=args.preset,
             crf=args.crf,
+            engine_override=args.engine,
+            variant_override=args.scene_variant,
+            scale_override=args.render_scale,
+            max_frames=args.max_frames,
         )
     except (OSError, RuntimeError, ValueError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)

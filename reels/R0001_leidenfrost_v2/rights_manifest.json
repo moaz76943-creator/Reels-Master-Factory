@@ -1,0 +1,51 @@
+{
+  "reel_id": "R0001_leidenfrost_v2",
+  "generated_at": "2026-12-22",
+  "voice": {
+    "engine_id": "edge_tts_prototype",
+    "provider": "Microsoft Edge Read Aloud (via edge-tts 7.4.2)",
+    "voice_name": "ar-SA-HamedNeural",
+    "layers": {
+      "code": "LGPL-3.0 (edge-tts client library only; does NOT cover service voices)",
+      "weights_or_service": "UNKNOWN — hosted Microsoft Edge Read Aloud service, no local open weights",
+      "training_data": "UNKNOWN — proprietary Microsoft dataset",
+      "reference_voice": "UNKNOWN — proprietary Microsoft voice actor agreement",
+      "voice_identity": "UNKNOWN — no commercial license granted to Edge Read Aloud output",
+      "output": "UNKNOWN — Microsoft Product Terms restrict commercial TTS output rights to Paid Azure S0 only"
+    },
+    "commercial_eligible": false,
+    "publish_blocked": true,
+    "owner_listening_approved": false,
+    "resolution_path": "Swap audio via build_reel.py --backend human_wav --voice-wav <consented_male.wav> --consent-id <id> OR SILMA TTS v1 (Apache-2.0) with owned <8s male reference WAV."
+  },
+  "fonts": [
+    {
+      "name": "Cairo Variable Font (assets/fonts/Cairo-Variable.ttf)",
+      "sha256": "667c987182391c91f4e57a2f455b1794fb5e3ee6ca4ef3383e86bb690fa9c964",
+      "license": "SIL Open Font License 1.1 (OFL-1.1)",
+      "source": "https://github.com/google/fonts (ofl/cairo)",
+      "commercial_eligible": true
+    }
+  ],
+  "sfx": [
+    {
+      "name": "Procedural non-musical SFX (src/audio/sfx_synth.py)",
+      "kind": "non_musical_procedural_sfx",
+      "license": "First-party original generated code output (MIT/repo license)",
+      "commercial_eligible": true
+    }
+  ],
+  "visuals": [
+    {
+      "name": "Procedural WebGL2 GLSL ES 3.00 3D scene (src/visual/scenes/leidenfrost_cinema_3d.js)",
+      "license": "First-party original procedural shader rendering",
+      "commercial_eligible": true
+    }
+  ],
+  "script_sources": [
+    { "title": "Bernardin & Mudawar (1999), ASME J. Heat Transfer 121(4):894-903", "doi": "10.1115/1.2826080" },
+    { "title": "Gottfried, Lee & Bell (1966), Int. J. Heat Mass Transfer 9(11):1167-1187", "doi": "10.1016/0017-9310(66)90112-8" },
+    { "title": "Biance, Clanet & Quéré (2003) / Quéré (2013)", "doi": "10.1063/1.1572161 ; 10.1146/annurev-fluid-011212-140709" },
+    { "title": "NIST / IAPWS Water Thermal Conductivity Equations", "reference": "Liquid ~0.68 W/m·K vs vapor ~0.025-0.033 W/m·K (>20x ratio depending on film temperature)" }
+  ]
+}

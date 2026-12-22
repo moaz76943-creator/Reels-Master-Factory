@@ -44,7 +44,7 @@ RED_LINE_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
     ("music", re.compile(r"\b(music|bgm|soundtrack|song|melody)\b|موسيقى|موسيقي|أغنية|اغنية|لحن", re.I)),
     ("women_girls", re.compile(r"\b(woman|women|girl|girls|female)\b|امرأة|نساء|فتاة|فتيات|بنات|أنثى", re.I)),
     ("people_faces", re.compile(r"\b(person|people|face|faces|human|man|boy|actor)\b|شخص|أشخاص|اشخاص|وجوه|وجه\s|إنسان|انسان|بشر|رجل\s+في\s+الصورة", re.I)),
-    ("animals", re.compile(r"\b(animal|animals|cat|dog|bird|fish|lion|horse|insect)\b|حيوان|حيوانات|قطة|كلب|طائر|عصفور|أسد|حصان|سمكة|حشرة", re.I)),
+    ("animals", re.compile(r"\b(animal|animals|cat|dog|bird|fish|lion|horse|insect)\b|حيوان|حيوانات|(?<!ل)قطة|كلب|طائر|عصفور|أسد|حصان|سمكة|حشرة", re.I)),
     ("sharp_tools", re.compile(r"\b(knife|knives|blade|razor|scissors|sword|needle)\b|سكين|سكاكين|شفرة|موس|مقص|سيف|أداة\s+حادة|أدوات\s+حادة", re.I)),
     ("alcohol_smoking", re.compile(r"\b(alcohol|wine|beer|vodka|cigarette|smoking|tobacco|vape)\b|كحول|خمر|نبيذ|بيرة|تدخين|سيجارة|سجائر|تبغ|فيب|دخان\s+السجائر", re.I)),
     ("religious_symbols", re.compile(r"\b(mosque|church|cross|temple|bible|quran|prayer|god|allah)\b|مسجد|كنيسة|صليب|معبد|صلاة|قرآن|رمز\s+ديني|دلالات\s+دينية", re.I)),

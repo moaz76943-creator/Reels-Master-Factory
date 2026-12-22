@@ -77,6 +77,7 @@ def render_video(
     crf: int = 18,
     max_frames: int | None = None,
     chrome_path: str | None = None,
+    scene_module: str = "src/visual/scenes/leidenfrost_reel.js",
 ) -> dict:
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg not found on PATH")
@@ -129,7 +130,8 @@ def render_video(
             browser = p.chromium.launch(**launch_kwargs)
             page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
             page.on("pageerror", lambda err: print(f"[pageerror] {err}", file=sys.stderr))
-            url = f"http://127.0.0.1:{port}/src/visual/storyboard_runner.html"
+            scene_url = "/" + str(scene_module).lstrip("/")
+            url = f"http://127.0.0.1:{port}/src/visual/storyboard_runner.html?scene={scene_url}"
             page.goto(url, wait_until="load")
             init_info = page.evaluate(
                 "([tUrl, cUrl]) => window.initScene(tUrl, cUrl)",

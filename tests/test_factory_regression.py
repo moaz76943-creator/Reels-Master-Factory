@@ -35,9 +35,11 @@ if str(ROOT) not in sys.path:
 
 from src.arabic import arabic_tts_lint, script_validator  # noqa: E402
 from src.audio import audio_qc, sfx_synth  # noqa: E402
-from src.pipeline import build_reel, scheduler  # noqa: E402
-from src.quality import motion_audit, rights_gate, video_probe  # noqa: E402
+from src.pipeline import build_reel, scheduler, style_registry  # noqa: E402
+from src.quality import creative_critic, motion_audit, rights_gate, video_probe  # noqa: E402
 from src.subtitles import rtl_karaoke_renderer  # noqa: E402
+from src.visual.engines import resolve_engine  # noqa: E402
+from src.visual.engines.base import compute_content_digest  # noqa: E402
 
 
 class VideoProbeRegressionTests(unittest.TestCase):
@@ -304,6 +306,132 @@ class SchedulerAndRendererRegressionTests(unittest.TestCase):
             build_reel._save_state(sp, {"stages": {"validate_script": {"status": "DONE", "hash": "abc"}}})
             loaded = build_reel._load_state(sp)
             self.assertEqual(loaded["stages"]["validate_script"]["hash"], "abc")
+
+
+class EngineAndCriticRegressionTests(unittest.TestCase):
+    def test_visual_cache_hash_detects_edit_past_2000_chars(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            scene = Path(tmp) / "scene.js"
+            base_src = ("// header\n" * 250) + "const gain = 1.0;\n" + ("// tail\n" * 250)
+            self.assertGreater(len(base_src), 4000)
+            scene.write_text(base_src, encoding="utf-8")
+            d1 = compute_content_digest([scene], params={"crf": 18, "scale": 0.667})
+            # Flip 1 character well past byte 2000 (at ~offset 3500).
+            mod_src = base_src.replace("gain = 1.0", "gain = 1.1", 1)
+            idx = next(i for i, (a, b) in enumerate(zip(base_src, mod_src)) if a != b)
+            self.assertGreater(idx, 2000)
+            scene.write_text(mod_src, encoding="utf-8")
+            d2 = compute_content_digest([scene], params={"crf": 18, "scale": 0.667})
+            self.assertNotEqual(d1, d2)
+
+    def test_engine_decoupled_from_leidenfrost_scene(self):
+        s_3d = resolve_engine({
+            "visual_engine": "webgl_3d",
+            "scene_module": "src/visual/scenes/custom_optics_3d.js",
+            "scene_variant": "macro_dive",
+            "render_scale": 0.75,
+        })
+        self.assertEqual(s_3d.name, "webgl_3d")
+        self.assertEqual(s_3d.scene_module, "src/visual/scenes/custom_optics_3d.js")
+        self.assertEqual(s_3d.scene_variant, "macro_dive")
+        self.assertAlmostEqual(s_3d.render_scale, 0.75)
+
+        s_c2d = resolve_engine({"visual_engine": "canvas2d", "scene_module": "src/visual/scenes/other.js"})
+        self.assertEqual(s_c2d.name, "canvas2d")
+        self.assertEqual(s_c2d.scene_module, "src/visual/scenes/other.js")
+
+    def test_style_registry_flags_repetitive_template_and_passes_diverse_style(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            hist = Path(tmp) / "history.json"
+            hist.write_text(json.dumps({"schema_version": 1, "entries": [{
+                "reel_id": "R0001", "version": "v1",
+                "primary_style": "advanced_motion_graphics", "engine": "canvas2d",
+                "hook_type": "contradiction", "opening_composition": "split_dual_discs",
+                "palette_family": "navy_cyan",
+            }]}), encoding="utf-8")
+            dup = {
+                "reel_id": "R0002", "visual_engine": "canvas2d",
+                "style_profile": {
+                    "version": "v1", "primary_style": "advanced_motion_graphics",
+                    "hook_type": "contradiction", "opening_composition": "split_dual_discs",
+                    "palette_family": "navy_cyan",
+                },
+            }
+            diverse = {
+                "reel_id": "R0001", "visual_engine": "webgl_3d",
+                "style_profile": {
+                    "version": "v2", "primary_style": "cinematic_3d",
+                    "hook_type": "visual_paradox_slomo", "opening_composition": "orbital_twin_drop_impact",
+                    "palette_family": "obsidian_steel_amber",
+                },
+            }
+            self.assertEqual(style_registry.check_similarity(dup, history_path=hist)["verdict"], "FLAG_SIMILARITY")
+            self.assertEqual(style_registry.check_similarity(diverse, history_path=hist)["verdict"], "PASS_DIVERSE")
+
+    def test_creative_critic_flags_stagnant_opening_and_passes_dynamic_cuts(self):
+        h, w = 160, 90
+        yy, xx = np.mgrid[0:h, 0:w]
+        # Stagnant clip: 12s (24 frames @ 2fps) with identical layout.
+        static_frame = np.stack([
+            np.clip(120 + 60 * np.sin(xx * 0.15), 0, 255),
+            np.clip(120 + 60 * np.cos(yy * 0.12), 0, 255),
+            np.full((h, w), 140),
+        ], axis=-1).astype(np.uint8)
+        stagnant_clip = np.stack([static_frame.copy() for _ in range(24)], axis=0)
+        r_bad = creative_critic.analyze_frames_rgb(stagnant_clip, fps=2.0)
+        self.assertGreater(r_bad["opening_hold_s"], 4.5)
+        self.assertTrue(any("OPENING_STAGNANT" in f for f in r_bad["flags"]))
+        self.assertEqual(r_bad["verdict"], "WARN_CREATIVE_DEFECTS")
+
+        # Dynamic clip: distinct compositions every 2.5s (5 frames @ 2fps) with strong hero motion.
+        dyn_frames = []
+        for i in range(24):
+            shot = i // 5
+            cx = (0.25 + 0.5 * ((shot * 0.37) % 1.0)) * w + (i % 5) * 4
+            cy = (0.28 + 0.25 * ((shot * 0.61) % 1.0)) * h + (i % 5) * 3
+            dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+            blob = np.clip(240 * np.exp(-(dist ** 2) / (2 * 14 ** 2)), 0, 255)
+            bg = np.full((h, w), 12 + (shot % 3) * 18, dtype=np.float32)
+            f = np.stack([bg + blob * 0.9, bg + blob * 0.7, bg + blob], axis=-1)
+            dyn_frames.append(np.clip(f, 0, 255).astype(np.uint8))
+        r_good = creative_critic.analyze_frames_rgb(np.stack(dyn_frames, axis=0), fps=2.0)
+        self.assertLessEqual(r_good["opening_hold_s"], 4.5)
+        self.assertGreaterEqual(r_good["composition_segments"], 4)
+
+    def test_webgl_3d_renders_karaoke_cues_from_real_schema(self):
+        from src.visual.engines import webgl_3d
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            td = Path(tmp)
+            timing_p = td / "timing_plan.json"
+            cues_p = td / "cues_karaoke.json"
+            timing_p.write_text(json.dumps({"total_duration_s": 4.0, "beats": []}), encoding="utf-8")
+            cues_p.write_text(json.dumps({
+                "cues": [{
+                    "text": "مقلاة أبرد",
+                    "start": 0.0,
+                    "end": 2.0,
+                    "words": [
+                        {"text": "مقلاة", "start": 0.0, "end": 1.0},
+                        {"text": "أبرد", "start": 1.0, "end": 2.0},
+                    ],
+                }]
+            }, ensure_ascii=False), encoding="utf-8")
+            res = webgl_3d.render_stills(
+                [0.5], td,
+                scene_module="src/visual/scenes/leidenfrost_cinema_3d.js",
+                timing_json=timing_p,
+                cues_json=cues_p,
+                scene_variant="full_v2",
+                render_scale=0.35,
+                total_duration_s=4.0,
+                prefix="karaoke_test",
+            )
+            self.assertTrue(res["font_loaded"], "CairoLocal font must load before Frame 0")
+            img = np.asarray(Image.open(res["stills"][0]).convert("L"), dtype=np.uint8)
+            cap = img[1430:1530, 180:900]
+            self.assertGreaterEqual(int(cap.max()), 200, "Karaoke subtitle text must render bright pixels")
+            self.assertGreaterEqual(int((cap >= 200).sum()), 500, "Karaoke subtitle text missing in caption band")
 
 
 if __name__ == "__main__":

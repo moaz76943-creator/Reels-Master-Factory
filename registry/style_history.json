@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "reel_id": "R0001_leidenfrost",
+      "version": "v1",
+      "date": "2026-12-22",
+      "topic_family": "phase_change_kitchen_physics",
+      "primary_style": "advanced_motion_graphics",
+      "secondary_styles": [
+        "interactive_comparisons"
+      ],
+      "engine": "canvas2d",
+      "hook_type": "contradiction",
+      "opening_composition": "split_dual_discs_with_ring_cards",
+      "palette_family": "dark_navy_cyan_orange",
+      "status": "REJECTED_CREATIVE_BENCHMARK_ONLY"
+    },
+    {
+      "reel_id": "R0001_leidenfrost_v2",
+      "version": "v2",
+      "topic_family": "phase_change_kitchen_physics",
+      "primary_style": "cinematic_3d",
+      "secondary_styles": [
+        "slow_motion",
+        "macro_microscopic_journey",
+        "scientific_simulation"
+      ],
+      "engine": "webgl_3d",
+      "hook_type": "visual_paradox_slomo",
+      "opening_composition": "twin_drop_impact_split_brushed_steel",
+      "palette_family": "obsidian_steel_amber_cyan",
+      "date": "",
+      "status": "PROTOTYPE"
+    }
+  ]
+}

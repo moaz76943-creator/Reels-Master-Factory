@@ -1,0 +1,1207 @@
+// True-3D WebGL2 GLSL ES 3.00 Raymarching + Photorealistic Optical Water + PBR Steel
+// Optimized for CPU SwiftShader (zero fbm in mapScene, sky skip, tight bounding early-outs,
+// analytic soft shadows, bounded 6-step fbm2 steam, fast analytic refraction).
+// Zero UI dashboard boxes, zero CDN, 100% offline + native 1080x1920 CairoLocal overlay.
+
+const VS_SRC = `#version 300 es
+in vec2 a_pos;
+void main() {
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
+`;
+
+const FS_SRC = `#version 300 es
+precision highp float;
+out vec4 fragColor;
+
+uniform vec2 u_res;
+uniform float u_time;
+uniform float u_shotTime;
+uniform float u_shotDur;
+uniform int u_shot;       // 0=split_paradox, 1=chase_track, 2=micro_gap, 3=cutaway_thermal, 4=hero_dance, 5=test_cool, 6=test_hot, 7=loop_crane
+uniform vec3 u_ro;
+uniform vec3 u_ta;
+uniform float u_fov;
+uniform float u_roll;
+uniform float u_split;
+uniform float u_heatGlow;
+uniform float u_dropH;
+uniform int u_dropCount;
+uniform vec4 u_dropPos[5];     // xyz=center, w=rad
+uniform vec4 u_dropMeta[5];    // x=squash, y=flatRatio, z=phase, w=id
+uniform float u_dropRipple[5];
+uniform int u_sphereCount;
+uniform vec4 u_spherePos[10];  // xyz=center, w=rad
+uniform float u_sphereId[10];
+uniform vec4 u_puddle;         // xyz=center, w=effR (<=0 disables)
+uniform vec2 u_causticPos;
+
+// ---------- Fast Hash & 2-Octave Noise ----------
+float hash21(vec2 p) {
+  p = fract(p * vec2(123.34, 456.21));
+  p += dot(p, p + 45.32);
+  return fract(p.x * p.y);
+}
+
+float noise2(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  f = f * f * (3.0 - 2.0 * f);
+  float a = hash21(i);
+  float b = hash21(i + vec2(1.0, 0.0));
+  float c = hash21(i + vec2(0.0, 1.0));
+  float d = hash21(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+float fbm2(vec2 p) {
+  float v = 0.62 * noise2(p);
+  p = mat2(0.8, 0.6, -0.6, 0.8) * p * 2.05 + vec2(13.1, 7.7);
+  v += 0.38 * noise2(p);
+  return v;
+}
+
+// ---------- Exact Analytical Hit Record ----------
+struct Hit {
+  float t;
+  float tExit;
+  vec3 n;
+  float id;       // 0=miss, 1=steel, 2=crystal_leidenfrost, 3=boiling_puddle/bubble, 4=splash_drop
+  vec3 center;
+  vec3 rad;
+  float onCap;    // 0=curved, 1=bottom flat cap, 2=z=0 cutaway slice
+};
+
+Hit makeMiss() {
+  return Hit(1e5, 1e5, vec3(0.0, 1.0, 0.0), 0.0, vec3(0.0), vec3(1.0), 0.0);
+}
+
+// Exact analytical disc pan (y=0) + raised beveled forged stainless rim (ZERO marching!)
+void hitDiscPan(vec3 ro, vec3 rd, float rInner, float rOuter, float rimH, inout Hit best) {
+  // Flat interior cooking plane y = 0.0
+  if (abs(rd.y) > 1e-6) {
+    float t = -ro.y / rd.y;
+    if (t > 0.001 && t < best.t) {
+      vec3 p = ro + rd * t;
+      if (dot(p.xz, p.xz) <= rInner * rInner) {
+        best = Hit(t, t, vec3(0.0, 1.0, 0.0), 1.0, vec3(0.0), vec3(rInner), 0.0);
+      }
+    }
+    // Top annular forged rim lip y = rimH
+    float tLip = (rimH - ro.y) / rd.y;
+    if (tLip > 0.001 && tLip < best.t) {
+      vec3 p = ro + rd * tLip;
+      float rr2 = dot(p.xz, p.xz);
+      if (rr2 >= rInner * rInner && rr2 <= rOuter * rOuter) {
+        best = Hit(tLip, tLip, vec3(0.0, 1.0, 0.0), 1.0, vec3(0.0), vec3(rOuter), 0.0);
+      }
+    }
+  }
+
+  // Inner vertical cylinder wall r = rInner, y in [0.0, rimH]
+  float a = dot(rd.xz, rd.xz);
+  if (a > 1e-6) {
+    float b = dot(ro.xz, rd.xz);
+    float cIn = dot(ro.xz, ro.xz) - rInner * rInner;
+    float dIn = b * b - a * cIn;
+    if (dIn > 0.0) {
+      float s = sqrt(dIn);
+      float t0 = (-b - s) / a;
+      float t1 = (-b + s) / a;
+      // Camera inside pan sees far wall t1; outside may hit t0
+      float tc = (t0 > 0.001 && (ro.y + rd.y * t0 >= 0.0 && ro.y + rd.y * t0 <= rimH)) ? t0 : t1;
+      if (tc > 0.001 && tc < best.t) {
+        vec3 p = ro + rd * tc;
+        if (p.y >= 0.0 && p.y <= rimH) {
+          vec3 nIn = -normalize(vec3(p.x, 0.0, p.z));
+          if (dot(nIn, rd) > 0.0) nIn = -nIn;
+          best = Hit(tc, tc, nIn, 1.0, vec3(0.0), vec3(rInner), 0.0);
+        }
+      }
+    }
+    // Outer forged pan skirt r = rOuter, y in [-0.30, rimH]
+    float cOut = dot(ro.xz, ro.xz) - rOuter * rOuter;
+    float dOut = b * b - a * cOut;
+    if (dOut > 0.0) {
+      float s = sqrt(dOut);
+      float t0 = (-b - s) / a;
+      if (t0 > 0.001 && t0 < best.t) {
+        vec3 p = ro + rd * t0;
+        if (p.y >= -0.30 && p.y <= rimH) {
+          best = Hit(t0, t0, normalize(vec3(p.x, 0.0, p.z)), 1.0, vec3(0.0), vec3(rOuter), 0.0);
+        }
+      }
+    }
+  }
+}
+
+// Exact analytical AABB slab for Shot 3 thermal cutaway
+void hitBoxSlab(vec3 ro, vec3 rd, vec3 bMin, vec3 bMax, float id, inout Hit best) {
+  vec3 safeRd = vec3(
+    abs(rd.x) < 1e-6 ? 1e-6 : rd.x,
+    abs(rd.y) < 1e-6 ? 1e-6 : rd.y,
+    abs(rd.z) < 1e-6 ? 1e-6 : rd.z
+  );
+  vec3 invD = 1.0 / safeRd;
+  vec3 t1 = (bMin - ro) * invD;
+  vec3 t2 = (bMax - ro) * invD;
+  vec3 tMinV = min(t1, t2);
+  vec3 tMaxV = max(t1, t2);
+  float tNear = max(max(tMinV.x, tMinV.y), tMinV.z);
+  float tFar = min(min(tMaxV.x, tMaxV.y), tMaxV.z);
+  if (tFar > max(tNear, 0.001) && tNear > 0.001 && tNear < best.t) {
+    vec3 n;
+    if (tNear == tMinV.x) n = vec3(rd.x > 0.0 ? -1.0 : 1.0, 0.0, 0.0);
+    else if (tNear == tMinV.y) n = vec3(0.0, rd.y > 0.0 ? -1.0 : 1.0, 0.0);
+    else n = vec3(0.0, 0.0, rd.z > 0.0 ? -1.0 : 1.0);
+    best = Hit(tNear, tFar, n, id, (bMin + bMax) * 0.5, (bMax - bMin) * 0.5, 0.0);
+  }
+}
+
+// Exact analytical oblate Leidenfrost droplet with interval CSG (y>=yMin flat cushion, optional z<=0 cutaway)
+void hitDroplet(
+  vec3 ro, vec3 rd, vec3 center, float rad, float squash,
+  float flatRatio, float phase, float rippleAmp, bool clipZ0,
+  float id, inout Hit best
+) {
+  float sy = max(0.54, 1.0 - squash * 0.28);
+  float sxz = 1.0 / sqrt(sy);
+  vec3 rVec = vec3(rad * sxz, rad * sy * 0.78, rad * sxz);
+
+  vec3 oc = (ro - center) / rVec;
+  vec3 rdS = rd / rVec;
+  float a = dot(rdS, rdS);
+  float b = dot(oc, rdS);
+  float c = dot(oc, oc) - 1.0;
+  float disc = b * b - a * c;
+  if (disc <= 0.0) return;
+
+  float sq = sqrt(disc);
+  float tEnter = (-b - sq) / a;
+  float tExit = (-b + sq) / a;
+  if (tExit <= 0.001 || tEnter >= best.t) return;
+
+  float yMin = center.y - rVec.y * flatRatio;
+  float enterCap = 0.0;
+
+  if (abs(rd.y) > 1e-6) {
+    float ty = (yMin - ro.y) / rd.y;
+    if (rd.y > 0.0) {
+      if (ty > tEnter) { tEnter = ty; enterCap = 1.0; }
+    } else {
+      if (ty < tExit) { tExit = ty; }
+    }
+  } else if (ro.y < yMin) {
+    return;
+  }
+
+  if (clipZ0) {
+    if (abs(rd.z) > 1e-6) {
+      float tz = -ro.z / rd.z;
+      if (rd.z < 0.0) {
+        if (tz > tEnter) { tEnter = tz; enterCap = 2.0; }
+      } else {
+        if (tz < tExit) { tExit = tz; }
+      }
+    } else if (ro.z > 0.0) {
+      return;
+    }
+  }
+
+  if (tEnter >= tExit || tEnter <= 0.001 || tEnter >= best.t) return;
+
+  vec3 p = ro + rd * tEnter;
+  vec3 n;
+  if (enterCap > 1.5) {
+    n = vec3(0.0, 0.0, 1.0);
+  } else if (enterCap > 0.5) {
+    n = vec3(0.0, -1.0, 0.0);
+  } else {
+    n = normalize((p - center) / (rVec * rVec));
+    // Soft meniscus curl near flat Leidenfrost bottom cushion
+    if (flatRatio < 0.85) {
+      float seamT = 1.0 - smoothstep(0.0, rad * 0.14, p.y - yMin);
+      if (seamT > 0.0) {
+        n = normalize(mix(n, normalize(vec3(n.x, -0.58, n.z)), seamT * 0.48));
+      }
+    }
+    if (rippleAmp > 0.0) {
+      vec3 q = p - center;
+      float rr = length(q.xz);
+      float ph1 = rr * 12.0 - u_time * 8.0 + phase;
+      float ph2 = q.x * 10.0 + q.z * 8.0 + u_time * 5.0 + phase;
+      vec2 grad = (q.xz / max(rr, 0.05)) * cos(ph1) * 0.60 - vec2(sin(ph2), 0.8 * sin(ph2)) * 0.40;
+      n = normalize(n + vec3(grad.x, 0.0, grad.y) * rippleAmp);
+    }
+  }
+  best = Hit(tEnter, tExit, n, id, center, rVec, enterCap);
+}
+
+// Exact analytical sphere intersection for bubbles and splash droplets
+void hitSphere(vec3 ro, vec3 rd, vec3 center, float rad, float id, inout Hit best) {
+  vec3 oc = ro - center;
+  float b = dot(oc, rd);
+  float c = dot(oc, oc) - rad * rad;
+  float disc = b * b - c;
+  if (disc <= 0.0) return;
+  float t = -b - sqrt(disc);
+  if (t > 0.001 && t < best.t) {
+    vec3 p = ro + rd * t;
+    best = Hit(t, -b + sqrt(disc), (p - center) / rad, id, center, vec3(rad), 0.0);
+  }
+}
+
+// Analytical boiling wet puddle dome (clipped at y>=0; bubbles hoisted to u_spherePos)
+void hitBoilingPuddle(vec3 ro, vec3 rd, vec3 center, float effR, inout Hit best) {
+  vec3 rVec = vec3(effR, 0.082, effR);
+  vec3 oc = (ro - center) / rVec;
+  vec3 rdS = rd / rVec;
+  float a = dot(rdS, rdS);
+  float b = dot(oc, rdS);
+  float c = dot(oc, oc) - 1.0;
+  float disc = b * b - a * c;
+  if (disc > 0.0) {
+    float sq = sqrt(disc);
+    float t0 = (-b - sq) / a;
+    float t1 = (-b + sq) / a;
+    if (t1 > 0.001 && t0 < best.t && t0 > 0.001) {
+      vec3 p = ro + rd * t0;
+      if (p.y >= 0.0) {
+        vec3 n = normalize((p - center) / (rVec * rVec));
+        vec2 q = p.xz - center.xz;
+        float cx = cos(q.x * 16.0 + u_time * 5.2) * cos(q.y * 15.0 - u_time * 4.4);
+        float cz = sin(q.x * 15.0 + u_time * 4.6) * sin(q.y * 16.0 - u_time * 5.0);
+        n = normalize(n + vec3(cx, 0.0, cz) * 0.16);
+        best = Hit(t0, t1, n, 3.0, center, rVec, 0.0);
+      }
+    }
+  }
+}
+
+// ---------- Exact Analytical Scene Tracer (Hoisted Uniform Primitives) ----------
+Hit traceScene(vec3 ro, vec3 rd) {
+  Hit best = makeMiss();
+
+  if (u_shot == 3) {
+    hitBoxSlab(ro, rd, vec3(-2.9, -0.62, -2.2), vec3(2.9, 0.0, 0.0), 1.0, best);
+  } else {
+    hitDiscPan(ro, rd, 2.74, 2.98, 0.22, best);
+  }
+
+  if (u_puddle.w > 0.0) {
+    hitBoilingPuddle(ro, rd, u_puddle.xyz, u_puddle.w, best);
+  }
+
+  bool clipZ0 = (u_shot == 3);
+  for (int i = 0; i < 5; i++) {
+    if (i >= u_dropCount) break;
+    vec4 dp = u_dropPos[i];
+    vec4 dm = u_dropMeta[i];
+    hitDroplet(ro, rd, dp.xyz, dp.w, dm.x, dm.y, dm.z, u_dropRipple[i], clipZ0, dm.w, best);
+  }
+  for (int i = 0; i < 10; i++) {
+    if (i >= u_sphereCount) break;
+    vec4 sp = u_spherePos[i];
+    hitSphere(ro, rd, sp.xyz, sp.w, u_sphereId[i], best);
+  }
+  return best;
+}
+
+// ---------- Analytic Soft Ellipsoid Shadows (Reuses Hoisted Primitives) ----------
+float sphereShadowFactor(vec3 p, vec3 c, float r, vec3 lDir) {
+  vec3 lOff = p - c + lDir * ((p.y - c.y) / max(0.25, lDir.y));
+  float heightScale = 1.0 + max(0.0, c.y - p.y) * 1.15;
+  float dist = length(lOff.xz) / max(0.1, r * heightScale);
+  float strength = clamp(0.88 - max(0.0, c.y - p.y) * 0.35, 0.28, 0.88);
+  return mix(1.0, 1.0 - strength, smoothstep(1.38, 0.22, dist));
+}
+
+float analyticShadow(vec3 p, vec3 lDir) {
+  if (u_shot == 3) return 1.0;
+  float sh = 1.0;
+  if (u_puddle.w > 0.0) {
+    sh *= sphereShadowFactor(p, vec3(u_puddle.x, 0.06, u_puddle.z), u_puddle.w * 1.04, lDir);
+  }
+  for (int i = 0; i < 5; i++) {
+    if (i >= u_dropCount) break;
+    vec4 dp = u_dropPos[i];
+    sh *= sphereShadowFactor(p, dp.xyz, dp.w * 1.05, lDir);
+  }
+  return clamp(sh, 0.12, 1.0);
+}
+
+// ---------- Precomputed Constant Rectangular Studio Softboxes ----------
+const vec3 K1_F = vec3(0.67783, 0.55822, 0.47847);
+const vec3 K1_R = vec3(0.57668, 0.00000, -0.81697);
+const vec3 K1_U = vec3(-0.45604, 0.82970, -0.32191);
+const vec3 K2_F = vec3(-0.74388, 0.48252, -0.46241);
+const vec3 K2_R = vec3(-0.52793, 0.00000, 0.84929);
+const vec3 K2_U = vec3(0.40979, 0.87589, 0.25474);
+const vec3 K3_F = vec3(0.02014, 0.94646, 0.32220);
+const vec3 K3_R = vec3(0.99805, 0.00000, -0.06238);
+const vec3 K3_U = vec3(-0.05904, 0.32283, -0.94461);
+
+float rectSoftboxConst(vec3 d, vec3 fwd, vec3 right, vec3 up, float w, float h, float soft) {
+  if (dot(d, fwd) <= 0.15) return 0.0;
+  float dx = abs(dot(d, right));
+  float dy = abs(dot(d, up));
+  return smoothstep(w + soft, w, dx) * smoothstep(h + soft, h, dy);
+}
+
+vec3 studioEnv(vec3 d) {
+  vec3 bg = mix(vec3(0.008, 0.011, 0.018), vec3(0.018, 0.026, 0.042), clamp(d.y * 0.8 + 0.25, 0.0, 1.0));
+  float k1 = rectSoftboxConst(d, K1_F, K1_R, K1_U, 0.24, 0.18, 0.055);
+  float k2 = rectSoftboxConst(d, K2_F, K2_R, K2_U, 0.28, 0.16, 0.060);
+  float k3 = rectSoftboxConst(d, K3_F, K3_R, K3_U, 0.46, 0.05, 0.030);
+  float hzDy = d.y + 0.01;
+  float hz = exp(-hzDy * hzDy * 38.0);
+  bg += vec3(0.08, 0.13, 0.19) * hz * 0.65;
+  bg += vec3(3.6, 2.75, 1.95) * k1;
+  bg += vec3(1.25, 2.35, 3.25) * k2;
+  bg += vec3(3.0, 3.2, 3.4) * k3;
+  return bg;
+}
+
+// Low-frequency analytic brushed steel streak (zero aliasing concentric rings in refraction!)
+float steelBrushFast(vec2 p, vec2 c) {
+  vec2 q = p - c;
+  float rr = length(q);
+  float ang = atan(q.y, q.x);
+  return 0.5 + 0.28 * sin(rr * 24.0) + 0.22 * sin(ang * 3.0 + rr * 14.0);
+}
+
+vec3 shadeSteel(vec3 p, vec3 n, vec3 rd, float shKey, vec3 lKey, vec3 lRim) {
+  vec2 center = (u_shot == 0 || u_shot == 7) ? vec2(p.x < 0.0 ? -0.62 : 0.64, 0.04) : vec2(0.0, 0.0);
+  vec2 qc = p.xz - center;
+  float rr = length(qc);
+  float ang = atan(qc.y, qc.x);
+
+  // Silky analytic brushed stainless steel grain (ZERO fbm2/hash21 per pixel!)
+  float brush = 0.5 + 0.28 * sin(rr * 24.0 + sin(ang * 2.0) * 1.4) + 0.22 * cos(rr * 44.0 - ang * 3.0);
+  float fineRing = 0.5 + 0.5 * sin(rr * 36.0);
+  float rough = mix(0.18, 0.34, brush * 0.78 + fineRing * 0.22);
+  vec3 tanN = normalize(n + vec3(cos(ang), 0.0, sin(ang)) * (brush - 0.5) * 0.045);
+
+  float isHot = (u_shot == 0 || u_shot == 7 || u_shot == 3) ? smoothstep(-0.03, 0.03, p.x) : (u_shot == 5 ? 0.0 : 1.0);
+
+  vec3 metalCool = vec3(0.072, 0.092, 0.128);
+  vec3 metalHot  = vec3(0.120, 0.124, 0.136);
+  vec3 base = mix(metalCool, metalHot, isHot * 0.85) * (0.90 + 0.18 * (brush * 0.75 + fineRing * 0.25));
+
+  // Shot 3 cutaway front face: smooth vertical thermal gradient
+  if (u_shot == 3 && p.z > -0.015 && p.y < -0.006) {
+    float depthT = clamp((p.y + 0.62) / 0.62, 0.0, 1.0);
+    vec3 coldSlab = mix(vec3(0.05, 0.08, 0.14), vec3(0.16, 0.21, 0.28), depthT);
+    vec3 hotSlab  = mix(vec3(0.58, 0.18, 0.04), vec3(0.17, 0.12, 0.10), depthT);
+    vec3 slab = mix(coldSlab, hotSlab, isHot);
+    slab += vec3(0.68, 0.84, 0.98) * smoothstep(-0.018, -0.006, p.y) * 0.50;
+    return slab;
+  }
+
+  float divGlow = 0.0;
+  if (u_split > 0.01 && p.y < 0.02) {
+    float seam = smoothstep(0.028, 0.0, abs(p.x));
+    base *= mix(1.0, 0.12, seam * u_split);
+    divGlow = smoothstep(0.012, 0.0, abs(p.x)) * u_split * 0.85;
+  }
+
+  vec3 reflDir = reflect(rd, tanN);
+  vec3 env = studioEnv(reflDir);
+  float ndv = max(dot(tanN, -rd), 0.0);
+  float om = 1.0 - ndv;
+  float om2 = om * om;
+  float fres = 0.30 + 0.70 * om2 * om2;
+  float diffKey = max(dot(tanN, lKey), 0.0) * shKey;
+  float spKey = pow(max(dot(reflDir, lKey), 0.0), mix(88.0, 26.0, rough)) * shKey;
+  float spRim = pow(max(dot(reflDir, lRim), 0.0), 48.0);
+
+  vec3 col = base * (0.30 + 1.05 * diffKey) + env * fres * 0.42;
+  col += vec3(1.40, 1.00, 0.66) * spKey * 1.12;
+  col += vec3(0.46, 1.10, 1.52) * spRim * 0.78;
+  col += vec3(0.84, 0.92, 1.0) * divGlow;
+
+  float hotDist = (u_shot == 0 || u_shot == 7) ? length(p.xz - vec2(0.64, 0.04)) : length(p.xz);
+  col += vec3(1.08, 0.36, 0.05) * exp(-hotDist * hotDist * 1.65) * isHot * u_heatGlow * 0.15;
+
+  // Crisp luminous caustic focal pool directly under levitating crystal droplet
+  if (isHot > 0.3) {
+    float cDist = length(p.xz - u_causticPos) * (u_shot == 2 ? 0.65 : 1.0);
+    float cdOff = cDist - 0.16;
+    float caustic = exp(-cdOff * cdOff * 40.0) * 0.58 + exp(-cDist * cDist * 26.0) * 1.18;
+    col += vec3(0.72, 0.95, 1.15) * caustic * (u_shot == 2 ? 0.88 : 0.46);
+  }
+  return col;
+}
+
+// ---------- Bounded 4-Step Volumetric Steam & Pressurized Vapor Micro-Jets ----------
+vec4 marchVapor(vec3 ro, vec3 rd, float maxT) {
+  vec3 acc = vec3(0.0);
+  float alpha = 0.0;
+
+  if (u_shot == 0 || u_shot == 7 || u_shot == 5) {
+    vec2 pc = (u_shot == 5) ? vec2(0.0, 0.0) : vec2(-0.62, 0.04);
+    float radBound = (u_shot == 5) ? 1.28 : 1.05;
+    float denom = max(1e-4, dot(rd.xz, rd.xz));
+    float tClose = clamp(dot(pc - ro.xz, rd.xz) / denom, 0.0, min(maxT, 6.0));
+    float miss = length(ro.xz + rd.xz * tClose - pc);
+    if (miss < radBound) {
+      float edgeFade = smoothstep(radBound, radBound * 0.62, miss);
+      float t0 = max(0.0, tClose - 0.82);
+      float t1 = min(maxT, tClose + 0.82);
+      float dt = max(0.01, (t1 - t0) / 4.0);
+      for (int i = 0; i < 4; i++) {
+        vec3 q = ro + rd * (t0 + (float(i) + 0.5) * dt);
+        vec3 pl = q - vec3(pc.x, 0.12, pc.y);
+        if (pl.y > -0.05 && pl.y < 1.95) {
+          float radL = 0.24 + max(0.0, pl.y) * 0.42;
+          float plume = exp(-dot(pl.xz, pl.xz) / max(0.05, radL * radL)) * smoothstep(-0.04, 0.16, pl.y) * smoothstep(1.90, 0.25, pl.y);
+          float swirl = fbm2(vec2(pl.x * 3.0 + sin(u_time * 1.1) * 0.35, pl.y * 2.0 - u_time * 2.1));
+          float d = plume * smoothstep(0.32, 0.80, swirl) * 0.62;
+          float c = d * dt * 1.40;
+          acc += (1.0 - alpha) * vec3(0.86, 0.92, 0.98) * c;
+          alpha += (1.0 - alpha) * min(0.58, c);
+        }
+      }
+      float dropFade = (u_shot == 5) ? 1.0 : smoothstep(0.08, 0.01, u_dropH);
+      acc *= edgeFade * dropFade;
+      alpha *= edgeFade * dropFade;
+    }
+    return vec4(acc, clamp(alpha, 0.0, 0.82));
+  }
+
+  if (u_shot == 2) {
+    if (abs(rd.y) < 0.45 && ro.y < 0.85) {
+      float t0 = 0.55;
+      float dt = min(maxT - t0, 3.0) / 4.0;
+      if (dt > 0.01) {
+        for (int i = 0; i < 4; i++) {
+          vec3 q = ro + rd * (t0 + (float(i) + 0.5) * dt);
+          float inGap = smoothstep(0.005, 0.072, q.y) * smoothstep(0.24, 0.13, q.y);
+          float rXZ = length(q.xz);
+          if (inGap > 0.02 && rXZ < 1.90) {
+            float flow = fbm2(vec2(rXZ * 4.5 - u_time * 5.2, atan(q.z, q.x) * 3.0));
+            float rOff = rXZ - 0.55;
+            float streak = exp(-rOff * rOff * 0.95) * inGap * smoothstep(0.24, 0.76, flow);
+            float c = streak * dt * 1.45;
+            acc += (1.0 - alpha) * vec3(0.56, 1.12, 1.62) * c;
+            alpha += (1.0 - alpha) * min(0.54, c);
+          }
+        }
+      }
+    }
+    return vec4(acc, clamp(alpha, 0.0, 0.80));
+  }
+
+  if (u_shot == 3) {
+    float tz = -u_ro.z / (abs(rd.z) > 1e-4 ? rd.z : -1e-4);
+    if (tz > 0.0 && tz < maxT + 0.6) {
+      vec3 q = ro + rd * tz;
+      float gy = q.y - 0.09;
+      float inGap = exp(-gy * gy * 260.0) * smoothstep(0.18, 0.34, q.x) * smoothstep(1.30, 1.08, q.x);
+      float flow = 0.62 + 0.38 * sin(abs(q.x - 0.74) * 22.0 - u_time * 11.0);
+      float a = clamp(inGap * flow * 0.82, 0.0, 0.88);
+      return vec4(vec3(0.45, 1.15, 1.65) * a, a);
+    }
+  }
+
+  return vec4(0.0);
+}
+
+void main() {
+  vec2 st = (gl_FragCoord.xy - 0.5 * u_res) / u_res.x;
+  vec3 ww = normalize(u_ta - u_ro);
+  vec3 up = vec3(sin(u_roll), cos(u_roll), 0.0);
+  vec3 uu = normalize(cross(ww, up));
+  vec3 vv = cross(uu, ww);
+  vec3 rd = normalize(st.x * uu + st.y * vv + u_fov * ww);
+
+  const vec3 lKey = normalize(vec3(1.8, 2.1, 1.3));
+  const vec3 lRim = normalize(vec3(-1.8, 1.3, -1.4));
+
+  vec3 col = mix(vec3(0.008, 0.011, 0.020), vec3(0.018, 0.026, 0.044), clamp(rd.y * 0.9 + 0.3, 0.0, 1.0));
+  col += vec3(0.022, 0.038, 0.064) * exp(-length(st - vec2(0.0, 0.04)) * 2.0);
+
+  // Sky early-out skips traceScene entirely on upper dark background pixels!
+  bool skySkip = (u_shot != 2 && u_shot != 3 && u_dropH <= 0.04 && u_ro.y > 0.25 && rd.y > 0.14);
+  Hit hit = makeMiss();
+  if (!skySkip) {
+    hit = traceScene(u_ro, rd);
+  }
+  float hitT = (hit.id > 0.5) ? hit.t : 7.8;
+
+  if (hit.id > 0.5) {
+    vec3 p = u_ro + rd * hit.t;
+    vec3 n = hit.n;
+
+    if (hit.id < 1.5) {
+      float shKey = analyticShadow(p, lKey);
+      col = shadeSteel(p, n, rd, shKey, lKey, lRim);
+
+    } else if (u_shot == 3 && hit.onCap > 1.5) {
+      // Crisp glassy translucent 3D cross-section water slice in Shot 3 cutaway
+      vec3 qNorm = (p - hit.center) / max(hit.rad, vec3(0.05));
+      float rEd = clamp(length(qNorm.xy), 0.0, 1.2);
+      float rim = smoothstep(0.74, 0.99, rEd);
+      if (hit.id < 2.5) {
+        // Right levitating crystal droplet cross-section: darker glassier core + sharp cyan-white meniscus rim
+        vec3 core = mix(vec3(0.015, 0.05, 0.09), vec3(0.07, 0.22, 0.34), smoothstep(-0.6, 0.85, qNorm.y));
+        float vaporBaseGlow = smoothstep(0.02, -0.58, qNorm.y) * 0.62;
+        float specBand = exp(-pow(qNorm.y - 0.38, 2.0) * 32.0) * (1.0 - rEd * 0.6) * 0.20;
+        col = core + vec3(0.62, 1.02, 1.32) * (rim * 0.88 + vaporBaseGlow + specBand);
+      } else {
+        // Left boiling wet dome cross-section
+        float swirl = smoothstep(0.30, 0.80, fbm2(vec2(p.x * 7.0, p.y * 8.0 - u_time * 3.8)));
+        vec3 core = mix(vec3(0.28, 0.14, 0.08), vec3(0.11, 0.28, 0.44), clamp((p.y + 0.02) / 0.38, 0.0, 1.0));
+        col = core + vec3(0.95, 0.65, 0.36) * swirl * smoothstep(0.34, 0.0, p.y) * 0.60 + vec3(0.72, 0.88, 1.0) * rim * 0.62;
+      }
+
+    } else if (hit.id < 2.5 || hit.id > 3.5) {
+      // Photorealistic Crystal-Clear Dielectric Water Optics (Blender Cycles reference!)
+      float ndv = clamp(dot(n, -rd), 0.0, 1.0);
+      float om = 1.0 - ndv;
+      float om2 = om * om;
+      float fres = 0.04 + 0.96 * om2 * om2 * om;
+      vec3 refl = reflect(rd, n);
+      vec3 refr = refract(rd, n, 1.0 / 1.333);
+      if (dot(refr, refr) < 0.01) refr = refl;
+
+      vec3 insideCol = vec3(0.010, 0.016, 0.026);
+      if (hit.onCap > 0.5 && hit.onCap < 1.5) {
+        // Flat underside of hovering crystal pill: bright cyan-silver vapor cushion reflection
+        float rrU = length(p.xz - hit.center.xz) / max(0.1, hit.rad.x);
+        insideCol = mix(vec3(0.24, 0.56, 0.78), vec3(0.50, 0.88, 1.12), smoothstep(0.15, 0.95, rrU));
+        col = insideCol + studioEnv(refl) * 0.28;
+      } else {
+        float localY = clamp((p.y - (hit.center.y - hit.rad.y)) / max(0.1, hit.rad.y * 2.0), 0.0, 1.0);
+        if (refr.y < -0.02) {
+          float tp = clamp(-p.y / refr.y, 0.0, 1.8);
+          vec2 pp = (p + refr * tp * 1.15).xz;
+          float streak = steelBrushFast(pp, vec2(0.0));
+          insideCol = vec3(0.06, 0.09, 0.14) * (0.65 + 0.85 * streak) + vec3(0.010, 0.032, 0.048);
+          // Droplet-relative luminous bottom caustic transmission (bright cyan-silver glow under Shot 2!)
+          float bBase = smoothstep(0.55, 0.0, localY);
+          float bLight = exp(-dot(pp - p.xz, pp - p.xz) * (u_shot == 2 ? 2.4 : 4.6)) * bBase;
+          insideCol += vec3(0.46, 0.80, 1.02) * bLight * (u_shot == 2 ? 1.15 : 0.55);
+        } else {
+          insideCol += studioEnv(refr) * 0.32;
+        }
+        // Subtle glowing meniscus transmission rim at bottom curve for Shot 2 readability
+        if (u_shot == 2) {
+          insideCol += vec3(0.32, 0.68, 0.92) * smoothstep(0.42, 0.08, localY) * (0.35 + 0.65 * om2);
+        }
+        insideCol *= vec3(0.88, 0.96, 1.02);
+
+        vec3 reflCol = studioEnv(refl);
+        float sp1 = pow(max(dot(refl, lKey), 0.0), 340.0);
+        float sp2 = pow(max(dot(refl, lRim), 0.0), 220.0);
+        col = mix(insideCol, reflCol, fres);
+        col += vec3(2.9, 2.45, 1.95) * sp1;
+        col += vec3(1.2, 2.15, 2.95) * sp2;
+        col += vec3(0.62, 0.88, 1.02) * (om2 * om2 * om) * 0.48;
+      }
+
+    } else {
+      // Frothy boiling puddle & bubbles on cooler ~120C steel
+      float ndv = clamp(dot(n, -rd), 0.0, 1.0);
+      float om = 1.0 - ndv;
+      float om2 = om * om;
+      float fres = 0.08 + 0.92 * om2 * om * sqrt(om);
+      vec3 refl = reflect(rd, n);
+      float frothTex = smoothstep(0.25, 0.82, fbm2(p.xz * 14.0 + u_time * 3.0));
+      vec3 froth = mix(vec3(0.07, 0.18, 0.28), vec3(0.76, 0.88, 0.96), frothTex);
+      float sp1 = pow(max(dot(refl, lKey), 0.0), 110.0);
+      col = mix(froth, studioEnv(refl), fres * 0.62) + vec3(1.4, 1.15, 0.9) * sp1 * 0.8;
+    }
+
+    col = mix(col, vec3(0.010, 0.015, 0.026), 1.0 - exp(-hit.t * hit.t * 0.016));
+  }
+
+  // Shot 3 cutaway animated glowing heat tracers (strictly clipped inside metal or left dome!)
+  if (u_shot == 3) {
+    float tz = -u_ro.z / (abs(rd.z) > 1e-4 ? rd.z : -1e-4);
+    if (tz > 0.0 && tz < hitT + 1.5) {
+      vec3 qp = u_ro + rd * tz;
+      if (qp.x < -0.18 && qp.x > -1.34 && qp.y > -0.58 && qp.y < 0.40) {
+        vec2 domeRel = (qp.xy - vec2(-0.74, 0.0)) / vec2(0.52, 0.36);
+        bool inLeftDome = (qp.y <= 0.02) || (dot(domeRel, domeRel) < 0.92);
+        if (inLeftDome) {
+          float colIdx = floor((qp.x + 1.34) / 0.24);
+          float lx = fract((qp.x + 1.34) / 0.24) - 0.5;
+          float py = fract(qp.y * 2.1 - u_time * 2.1 + colIdx * 0.37);
+          float bolt = exp(-lx * lx * 240.0) * smoothstep(0.0, 0.20, py) * smoothstep(0.60, 0.20, py);
+          col += vec3(2.3, 0.78, 0.16) * bolt;
+        }
+      }
+      if (qp.x > 0.18 && qp.x < 1.34 && qp.y > -0.58 && qp.y < 0.24) {
+        float lx = fract((qp.x - 0.18) / 0.24) - 0.5;
+        float py = fract(qp.y * 2.1 - u_time * 2.1);
+        float inMetal = smoothstep(0.04, -0.02, qp.y);
+        float bolt = exp(-lx * lx * 240.0) * smoothstep(0.0, 0.20, py) * smoothstep(0.60, 0.20, py) * inMetal;
+        float gy = qp.y - 0.09;
+        float deflect = exp(-gy * gy * 820.0) * (0.55 + 0.45 * sin(abs(qp.x - 0.74) * 26.0 - u_time * 13.0));
+        col += vec3(2.0, 0.68, 0.14) * bolt + vec3(0.45, 1.38, 1.98) * deflect;
+      }
+    }
+  }
+
+  vec4 vap = (skySkip && u_shot != 0 && u_shot != 5 && u_shot != 7) ? vec4(0.0) : marchVapor(u_ro, rd, hitT);
+  col = col * (1.0 - vap.a) + vap.rgb;
+
+  // ACES Filmic Tone Mapping
+  col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
+  col = clamp(col, 0.0, 1.0);
+
+  vec2 qv = gl_FragCoord.xy / u_res;
+  col *= mix(0.28, 1.0, smoothstep(0.0, 0.28, qv.y) * smoothstep(1.0, 0.84, qv.y));
+  col = pow(max(col, 0.0), vec3(0.4545));
+  fragColor = vec4(col, 1.0);
+}
+`;
+
+function smooth01(x) {
+  const c = Math.max(0, Math.min(1, x));
+  return c * c * (3 - 2 * c);
+}
+function lerp(a, b, t) { return a + (b - a) * t; }
+function lerp3(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+function add3(a, b) { return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; }
+
+let GL_STATE = null;
+
+function compileShader(gl, type, src) {
+  const s = gl.createShader(type);
+  gl.shaderSource(s, src);
+  gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const info = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error(`GLSL compile error: ${info}`);
+  }
+  return s;
+}
+
+export async function init(gl) {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vs);
+  gl.attachShader(prog, fs);
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    throw new Error(`GLSL link error: ${gl.getProgramInfoLog(prog)}`);
+  }
+  gl.useProgram(prog);
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, "a_pos");
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const names = [
+    "u_res", "u_time", "u_shotTime", "u_shotDur", "u_shot",
+    "u_ro", "u_ta", "u_fov", "u_roll", "u_split", "u_heatGlow", "u_dropH",
+    "u_dropCount", "u_dropPos", "u_dropMeta", "u_dropRipple",
+    "u_sphereCount", "u_spherePos", "u_sphereId",
+    "u_puddle", "u_causticPos"
+  ];
+  const u = {};
+  for (const n of names) u[n] = gl.getUniformLocation(prog, n);
+  GL_STATE = {
+    prog,
+    u,
+    dropPos: new Float32Array(5 * 4),
+    dropMeta: new Float32Array(5 * 4),
+    dropRipple: new Float32Array(5),
+    spherePos: new Float32Array(10 * 4),
+    sphereId: new Float32Array(10),
+  };
+}
+
+function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function fract(x) { return x - Math.floor(x); }
+function hash21(x, y) {
+  let px = fract(x * 123.34);
+  let py = fract(y * 456.21);
+  const d = px * (px + 45.32) + py * (py + 45.32);
+  return fract((px + d) * (py + d));
+}
+
+function pushDrop(st, idx, x, y, z, rad, squash, flatRatio, phase, id, ripple) {
+  const o = idx * 4;
+  st.dropPos[o] = x; st.dropPos[o + 1] = y; st.dropPos[o + 2] = z; st.dropPos[o + 3] = rad;
+  st.dropMeta[o] = squash; st.dropMeta[o + 1] = flatRatio; st.dropMeta[o + 2] = phase; st.dropMeta[o + 3] = id;
+  st.dropRipple[idx] = ripple;
+}
+
+function pushSphere(st, idx, x, y, z, rad, id) {
+  const o = idx * 4;
+  st.spherePos[o] = x; st.spherePos[o + 1] = y; st.spherePos[o + 2] = z; st.spherePos[o + 3] = rad;
+  st.sphereId[idx] = id;
+}
+
+function buildScenePrimitives(st, t, dir) {
+  let dc = 0;
+  let sc = 0;
+  let px = 0, py = 0, pz = 0, pr = 0;
+  let cx = 0, cz = 0;
+
+  const addBubbles = (bx, bz, baseR, tLocal) => {
+    const shrink = clamp(1.0 - tLocal * 0.075, 0.56, 1.0);
+    const effR = baseR * shrink;
+    px = bx; py = 0.0; pz = bz; pr = effR;
+    for (let i = 0; i < 4; i++) {
+      const cyc = fract(t * (1.15 + i * 0.23) + i * 0.31);
+      const ba = i * 1.57 + Math.sin(i * 2.1 + t * 0.4) * 0.45;
+      const br = effR * (0.16 + 0.46 * hash21(i, Math.floor(t * 1.1 + i)));
+      const bRad = (0.046 + 0.062 * Math.sin(cyc * Math.PI)) * shrink;
+      pushSphere(st, sc++, bx + Math.cos(ba) * br, cyc * 0.14 * (1.0 - cyc) * 2.2, bz + Math.sin(ba) * br, bRad, 3.0);
+    }
+  };
+
+  if (dir.shot === 3) {
+    pushDrop(st, dc++, -0.74, 0.0, -0.34, 0.54, 0.24, 0.0, 0.3, 3.0, 0.032);
+    const hoverGap = 0.16 + 0.014 * Math.sin(t * 5.0);
+    const rRad = 0.52;
+    const rSy = Math.max(0.54, 1.0 - 0.04 * 0.28);
+    const rY = rRad * rSy * 0.78;
+    pushDrop(st, dc++, 0.74, hoverGap + rY * 0.56, -0.34, rRad, 0.04, 0.56, 2.1, 2.0, 0.038);
+    cx = 0.74; cz = -0.34;
+  } else if (dir.shot === 0 || dir.shot === 7) {
+    const fall = dir.dropH;
+    const isPreImpact = (dir.shot === 0 && fall > 0.04) || (dir.shot === 7 && fall > 0.04);
+    const tImpactL = (dir.shot === 7) ? 2.0 : clamp(dir.shotTime - 0.22, 0.0, 6.0);
+    if (isPreImpact) {
+      pushDrop(st, dc++, -0.62, 0.24 + fall, 0.04, 0.25, -0.18, 0.96, 0.0, 3.0, 0.04);
+    } else {
+      addBubbles(-0.62, 0.04, 0.42, tImpactL);
+      for (let i = 0; i < 5; i++) {
+        const cyc = fract(t * (1.28 + i * 0.21) + i * 0.27);
+        const ang = i * 1.256 + t * 0.55;
+        pushSphere(
+          st, sc++,
+          -0.62 + Math.cos(ang) * (0.12 + cyc * 0.40),
+          0.06 + cyc * (1.0 - cyc) * 1.24,
+          0.04 + Math.sin(ang) * (0.12 + cyc * 0.36),
+          0.036 * (1.0 - cyc * 0.42),
+          4.0
+        );
+      }
+    }
+    const loopBlend = (dir.shot === 7) ? (dir.loopEnd || 0.0) : 0.0;
+    const tDrift = (dir.shot === 0 && dir.shotTime < 0.34) ? 0.0 : t;
+    const squashRaw = (dir.shot === 0)
+      ? ((dir.shotTime < 0.34) ? 0.0 : Math.exp(-Math.max(0.0, dir.shotTime - 0.34) * 3.8) * Math.cos((dir.shotTime - 0.34) * 14.0) * 0.65)
+      : (0.07 * Math.sin(t * 5.6) * (1.0 - loopBlend));
+    const hRad = 0.35;
+    const hY = hRad * Math.max(0.54, 1.0 - squashRaw * 0.28) * 0.78;
+    const gapOsc = 0.028 * Math.sin(tDrift * 4.8) * (1.0 - loopBlend);
+    const gap = 0.11 + gapOsc + fall;
+    cx = 0.64 + Math.sin(tDrift * 1.15) * 0.10 * (1.0 - loopBlend);
+    cz = 0.04 + Math.cos(tDrift * 0.90) * 0.08 * (1.0 - loopBlend);
+    pushDrop(st, dc++, cx, gap + hY * 0.56, cz, hRad, squashRaw, 0.56, 1.4, 2.0, 0.052);
+  } else if (dir.shot === 1 || dir.shot === 6) {
+    const hSq = 0.09 * Math.sin(t * 6.8);
+    const hRad = 0.42;
+    const hY = hRad * Math.max(0.54, 1.0 - hSq * 0.28) * 0.78;
+    const hGap = 0.09 + 0.026 * Math.sin(t * 4.8);
+    cx = Math.sin(t * 1.25) * 0.45;
+    cz = Math.cos(t * 0.85) * 0.30;
+    pushDrop(st, dc++, cx, hGap + hY * 0.56, cz, hRad, hSq, 0.56, 0.7, 2.0, 0.058);
+    for (let i = 0; i < 2; i++) {
+      const fi = i + 1;
+      const tRad = 0.15 + 0.02 * fi;
+      const tSq = 0.06 * Math.sin(t * 7.5 + fi);
+      const tY = tRad * Math.max(0.54, 1.0 - tSq * 0.28) * 0.78;
+      const tGap = 0.055 + 0.015 * Math.sin(t * 5.5 + fi);
+      pushDrop(
+        st, dc++,
+        Math.sin(t * 1.25 - fi * 0.95) * 0.42 + (fi === 1 ? -0.96 : 0.98),
+        tGap + tY * 0.56,
+        Math.cos(t * 0.85 - fi * 1.05) * 0.32 - fi * 0.50,
+        tRad, tSq, 0.56, fi * 2.1, 2.0, 0.044
+      );
+    }
+  } else if (dir.shot === 2) {
+    const gap = 0.22 + 0.022 * Math.sin(t * 4.4);
+    const rad = 0.96;
+    const sq = 0.08 + 0.04 * Math.sin(t * 5.2);
+    const rY = rad * Math.max(0.54, 1.0 - sq * 0.28) * 0.78;
+    pushDrop(st, dc++, 0.0, gap + rY * 0.56, 0.0, rad, sq, 0.56, 1.1, 2.0, 0.036);
+    cx = 0.0; cz = 0.0;
+  } else if (dir.shot === 4) {
+    for (let i = 0; i < 4; i++) {
+      const a = t * 0.72 + i * 2.0944;
+      const rr = (i === 0) ? 0.0 : 0.86 + 0.07 * Math.sin(t * 1.1 + i);
+      const rad = (i === 0) ? 0.32 : (0.18 + 0.025 * (i % 2));
+      const sq = 0.08 * Math.sin(t * 6.2 + i);
+      const rY = rad * Math.max(0.54, 1.0 - sq * 0.28) * 0.78;
+      const gap = 0.085 + 0.022 * Math.sin(t * 5.0 + i * 1.7);
+      pushDrop(st, dc++, Math.cos(a) * rr, gap + rY * 0.56, Math.sin(a) * rr * 0.76, rad, sq, 0.56, i * 1.9, 2.0, 0.052);
+    }
+    cx = 0.0; cz = 0.0;
+  } else if (dir.shot === 5) {
+    addBubbles(0.0, 0.0, 0.66, Math.max(0.0, dir.shotTime * 0.65));
+    for (let i = 0; i < 6; i++) {
+      const cyc = fract(t * (1.35 + i * 0.19) + i * 0.23);
+      const ang = i * 1.047 + Math.sin(t * 0.5 + i) * 0.28;
+      pushSphere(
+        st, sc++,
+        Math.cos(ang) * (0.18 + cyc * 0.58),
+        0.06 + cyc * (1.0 - cyc) * 1.38,
+        Math.sin(ang) * (0.18 + cyc * 0.50),
+        0.044 * (1.0 - cyc * 0.42),
+        4.0
+      );
+    }
+  }
+  return { dc, sc, px, py, pz, pr, cx, cz };
+}
+
+function evaluateDirector(t, dur, variant) {
+  const breath = [
+    Math.sin(t * 1.4) * 0.024,
+    Math.cos(t * 1.9) * 0.016,
+    Math.sin(t * 1.1) * 0.020,
+  ];
+
+  // Opening A: 6s Low-angle 3D chase tracking crystal floating pearl
+  if (variant === "opening_a_3d_track") {
+    const u = smooth01(t / Math.max(0.01, dur));
+    const sx = Math.sin(t * 1.25) * 0.45;
+    const sz = Math.cos(t * 0.85) * 0.30;
+    const ro = add3([sx + lerp(-1.25, 1.35, u), lerp(1.12, 0.56, u), sz + lerp(2.75, 2.25, u)], breath);
+    return { shot: 1, shotTime: t, shotDur: dur, ro, ta: [sx, 0.28, sz], fov: lerp(1.48, 1.62, u), roll: lerp(-0.03, 0.03, u), split: 0.0, heatGlow: 0.9, dropH: 0.0, loopEnd: 0.0 };
+  }
+
+  // Opening B: 6s Grazing macro plunge revealing sculpted floating droplet over luminous micro-gap!
+  if (variant === "opening_b_micro_dive") {
+    const u = smooth01(t / Math.max(0.01, dur));
+    const ro = add3(lerp3([0.45, 0.72, 3.65], [-0.18, 0.24, 2.95], u), [breath[0] * 0.25, breath[1] * 0.12, 0]);
+    const ta = lerp3([0.0, 0.42, 0.0], [0.0, 0.32, 0.0], u);
+    return { shot: 2, shotTime: t, shotDur: dur, ro, ta, fov: lerp(1.50, 1.68, u), roll: Math.sin(u * Math.PI) * 0.018, split: 0.0, heatGlow: 1.0, dropH: 0.0, loopEnd: 0.0 };
+  }
+
+  // Opening C: 6s Slow-mo twin droplet paradox
+  if (variant === "opening_c_slomo_paradox") {
+    const u = smooth01(t / Math.max(0.01, dur));
+    const fall = Math.max(0, 1.0 - t / 0.44);
+    const ang = lerp(-0.28, 0.26, u);
+    const rad = lerp(4.05, 3.25, u);
+    const ro = add3([Math.sin(ang) * rad, lerp(1.75, 1.12, u), Math.cos(ang) * rad], breath);
+    return { shot: 0, shotTime: t, shotDur: dur, ro, ta: [0.0, 0.22, 0.04], fov: lerp(1.42, 1.54, u), roll: lerp(0.015, -0.015, u), split: 1.0, heatGlow: 0.9, dropH: fall * fall * 1.05, loopEnd: 0.0 };
+  }
+
+  const frac = Math.max(0, Math.min(1, t / Math.max(0.01, dur)));
+  const sBounds = [0.0, 0.11, 0.21, 0.34, 0.47, 0.60, 0.74, 0.87, 1.01];
+  let shot = 0;
+  for (let i = 0; i < 8; i++) {
+    if (frac >= sBounds[i] && frac < sBounds[i + 1]) { shot = i; break; }
+  }
+  const s0 = sBounds[shot] * dur;
+  const s1 = Math.min(dur, sBounds[shot + 1] * dur);
+  const st = Math.max(0, t - s0);
+  const sd = Math.max(0.01, s1 - s0);
+  const u = smooth01(st / sd);
+
+  const f0Ro = [-0.45, 1.62, 3.92];
+  const f0Ta = [0.0, 0.22, 0.04];
+
+  if (shot === 0) {
+    const fall = Math.max(0, 1.0 - st / 0.34);
+    const bScale = smooth01(st / 0.35);
+    const ro = add3(lerp3(f0Ro, [0.42, 1.15, 3.30], u), [breath[0] * bScale, breath[1] * bScale, breath[2] * bScale]);
+    return { shot: 0, shotTime: st, shotDur: sd, ro, ta: f0Ta, fov: lerp(1.42, 1.52, u), roll: lerp(0.01, -0.015, u), split: 1.0, heatGlow: 0.9, dropH: (st < 0.34) ? fall * fall * 0.42 : 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 1) {
+    const sx = Math.sin(t * 1.25) * 0.45;
+    const sz = Math.cos(t * 0.85) * 0.30;
+    return { shot: 1, shotTime: st, shotDur: sd, ro: add3([sx + lerp(-1.15, 1.20, u), lerp(1.02, 0.56, u), sz + lerp(2.55, 2.15, u)], breath), ta: [sx, 0.28, sz], fov: lerp(1.48, 1.62, u), roll: lerp(-0.025, 0.025, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 2) {
+    const ro = add3(lerp3([0.38, 0.62, 3.55], [-0.14, 0.24, 2.95], u), [breath[0] * 0.25, breath[1] * 0.12, 0]);
+    const ta = lerp3([0.0, 0.42, 0.0], [0.0, 0.32, 0.0], u);
+    return { shot: 2, shotTime: st, shotDur: sd, ro, ta, fov: lerp(1.50, 1.66, u), roll: Math.sin(u * Math.PI) * 0.015, split: 0.0, heatGlow: 1.0, dropH: 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 3) {
+    const ro = add3(lerp3([-0.22, 0.56, 4.08], [0.22, 0.42, 3.72], u), [breath[0] * 0.30, breath[1] * 0.18, 0]);
+    return { shot: 3, shotTime: st, shotDur: sd, ro, ta: [0.0, 0.06, -0.22], fov: lerp(1.46, 1.54, u), roll: 0.0, split: 1.0, heatGlow: 0.92, dropH: 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 4) {
+    // Pulled back to r=3.70 so all 4 orbiting crystal pearls stay inside 9:16 mobile margins
+    const ang = lerp(-0.48, 0.48, u);
+    return { shot: 4, shotTime: st, shotDur: sd, ro: add3([Math.sin(ang) * 3.70, lerp(1.92, 1.36, u), Math.cos(ang) * 3.70], breath), ta: [0.0, 0.22, 0.0], fov: 1.48, roll: lerp(0.015, -0.015, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 5) {
+    const ang = lerp(0.32, -0.32, u);
+    return { shot: 5, shotTime: st, shotDur: sd, ro: add3([Math.sin(ang) * 2.85, lerp(1.32, 0.86, u), Math.cos(ang) * 2.85], breath), ta: [0.0, 0.16, 0.0], fov: lerp(1.48, 1.62, u), roll: -0.015, split: 0.0, heatGlow: 0.0, dropH: 0.0, loopEnd: 0.0 };
+  }
+  if (shot === 6) {
+    const sx = Math.sin(t * 1.25) * 0.45;
+    const sz = Math.cos(t * 0.85) * 0.30;
+    return { shot: 6, shotTime: st, shotDur: sd, ro: add3([sx + lerp(1.25, -0.95, u), lerp(1.18, 0.72, u), sz + lerp(2.65, 2.25, u)], breath), ta: [sx * 0.65, 0.26, sz * 0.65], fov: 1.56, roll: 0.015, split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+  }
+  const endLoop = smooth01((st - (sd - 0.45)) / 0.45);
+  return { shot: 7, shotTime: st, shotDur: sd, ro: lerp3([0.55, 2.05, 4.35], f0Ro, u), ta: lerp3([0.0, 0.14, 0.0], f0Ta, u), fov: lerp(1.36, 1.42, u), roll: lerp(-0.015, 0.01, u), split: 1.0, heatGlow: 0.9, dropH: endLoop * 0.42, loopEnd: endLoop };
+}
+
+export function render3D(gl, t, dur, state) {
+  const { prog, u } = GL_STATE;
+  const dir = evaluateDirector(t, dur, state.variant || "full_v2");
+  const prim = buildScenePrimitives(GL_STATE, t, dir);
+  gl.viewport(0, 0, state.glWidth, state.glHeight);
+  gl.useProgram(prog);
+  gl.uniform2f(u.u_res, state.glWidth, state.glHeight);
+  gl.uniform1f(u.u_time, t);
+  gl.uniform1f(u.u_shotTime, dir.shotTime);
+  gl.uniform1f(u.u_shotDur, dir.shotDur);
+  gl.uniform1i(u.u_shot, dir.shot);
+  gl.uniform3f(u.u_ro, dir.ro[0], dir.ro[1], dir.ro[2]);
+  gl.uniform3f(u.u_ta, dir.ta[0], dir.ta[1], dir.ta[2]);
+  gl.uniform1f(u.u_fov, dir.fov);
+  gl.uniform1f(u.u_roll, dir.roll);
+  gl.uniform1f(u.u_split, dir.split);
+  gl.uniform1f(u.u_heatGlow, dir.heatGlow);
+  gl.uniform1f(u.u_dropH, dir.dropH);
+  gl.uniform1i(u.u_dropCount, prim.dc);
+  gl.uniform4fv(u.u_dropPos, GL_STATE.dropPos);
+  gl.uniform4fv(u.u_dropMeta, GL_STATE.dropMeta);
+  gl.uniform1fv(u.u_dropRipple, GL_STATE.dropRipple);
+  gl.uniform1i(u.u_sphereCount, prim.sc);
+  gl.uniform4fv(u.u_spherePos, GL_STATE.spherePos);
+  gl.uniform1fv(u.u_sphereId, GL_STATE.sphereId);
+  gl.uniform4f(u.u_puddle, prim.px, prim.py, prim.pz, prim.pr);
+  gl.uniform2f(u.u_causticPos, prim.cx, prim.cz);
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  state._lastDir = dir;
+}
+
+// ---------- Native 1080x1920 Minimal Hairline Callouts & Arabic Karaoke ----------
+function drawHairlineLabel(ctx, text, subtext, x, y, alignRight, accent, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+  const dir = alignRight ? 1 : -1;
+
+  ctx.shadowColor = "rgba(0,0,0,0.85)";
+  ctx.shadowBlur = 10;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 3.0;
+  ctx.beginPath();
+  ctx.moveTo(x, y + 40);
+  ctx.lineTo(x + dir * 26, y + 10);
+  ctx.lineTo(x + dir * 215, y + 10);
+  ctx.stroke();
+
+  ctx.fillStyle = accent;
+  ctx.beginPath();
+  ctx.arc(x, y + 40, 6.0, 0, Math.PI * 2);
+  ctx.fill();
+
+  const tx = x + dir * 122;
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = '800 38px "CairoLocal", sans-serif';
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(0,0,0,0.88)";
+  ctx.lineWidth = 7;
+  ctx.strokeText(text, tx, y - 22);
+  ctx.shadowColor = "rgba(0,0,0,0.95)";
+  ctx.shadowBlur = 16;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(text, tx, y - 22);
+
+  if (subtext) {
+    ctx.font = '700 25px "CairoLocal", sans-serif';
+    ctx.strokeStyle = "rgba(0,0,0,0.88)";
+    ctx.lineWidth = 6;
+    ctx.strokeText(subtext, tx, y + 36);
+    ctx.shadowColor = "rgba(0,0,0,0.98)";
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = accent;
+    ctx.fillText(subtext, tx, y + 36);
+  }
+  ctx.restore();
+}
+
+function drawTopHeadline(ctx, title, accent, y, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = '800 54px "CairoLocal", sans-serif';
+  ctx.shadowColor = "rgba(0,0,0,0.95)";
+  ctx.shadowBlur = 24;
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(title, 540, y);
+
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = accent;
+  ctx.fillRect(492, y + 44, 96, 5);
+  ctx.restore();
+}
+
+function drawGapCaliper(ctx, x, yTop, yBot, label, sublabel, accent, alpha) {
+  if (alpha <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+  ctx.shadowColor = "rgba(0,0,0,0.92)";
+  ctx.shadowBlur = 12;
+  ctx.strokeStyle = accent;
+  ctx.lineWidth = 3.0;
+  // Vertical gap bracket
+  ctx.beginPath();
+  ctx.moveTo(x - 14, yTop); ctx.lineTo(x + 14, yTop);
+  ctx.moveTo(x, yTop); ctx.lineTo(x, yBot);
+  ctx.moveTo(x - 14, yBot); ctx.lineTo(x + 14, yBot);
+  const ym = (yTop + yBot) * 0.5;
+  ctx.moveTo(x, ym); ctx.lineTo(x + 205, ym);
+  ctx.stroke();
+
+  ctx.direction = "rtl";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = '800 38px "CairoLocal", sans-serif';
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "rgba(0,0,0,0.88)";
+  ctx.lineWidth = 7;
+  ctx.strokeText(label, x + 115, ym - 28);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillText(label, x + 115, ym - 28);
+
+  ctx.font = '700 25px "CairoLocal", sans-serif';
+  ctx.strokeStyle = "rgba(0,0,0,0.88)";
+  ctx.lineWidth = 6;
+  ctx.strokeText(sublabel, x + 115, ym + 26);
+  ctx.fillStyle = accent;
+  ctx.fillText(sublabel, x + 115, ym + 26);
+  ctx.restore();
+}
+
+function drawKaraokeCue(ctx, t, cues) {
+  if (!cues || !cues.length) return;
+  const active = cues.find(c => {
+    const s = c.start ?? c.start_s ?? 0;
+    const e = c.end ?? c.end_s ?? 0;
+    return t >= s && t < e;
+  });
+  if (!active || !active.words || !active.words.length) return;
+
+  const rawWords = active.words;
+  const wordTexts = rawWords.map(w => (typeof w === "string" ? w : String(w.text || "")));
+  if (!wordTexts.length || wordTexts.every(w => !w)) return;
+
+  let activeIdx = -1;
+  if (typeof rawWords[0] === "object" && rawWords[0] !== null && rawWords[0].start !== undefined) {
+    for (let i = 0; i < rawWords.length; i++) {
+      const ws = Number(rawWords[i].start ?? 0);
+      const we = Number(rawWords[i].end ?? ws);
+      if (t >= ws && t < we) {
+        activeIdx = i;
+        break;
+      }
+      if (t >= ws) activeIdx = i;
+    }
+  }
+  if (activeIdx < 0) activeIdx = active.active_index ?? 0;
+  activeIdx = Math.max(0, Math.min(wordTexts.length - 1, activeIdx));
+
+  ctx.save();
+  ctx.direction = "rtl";
+  ctx.font = '800 52px "CairoLocal", sans-serif';
+  ctx.textBaseline = "middle";
+
+  const spaceW = 20;
+  const widths = wordTexts.map(w => ctx.measureText(w).width);
+  const totalW = widths.reduce((a, b) => a + b, 0) + spaceW * Math.max(0, wordTexts.length - 1);
+  const cy = 1480;
+
+  const padX = 44;
+  const pillW = Math.min(920, totalW + padX * 2);
+  const pillH = 96;
+  ctx.fillStyle = "rgba(4, 7, 14, 0.85)";
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+  ctx.lineWidth = 2.0;
+  ctx.beginPath();
+  ctx.roundRect(540 - pillW / 2, cy - pillH / 2, pillW, pillH, 24);
+  ctx.fill();
+  ctx.stroke();
+
+  let rx = 540 + totalW / 2;
+  ctx.textAlign = "right";
+  for (let i = 0; i < wordTexts.length; i++) {
+    const isAct = (i === activeIdx);
+    const ww = widths[i];
+    if (isAct) {
+      ctx.fillStyle = "rgba(255, 209, 102, 0.24)";
+      ctx.beginPath();
+      ctx.roundRect(rx - ww - 10, cy - 34, ww + 20, 68, 12);
+      ctx.fill();
+    }
+    ctx.fillStyle = isAct ? "#FFD166" : "#F8FAFC";
+    ctx.shadowColor = "rgba(0,0,0,0.72)";
+    ctx.shadowBlur = 8;
+    ctx.fillText(wordTexts[i], rx, cy + 2);
+    rx -= (ww + spaceW);
+  }
+  ctx.restore();
+}
+
+export function drawOverlay(ctx, t, dur, state) {
+  const dir = state._lastDir || evaluateDirector(t, dur, state.variant || "full_v2");
+  const variant = state.variant || "full_v2";
+  const st = dir.shotTime;
+  const sd = dir.shotDur;
+  const safeFade = (a, b, ramp = 0.24) => smooth01((st - a) / ramp) * (1 - smooth01((st - (b - ramp)) / ramp));
+
+  ctx.save();
+  ctx.fillStyle = "rgba(255,255,255,0.10)";
+  ctx.fillRect(0, 0, 1080, 5);
+  ctx.fillStyle = "#FFD166";
+  ctx.fillRect(0, 0, 1080 * Math.max(0, Math.min(1, t / Math.max(0.01, dur))), 5);
+  ctx.restore();
+
+  if (variant === "opening_a_3d_track") {
+    drawTopHeadline(ctx, "قطرة لا تلمس المعدن", "#67E8F9", 285, safeFade(0.0, sd - 0.12, 0.12));
+  } else if (variant === "opening_b_micro_dive") {
+    drawTopHeadline(ctx, "وسادة بخار مجهرية", "#67E8F9", 285, safeFade(0.0, sd - 0.12, 0.12));
+    drawGapCaliper(ctx, 805, 1082, 1152, "نحو عشر ملم", "فجوة بخار عازلة", "#67E8F9", safeFade(0.9, sd - 0.15));
+  } else if (variant === "opening_c_slomo_paradox") {
+    drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 265, 1 - smooth01((st - (sd - 0.24)) / 0.18));
+    drawHairlineLabel(ctx, "نحو 120°", "غليان مباشر", 300, 620, false, "#60A5FA", safeFade(0.45, sd - 0.18));
+    drawHairlineLabel(ctx, "فوق 200°", "ارتداد وطفو", 780, 620, true, "#FFAD5A", safeFade(0.45, sd - 0.18));
+  } else {
+    if (dir.shot === 0) {
+      drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 268, 1 - smooth01((st - (sd - 0.34)) / 0.22));
+      drawHairlineLabel(ctx, "نحو 120°", "غليان سريع", 300, 620, false, "#60A5FA", safeFade(0.55, sd - 0.22));
+      drawHairlineLabel(ctx, "فوق 200°", "تطفو لؤلؤة", 780, 620, true, "#FFAD5A", safeFade(0.55, sd - 0.22));
+    } else if (dir.shot === 1) {
+      drawTopHeadline(ctx, "لا تلمس سطح المعدن!", "#67E8F9", 285, safeFade(0.20, sd - 0.25));
+    } else if (dir.shot === 2) {
+      drawTopHeadline(ctx, "تحت القطرة مباشرةً", "#67E8F9", 280, safeFade(0.20, sd - 0.25));
+      drawGapCaliper(ctx, 805, 1082, 1152, "نحو عشر ملم", "وسادة بخار", "#67E8F9", safeFade(0.65, sd - 0.25));
+    } else if (dir.shot === 3) {
+      drawTopHeadline(ctx, "البخار أبطأ بأكثر من عشرين ضعفاً", "#FFAD5A", 272, safeFade(0.25, sd - 0.25));
+      drawHairlineLabel(ctx, "تلامس مباشر", "انتقال سريع", 315, 505, false, "#FFAD5A", safeFade(0.60, sd - 0.25));
+      drawHairlineLabel(ctx, "درع بخار", "عزل حراري", 765, 505, true, "#67E8F9", safeFade(0.60, sd - 0.25));
+    } else if (dir.shot === 4) {
+      drawTopHeadline(ctx, "تأثير لايدنفروست", "#FFD166", 290, safeFade(0.30, sd - 0.25));
+    } else if (dir.shot === 5) {
+      drawHairlineLabel(ctx, "نحو 120°", "تتفرّق وتلتصق", 605, 580, true, "#60A5FA", safeFade(0.25, sd - 0.25));
+    } else if (dir.shot === 6) {
+      drawHairlineLabel(ctx, "فوق 200°", "تنزلق بسلاسة", 605, 580, true, "#4ADE80", safeFade(0.25, sd - 0.25));
+    } else if (dir.shot === 7) {
+      drawTopHeadline(ctx, "للستانلس غير المطلي فقط", "#FFD166", 285, safeFade(0.22, sd - 0.95));
+      const loopHeadA = smooth01((st - (sd - 0.45)) / 0.35);
+      drawTopHeadline(ctx, "الأبرد تبخّر… والأسخن تحفظ", "#FFD166", 268, loopHeadA);
+    }
+  }
+
+  drawKaraokeCue(ctx, t, state.cues);
+}
+
+export default { init, render3D, drawOverlay };

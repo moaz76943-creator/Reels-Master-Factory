@@ -21,7 +21,10 @@
 <body>
   <canvas id="stage" width="1080" height="1920"></canvas>
   <script type="module">
-    import { renderLeidenfrostFrame } from "/src/visual/scenes/leidenfrost_reel.js";
+    const params = new URLSearchParams(window.location.search);
+    const sceneUrl = params.get("scene") || "/src/visual/scenes/leidenfrost_reel.js";
+    const sceneMod = await import(sceneUrl);
+    const renderSceneFrame = sceneMod.renderFrame || sceneMod.renderLeidenfrostFrame;
 
     const canvas = document.getElementById("stage");
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -66,7 +69,7 @@
       // Exact cyclic time: frameIdx=totalFrames-1 maps to totalDur, ensuring smooth loop.
       const totalDur = TIMING ? TIMING.total_duration_s : totalFrames / fps;
       const t = (frameIdx === totalFrames - 1) ? totalDur : (frameIdx / fps);
-      renderLeidenfrostFrame(ctx, t, totalDur, TIMING, CUES);
+      renderSceneFrame(ctx, t, totalDur, TIMING, CUES);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.96));
       await fetch(`/frame/${frameIdx}`, {
         method: "POST",
@@ -79,7 +82,7 @@
     window.renderFrameOnly = function (frameIdx, totalFrames, fps) {
       const totalDur = TIMING ? TIMING.total_duration_s : totalFrames / fps;
       const t = (frameIdx === totalFrames - 1) ? totalDur : (frameIdx / fps);
-      renderLeidenfrostFrame(ctx, t, totalDur, TIMING, CUES);
+      renderSceneFrame(ctx, t, totalDur, TIMING, CUES);
       return true;
     };
   </script>
