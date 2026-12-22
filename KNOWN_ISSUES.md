@@ -208,3 +208,7 @@
 - **حلول دائمة منفذة فعلاً ومجرَّبة:** 4 كاملة (ISSUE-004 ترجمة Pillow/libraqm، ISSUE-005 حظر Piper، ISSUE-006 حظر Tiny Voca، ISSUE-014 قص الصمت والتطبيع) + 3 قواعد منفذة لم تثبت نتيجتها على الجمهور بعد (ISSUE-012، ISSUE-017، ISSUE-020).
 - **حلول جزئية/تجريبية:** 4 (ISSUE-001، ISSUE-011، ISSUE-016، وأسلوب الهوك في ISSUE-009).
 - **مقترحة غير منفذة:** الباقي، وفي مقدمتها الأهم: ISSUE-008 و009 و010 و018 و021. أي ادعاء بأن المصنع «محلول» قبل هذه كذب على الأرقام.
+
+
+## ISSUE-STUDIO-01 — small-screen overlap and slow motion
+Early prototypes had a gauge over the track, overlapping title transitions and nearly static release frames. The studio now separates the gauge, fades sequentially and follows the release. Review limited-change intervals visually, especially at turning points. No change to existing QA or release rules.
