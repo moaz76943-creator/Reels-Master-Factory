@@ -1,0 +1,542 @@
+[
+  {
+    "name": "Manim Community",
+    "github_url": "https://github.com/ManimCommunity/manim",
+    "category": "motion_graphics_procedural_animation",
+    "license_code": "MIT",
+    "stars": 44647,
+    "stars_verified_at": "2026-12-22",
+    "classification": "VERIFIED_WORKING",
+    "score_100": 92
+  },
+  {
+    "name": "edge-tts",
+    "github_url": "https://github.com/rany2/edge-tts",
+    "category": "tts",
+    "license_code": "LGPL-3.0 (MIT for src/edge_tts/srt.py only) — code license does NOT grant voice/service rights",
+    "stars": 12896,
+    "stars_verified_at": "2026-12-22",
+    "classification": "VERIFIED_WORKING",
+    "score_100": 70
+  },
+  {
+    "name": "Pillow + libraqm",
+    "github_url": "https://github.com/python-pillow/Pillow",
+    "category": "typography_arabic",
+    "license_code": "HPND-style (PIL/Pillow license text verified; SPDX exact id UNKNOWN)",
+    "stars": 14114,
+    "stars_verified_at": "2026-12-22",
+    "classification": "VERIFIED_WORKING",
+    "score_100": 88
+  },
+  {
+    "name": "PySceneDetect",
+    "github_url": "https://github.com/Breakthrough/PySceneDetect",
+    "category": "scene_detection_video_qa",
+    "license_code": "BSD-3-Clause",
+    "stars": 5868,
+    "stars_verified_at": "2026-12-22",
+    "classification": "PARTIALLY_TESTED",
+    "score_100": 72
+  },
+  {
+    "name": "libass (karaoke)",
+    "github_url": "https://github.com/libass/libass",
+    "category": "subtitles",
+    "license_code": "ISC",
+    "stars": 1231,
+    "stars_verified_at": "2026-12-22",
+    "classification": "FAILED",
+    "score_100": 35
+  },
+  {
+    "name": "Remotion",
+    "github_url": "https://github.com/remotion-dev/remotion",
+    "category": "video_processing_rendering",
+    "license_code": "Remotion License (custom, not OSI): free for individuals / for-profit orgs up to 3 employees / non-profits; Company License otherwise; 5.0 changes announced in LICENSE.md",
+    "stars": 80770,
+    "stars_verified_at": "2026-12-22",
+    "classification": "REJECTED",
+    "score_100": 40
+  },
+  {
+    "name": "MoviePy",
+    "github_url": "https://github.com/Zulko/moviepy",
+    "category": "video_processing_rendering",
+    "license_code": "UNKNOWN",
+    "stars": 15380,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "OpenCV",
+    "github_url": "https://github.com/opencv/opencv",
+    "category": "image_processing_cv",
+    "license_code": "Apache-2.0",
+    "stars": 92130,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 78
+  },
+  {
+    "name": "three.js",
+    "github_url": "https://github.com/mrdoob/three.js",
+    "category": "animation_3d_camera_lighting",
+    "license_code": "MIT",
+    "stars": 121974,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 72
+  },
+  {
+    "name": "GSAP",
+    "github_url": "https://github.com/greensock/GSAP",
+    "category": "motion_graphics_procedural_animation",
+    "license_code": "UNKNOWN",
+    "stars": 32735,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 60
+  },
+  {
+    "name": "Lottie (lottie-web)",
+    "github_url": "https://github.com/airbnb/lottie-web",
+    "category": "svg_animation",
+    "license_code": "MIT",
+    "stars": "UNKNOWN",
+    "stars_verified_at": "UNKNOWN",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 58
+  },
+  {
+    "name": "Rive runtime",
+    "github_url": "https://github.com/rive-app/rive-runtime",
+    "category": "svg_animation",
+    "license_code": "UNKNOWN",
+    "stars": 1292,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 45
+  },
+  {
+    "name": "p5.js",
+    "github_url": "https://github.com/processing/p5.js",
+    "category": "generative_graphics",
+    "license_code": "LGPL-2.1",
+    "stars": 24576,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "Whisper (OpenAI)",
+    "github_url": "https://github.com/openai/whisper",
+    "category": "speech_recognition_timestamps",
+    "license_code": "MIT (code; model weights per OpenAI release terms — verify before commercial reliance)",
+    "stars": 115284,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 68
+  },
+  {
+    "name": "faster-whisper",
+    "github_url": "https://github.com/SYSTRAN/faster-whisper",
+    "category": "speech_recognition_timestamps",
+    "license_code": "MIT (code; converted model weights inherit source model terms)",
+    "stars": 27687,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 72
+  },
+  {
+    "name": "whisperX",
+    "github_url": "https://github.com/m-bain/whisperX",
+    "category": "forced_alignment_timestamps",
+    "license_code": "BSD-2-Clause (code; alignment model licenses vary)",
+    "stars": 27032,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 66
+  },
+  {
+    "name": "aeneas",
+    "github_url": "https://github.com/readbeyond/aeneas",
+    "category": "forced_alignment_timestamps",
+    "license_code": "UNKNOWN",
+    "stars": 2883,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 48
+  },
+  {
+    "name": "Coqui TTS / XTTS",
+    "github_url": "https://github.com/coqui-ai/TTS",
+    "category": "tts",
+    "license_code": "MPL-2.0 (code; XTTS weights have separate restrictive terms — UNKNOWN here, verify)",
+    "stars": 46356,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 42
+  },
+  {
+    "name": "CAMeL Tools",
+    "github_url": "https://github.com/CAMeL-Lab/camel_tools",
+    "category": "arabic_nlp_diacritization",
+    "license_code": "MIT (code; data/models may differ)",
+    "stars": 606,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 62
+  },
+  {
+    "name": "Mishkal",
+    "github_url": "https://github.com/linuxscout/mishkal",
+    "category": "arabic_nlp_diacritization",
+    "license_code": "UNKNOWN",
+    "stars": 326,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 45
+  },
+  {
+    "name": "python-arabic-reshaper",
+    "github_url": "https://github.com/mpcabd/python-arabic-reshaper",
+    "category": "typography_arabic",
+    "license_code": "UNKNOWN",
+    "stars": 453,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 50
+  },
+  {
+    "name": "python-bidi",
+    "github_url": "https://github.com/MeirKriheli/python-bidi",
+    "category": "typography_arabic",
+    "license_code": "UNKNOWN",
+    "stars": 127,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 48
+  },
+  {
+    "name": "HarfBuzz",
+    "github_url": "https://github.com/harfbuzz/harfbuzz",
+    "category": "typography_arabic",
+    "license_code": "Old MIT (HarfBuzz license)",
+    "stars": 6314,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 80
+  },
+  {
+    "name": "FontTools",
+    "github_url": "https://github.com/fonttools/fonttools",
+    "category": "typography_arabic",
+    "license_code": "MIT",
+    "stars": 5371,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 65
+  },
+  {
+    "name": "rembg",
+    "github_url": "https://github.com/danielgatis/rembg",
+    "category": "background_removal",
+    "license_code": "MIT (code; segmentation model weights vary)",
+    "stars": 26309,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 60
+  },
+  {
+    "name": "Real-ESRGAN",
+    "github_url": "https://github.com/xinntao/Real-ESRGAN",
+    "category": "image_enhancement",
+    "license_code": "BSD-3-Clause (code; weights UNKNOWN)",
+    "stars": 38319,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 52
+  },
+  {
+    "name": "Ultralytics YOLO",
+    "github_url": "https://github.com/ultralytics/ultralytics",
+    "category": "object_detection",
+    "license_code": "AGPL-3.0 (enterprise license alternative; weights under same AGPL unless licensed)",
+    "stars": 64441,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 50
+  },
+  {
+    "name": "RAFT optical flow",
+    "github_url": "https://github.com/princeton-vl/RAFT",
+    "category": "optical_flow_motion_qa",
+    "license_code": "BSD-3-Clause (code; weights UNKNOWN)",
+    "stars": 4136,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "librosa",
+    "github_url": "https://github.com/librosa/librosa",
+    "category": "audio_qc_analysis",
+    "license_code": "ISC",
+    "stars": 10328,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 62
+  },
+  {
+    "name": "RNNoise",
+    "github_url": "https://github.com/xiph/rnnoise",
+    "category": "audio_sfx_enhancement",
+    "license_code": "BSD-style permissive (text verified)",
+    "stars": 6011,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "Spotify Pedalboard",
+    "github_url": "https://github.com/spotify/pedalboard",
+    "category": "audio_sfx_enhancement",
+    "license_code": "GPL-3.0",
+    "stars": 6595,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 58
+  },
+  {
+    "name": "DeepFilterNet",
+    "github_url": "https://github.com/Rikorose/DeepFilterNet",
+    "category": "audio_sfx_enhancement",
+    "license_code": "Apache-2.0 OR MIT (code; model UNKNOWN)",
+    "stars": 5269,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 57
+  },
+  {
+    "name": "pyvips",
+    "github_url": "https://github.com/libvips/pyvips",
+    "category": "image_processing_cv",
+    "license_code": "UNKNOWN",
+    "stars": 815,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 56
+  },
+  {
+    "name": "ManimGL (3b1b/manim)",
+    "github_url": "https://github.com/3b1b/manim",
+    "category": "motion_graphics_procedural_animation",
+    "license_code": "UNKNOWN",
+    "stars": 98011,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "Motion Canvas",
+    "github_url": "https://github.com/motion-canvas/motion-canvas",
+    "category": "motion_graphics_procedural_animation",
+    "license_code": "MIT",
+    "stars": 21485,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 64
+  },
+  {
+    "name": "GStreamer",
+    "github_url": "https://github.com/GStreamer/gstreamer",
+    "category": "video_processing_rendering",
+    "license_code": "UNKNOWN",
+    "stars": 3397,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 50
+  },
+  {
+    "name": "MLT Framework",
+    "github_url": "https://github.com/mltframework/mlt",
+    "category": "video_processing_rendering",
+    "license_code": "UNKNOWN",
+    "stars": 1900,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 54
+  },
+  {
+    "name": "Skia",
+    "github_url": "https://github.com/google/skia",
+    "category": "generative_graphics",
+    "license_code": "BSD-3-Clause-style permissive (text verified)",
+    "stars": 11108,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 62
+  },
+  {
+    "name": "Skia-Python",
+    "github_url": "https://github.com/skia-python/skia-python",
+    "category": "generative_graphics",
+    "license_code": "BSD-3-Clause",
+    "stars": 337,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 58
+  },
+  {
+    "name": "ModernGL",
+    "github_url": "https://github.com/moderngl/moderngl",
+    "category": "shaders_vfx",
+    "license_code": "MIT",
+    "stars": 2374,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 57
+  },
+  {
+    "name": "matplotlib",
+    "github_url": "https://github.com/matplotlib/matplotlib",
+    "category": "scientific_visualization",
+    "license_code": "Matplotlib license (PSF-based permissive; text verified)",
+    "stars": 23596,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 66
+  },
+  {
+    "name": "D3.js",
+    "github_url": "https://github.com/d3/d3",
+    "category": "scientific_visualization",
+    "license_code": "ISC-style permissive (text verified)",
+    "stars": 114187,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 60
+  },
+  {
+    "name": "Pymunk",
+    "github_url": "https://github.com/viblo/pymunk",
+    "category": "physics_particles",
+    "license_code": "UNKNOWN",
+    "stars": 1089,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 56
+  },
+  {
+    "name": "Matter.js",
+    "github_url": "https://github.com/liabru/matter-js",
+    "category": "physics_particles",
+    "license_code": "UNKNOWN",
+    "stars": 18804,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 54
+  },
+  {
+    "name": "gl-transitions",
+    "github_url": "https://github.com/gl-transitions/gl-transitions",
+    "category": "transitions",
+    "license_code": "UNKNOWN",
+    "stars": 2309,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 52
+  },
+  {
+    "name": "imagededup",
+    "github_url": "https://github.com/idealo/imagededup",
+    "category": "duplicate_detection",
+    "license_code": "Apache-2.0",
+    "stars": 5696,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  },
+  {
+    "name": "Celery",
+    "github_url": "https://github.com/celery/celery",
+    "category": "workflow_automation_scheduling",
+    "license_code": "BSD-3-Clause-style permissive (text verified)",
+    "stars": 29400,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 58
+  },
+  {
+    "name": "Prefect",
+    "github_url": "https://github.com/PrefectHQ/prefect",
+    "category": "workflow_automation_scheduling",
+    "license_code": "Apache-2.0",
+    "stars": 24366,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 60
+  },
+  {
+    "name": "Apache Airflow",
+    "github_url": "https://github.com/apache/airflow",
+    "category": "workflow_automation_scheduling",
+    "license_code": "Apache-2.0",
+    "stars": 48017,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 52
+  },
+  {
+    "name": "APScheduler",
+    "github_url": "https://github.com/agronholm/apscheduler",
+    "category": "workflow_automation_scheduling",
+    "license_code": "MIT",
+    "stars": 7794,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 57
+  },
+  {
+    "name": "Tenacity",
+    "github_url": "https://github.com/jd/tenacity",
+    "category": "error_recovery",
+    "license_code": "Apache-2.0",
+    "stars": 8852,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 63
+  },
+  {
+    "name": "pytest",
+    "github_url": "https://github.com/pytest-dev/pytest",
+    "category": "automated_testing",
+    "license_code": "MIT",
+    "stars": 14978,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 70
+  },
+  {
+    "name": "Playwright",
+    "github_url": "https://github.com/microsoft/playwright",
+    "category": "automated_testing",
+    "license_code": "Apache-2.0",
+    "stars": 103080,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 64
+  },
+  {
+    "name": "Scrapy",
+    "github_url": "https://github.com/scrapy/scrapy",
+    "category": "data_collection_research",
+    "license_code": "BSD-3-Clause-style permissive (text verified)",
+    "stars": 65979,
+    "stars_verified_at": "2026-12-22",
+    "classification": "RESEARCH_ONLY",
+    "score_100": 55
+  }
+]

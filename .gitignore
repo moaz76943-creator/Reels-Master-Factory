@@ -1,0 +1,38 @@
+# أسرار واعتماد
+.env
+*.env
+*secret*
+*credential*
+*.pem
+*.key
+id_rsa*
+
+# مخرجات إنتاج ووسائط (لا تُرفع)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.aac
+output/
+outputs/
+renders/
+tmp/
+.cache/
+
+# بايثون
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# نود
+node_modules/
+
+# نظام ومحررات
+.DS_Store
+.idea/
+.vscode/
+*.log

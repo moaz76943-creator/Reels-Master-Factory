@@ -1,0 +1,183 @@
+{
+  "video_processing_rendering": [
+    "FFmpeg (current)",
+    "MoviePy",
+    "MLT",
+    "GStreamer",
+    "Remotion (rejected: license)"
+  ],
+  "motion_graphics_procedural_animation": [
+    "Manim Community (current)",
+    "Motion Canvas",
+    "ManimGL",
+    "GSAP",
+    "p5.js"
+  ],
+  "animation_3d_camera_lighting": [
+    "Blender/bpy",
+    "three.js",
+    "Godot"
+  ],
+  "animation_2d": [
+    "Synfig",
+    "OpenToonz",
+    "Krita",
+    "Pencil2D",
+    "Glaxnimate"
+  ],
+  "physics_particles": [
+    "Pymunk",
+    "Matter.js",
+    "Blender physics",
+    "Godot physics"
+  ],
+  "shaders_vfx": [
+    "ModernGL",
+    "three.js shaders",
+    "Hydra",
+    "Natron (compositing)"
+  ],
+  "transitions": [
+    "FFmpeg xfade (current class)",
+    "gl-transitions",
+    "MoviePy"
+  ],
+  "svg_animation": [
+    "Lottie",
+    "Glaxnimate",
+    "Rive",
+    "GSAP",
+    "resvg (rasterize)",
+    "Inkscape (author)"
+  ],
+  "scientific_visualization": [
+    "Manim (current)",
+    "matplotlib",
+    "D3.js"
+  ],
+  "generative_graphics": [
+    "p5.js",
+    "Skia/Skia-Python",
+    "Hydra",
+    "three.js"
+  ],
+  "typography_arabic": [
+    "Pillow+libraqm (current)",
+    "HarfBuzz+FreeType",
+    "Skia-Python",
+    "FontTools (QA)",
+    "arabic-reshaper+python-bidi (fallback only)"
+  ],
+  "arabic_nlp_diacritization": [
+    "CAMeL Tools",
+    "Mishkal",
+    "Farasa"
+  ],
+  "tts": [
+    "edge-tts Hamed (current, rights unproven)",
+    "Gemini Charon (service, free quota)",
+    "SILMA (candidate)",
+    "Coqui XTTS (weights risk)",
+    "Piper (rejected quality)"
+  ],
+  "speech_recognition_timestamps": [
+    "faster-whisper",
+    "Whisper",
+    "whisperX"
+  ],
+  "forced_alignment_timestamps": [
+    "TTS WordBoundary (current)",
+    "whisperX",
+    "Montreal Forced Aligner",
+    "aeneas"
+  ],
+  "subtitles": [
+    "Pillow+libraqm karaoke (current)",
+    "libass (FAILED/disputed)",
+    "Skia-Python"
+  ],
+  "audio_sfx_enhancement": [
+    "FFmpeg filters (current class)",
+    "Pedalboard (GPL)",
+    "SoX",
+    "pydub",
+    "RNNoise",
+    "DeepFilterNet",
+    "Demucs (low priority: zero-music rule)"
+  ],
+  "audio_qc_analysis": [
+    "FFmpeg silencedetect/loudnorm",
+    "librosa"
+  ],
+  "image_processing_cv": [
+    "Pillow (current)",
+    "OpenCV",
+    "pyvips",
+    "ImageMagick"
+  ],
+  "background_removal": [
+    "rembg",
+    "OpenCV segmentation"
+  ],
+  "image_enhancement": [
+    "render at target res (preferred)",
+    "Real-ESRGAN",
+    "FFmpeg scale"
+  ],
+  "object_detection": [
+    "Ultralytics YOLO (AGPL)",
+    "OpenCV DNN"
+  ],
+  "optical_flow_motion_qa": [
+    "RAFT",
+    "OpenCV Farneback"
+  ],
+  "scene_detection_video_qa": [
+    "PySceneDetect (partial)",
+    "FFmpeg scdet",
+    "OpenCV histogram diff"
+  ],
+  "video_qa_metrics": [
+    "FFmpeg SSIM/PSNR",
+    "VMAF"
+  ],
+  "duplicate_detection": [
+    "imagededup (frame hashes)",
+    "FFmpeg signature filter",
+    "OpenCV pHash"
+  ],
+  "workflow_automation_scheduling": [
+    "Python+cron (current class)",
+    "Prefect",
+    "Celery",
+    "APScheduler",
+    "Airflow",
+    "n8n (fair-code)",
+    "Postiz (publishing, deferred)"
+  ],
+  "automated_testing": [
+    "pytest",
+    "Playwright",
+    "Selenium"
+  ],
+  "error_recovery": [
+    "Tenacity retries",
+    "Prefect retries",
+    "idempotent publish checks (never blind-retry)"
+  ],
+  "performance_measurement": [
+    "hyperfine",
+    "FFmpeg -benchmark"
+  ],
+  "data_collection_research": [
+    "official platform APIs",
+    "yt-dlp (metadata research, ToS-bound)",
+    "Scrapy (robots/ToS-bound)"
+  ],
+  "analytics_retention": [
+    "platform native analytics + Excel (current)",
+    "PostHog",
+    "Matomo"
+  ],
+  "hooks_retention_note": "No tool proves hooks/retention; measure via platform analytics at 48h/7d, scene pacing (PySceneDetect), and A/B hook variants. Analytics tools above only record outcomes."
+}

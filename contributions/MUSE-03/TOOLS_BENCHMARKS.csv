@@ -1,0 +1,11 @@
+account_id,tool,status,seconds,evidence
+MUSE-03,ffmpeg,INSTALLED_AND_TESTED,0.6,"""ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers"""
+MUSE-03,ffprobe,INSTALLED_AND_TESTED,0.91,"""6.000000"""
+MUSE-03,opencv,INSTALLED_AND_TESTED,8.19,"{""frames_read"": 180, ""optical_flow_mean_sample"": 0.0, ""version"": ""5.1.0""}"
+MUSE-03,pyscenedetect,INSTALLED_AND_TESTED,5.46,"{""scenes"": [[0.0, 3.0], [3.0, 6.0]], ""version"": ""0.7.4""}"
+MUSE-03,librosa,INSTALLED_AND_TESTED,39.12,"{""samples"": 96000, ""sr"": 16000, ""rms"": 0.0884, ""tempo_or_onset_frames"": 63, ""version"": ""1.0.1""}"
+MUSE-03,imagehash,INSTALLED_AND_TESTED,5.6,"{""phashes"": [""cece3131cece3131"", ""cece3131cece3131"", ""cece3131cece3131"", ""cece3131cece3131"", ""cece3131cece3131"", ""cece3131cece3131""], ""distinct"": 1}"
+MUSE-03,pymediainfo_mediainfo,INSTALLED_AND_TESTED,0.9,"{""tracks"": [""General"", ""Video"", ""Audio""]}"
+MUSE-03,faster_whisper,FAILED,14.32,"""open() got an unexpected keyword argument 'metadata_errors'"""
+MUSE-03,openai_whisper_original,UNAVAILABLE,0,"""Not installed: pulls full PyTorch (hundreds of MB, RAM 8GB shared); faster-whisper (CTranslate2, same Whisper weights family, MIT) tested instead as lighter CPU alternative per owner rule to compare better OSS before replacing."""
+MUSE-03,mediainfo_cli,UNAVAILABLE,0,"""mediainfo CLI not in PATH; pymediainfo binding tested above covers metadata extraction."""

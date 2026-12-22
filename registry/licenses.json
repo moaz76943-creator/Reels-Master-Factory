@@ -1,0 +1,74 @@
+[
+  {
+    "topic": "edge-tts / Hamed voice",
+    "risk": "HIGH — UNPROVEN",
+    "detail": "Client code LGPL-3.0 (MIT only for srt.py) verified 2026-12-22, but that grants no rights to Microsoft's voice/service output. Pronunciation approved; commercial/monetized rights unproven. Mitigation: keep SILMA/Charon path warm; get legal clarity before scaling monetization on Hamed.",
+    "verified_at": "2026-12-22 (code license only)"
+  },
+  {
+    "topic": "Gemini TTS Charon",
+    "risk": "MEDIUM — service terms + quota",
+    "detail": "Hosted service, ~10 free requests/day in our records; free quota only, never Billing (our rule). Output rights per Google terms — not re-verified 2026-12-22 = UNKNOWN.",
+    "verified_at": "UNKNOWN"
+  },
+  {
+    "topic": "Remotion",
+    "risk": "HIGH for scale — custom license",
+    "detail": "Verified LICENSE.md 2026-12-22: free for individuals, for-profit orgs up to 3 employees, non-profits; Company License otherwise; 5.0 changes announced. Not OSI. Rejected by our decision.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "Ultralytics YOLO",
+    "risk": "HIGH — AGPL-3.0",
+    "detail": "AGPL-3.0 verified 2026-12-22 (code and default weights); commercial closed use needs enterprise license. Prefer OpenCV-DNN alternatives or accept AGPL obligations.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "Postiz",
+    "risk": "MEDIUM — AGPL-3.0",
+    "detail": "AGPL-3.0 verified 2026-12-22; self-host internal use generally fine, modified network service triggers source offer. Deferred anyway (must not delay experiment).",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "n8n",
+    "risk": "MEDIUM — fair-code, not open source",
+    "detail": "Sustainable Use License portions verified 2026-12-22; internal use allowed, hosting/competing commercial use restricted.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "FFmpeg builds",
+    "risk": "MEDIUM — build-dependent",
+    "detail": "LGPL-2.1+ core verified; enabling GPL components/codecs makes the binary GPL. Record exact build flags before any redistribution.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "GPL tools (Blender, Pedalboard, p5.js LGPL, SoX LGPL)",
+    "risk": "LOW-MEDIUM — copyleft on distribution",
+    "detail": "Using GPL tools to produce videos does not make the videos GPL (Blender output is yours); distributing modified tool code triggers GPL. Pedalboard GPL-3.0, p5.js LGPL-2.1, SoX LGPL-2.1 verified 2026-12-22.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "Coqui XTTS / Supertonic3 / SILMA weights",
+    "risk": "HIGH/UNKNOWN — weights != code",
+    "detail": "Code licenses (MPL-2.0 for Coqui) do not cover model weights. XTTS/Supertonic terms restrictive per records; SILMA terms UNKNOWN here. Verify weights license + human listening before any adoption.",
+    "verified_at": "2026-12-22 (Coqui code only); weights UNKNOWN"
+  },
+  {
+    "topic": "GSAP",
+    "risk": "UNKNOWN",
+    "detail": "License file not fetched 2026-12-22; historically custom terms. Verify current license before commercial use.",
+    "verified_at": "UNKNOWN"
+  },
+  {
+    "topic": "Permissive core (MIT/BSD/Apache/ISC)",
+    "risk": "LOW",
+    "detail": "Manim MIT, PySceneDetect BSD-3, libass ISC, OpenCV Apache-2.0, three.js MIT, Motion Canvas MIT, HarfBuzz Old MIT, CAMeL MIT, faster-whisper MIT — all verified from repo license files 2026-12-22. Keep copyright notices.",
+    "verified_at": "2026-12-22"
+  },
+  {
+    "topic": "UNKNOWN entries",
+    "risk": "UNKNOWN — do not assume",
+    "detail": "Any license_code=UNKNOWN in tools.json was not verified 2026-12-22. It is not a claim of permissive licensing; verify from the official repo before adoption or commercial reliance.",
+    "verified_at": "2026-12-22 (method)"
+  }
+]

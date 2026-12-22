@@ -1,0 +1,145 @@
+[
+  {
+    "name": "ar-SA-HamedNeural (edge-tts voice)",
+    "type": "TTS voice (online service)",
+    "provider": "Microsoft Edge TTS via edge-tts client",
+    "classification": "VERIFIED_WORKING (pronunciation) / commercial rights UNPROVEN",
+    "our_trial_result": "Approved for simple MSA pronunciation; WordBoundary timings used for karaoke. Code LGPL-3.0 does not grant voice/output rights — monetized use legally unverified.",
+    "cost": "free tier usage; no billing",
+    "offline": false,
+    "alternatives": "Gemini TTS Charon; SILMA TTS",
+    "last_verified": "2026-12-22 (client repo stars/license); voice terms UNKNOWN"
+  },
+  {
+    "name": "Gemini TTS Charon",
+    "type": "TTS voice (hosted service, not a library)",
+    "provider": "Google Gemini TTS",
+    "classification": "PARTIALLY_TESTED",
+    "our_trial_result": "Approved quality 2026-12-17 (84/100 in our records), no cloning, ~10 free requests/day; FREE QUOTA ONLY, never enable Billing.",
+    "cost": "free quota only; paid billing forbidden by our rules",
+    "offline": false,
+    "alternatives": "edge-tts Hamed; SILMA TTS",
+    "last_verified": "UNKNOWN (service terms not re-verified 2026-12-22)"
+  },
+  {
+    "name": "Whisper models (tiny..large)",
+    "type": "ASR model family",
+    "provider": "OpenAI",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not run locally; Arabic word-timestamp accuracy unproven.",
+    "cost": "free weights (verify terms)",
+    "offline": true,
+    "alternatives": "faster-whisper conversions; whisperX alignment",
+    "last_verified": "2026-12-22 (code MIT, stars)"
+  },
+  {
+    "name": "SILMA TTS (Arabic)",
+    "type": "TTS model",
+    "provider": "UNKNOWN",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Verified candidate in our records; heavy memory; NOT approved without human listening judgment; repo/license UNKNOWN in this registry.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "Hamed; Charon",
+    "last_verified": "UNKNOWN"
+  },
+  {
+    "name": "Piper Arabic voices",
+    "type": "TTS model",
+    "provider": "Piper project",
+    "classification": "REJECTED",
+    "our_trial_result": "Arabic quality rejected by human judgment.",
+    "cost": "free",
+    "offline": true,
+    "alternatives": "Hamed; SILMA",
+    "last_verified": "2026-12-22 (code repo MIT/stars); voice model terms UNKNOWN"
+  },
+  {
+    "name": "Supertonic3 M1",
+    "type": "TTS model",
+    "provider": "UNKNOWN",
+    "classification": "REJECTED",
+    "our_trial_result": "Arabic errors (pronunciation/numbers), restrictive model terms noted in records.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "SILMA; Hamed",
+    "last_verified": "UNKNOWN"
+  },
+  {
+    "name": "Tiny Voca",
+    "type": "TTS model",
+    "provider": "UNKNOWN",
+    "classification": "REJECTED",
+    "our_trial_result": "Banned in factory rules.",
+    "cost": "UNKNOWN",
+    "offline": "UNKNOWN",
+    "alternatives": "SILMA; Hamed",
+    "last_verified": "UNKNOWN"
+  },
+  {
+    "name": "Coqui XTTS",
+    "type": "TTS/cloning model",
+    "provider": "Coqui",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not adopted; cloning not wanted; weights terms restrictive — verify.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "SILMA; Hamed",
+    "last_verified": "2026-12-22 (code MPL-2.0/stars); weights UNKNOWN"
+  },
+  {
+    "name": "YOLO weights (Ultralytics)",
+    "type": "Object detection model",
+    "provider": "Ultralytics",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not trialled; AGPL-3.0 verified for code/weights unless enterprise license.",
+    "cost": "AGPL free / enterprise paid",
+    "offline": true,
+    "alternatives": "OpenCV DNN models",
+    "last_verified": "2026-12-22"
+  },
+  {
+    "name": "RAFT weights",
+    "type": "Optical flow model",
+    "provider": "Princeton VL",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not trialled; candidate for motion proof QA.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "OpenCV Farneback",
+    "last_verified": "2026-12-22 (code BSD-3/stars); weights UNKNOWN"
+  },
+  {
+    "name": "Real-ESRGAN weights",
+    "type": "Super-resolution model",
+    "provider": "Xintao Wang et al.",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not trialled.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "render at target resolution",
+    "last_verified": "2026-12-22 (code BSD-3/stars); weights UNKNOWN"
+  },
+  {
+    "name": "rembg segmentation models (U2Net/ISNet)",
+    "type": "Background removal model",
+    "provider": "various",
+    "classification": "RESEARCH_ONLY",
+    "our_trial_result": "Not trialled; per-model licenses vary.",
+    "cost": "UNKNOWN",
+    "offline": true,
+    "alternatives": "OpenCV segmentation",
+    "last_verified": "2026-12-22 (code MIT/stars); weights UNKNOWN"
+  },
+  {
+    "name": "Qwen3 (via Ollama)",
+    "type": "Local LLM",
+    "provider": "Alibaba Qwen / Ollama runner",
+    "classification": "REJECTED",
+    "our_trial_result": "No Ollama/Qwen3 now by decision (CPU/RAM for Manim/FFmpeg).",
+    "cost": "free weights (per-model license)",
+    "offline": true,
+    "alternatives": "approved hosted gate",
+    "last_verified": "2026-12-22 (Ollama code MIT/stars); model terms UNKNOWN"
+  }
+]
