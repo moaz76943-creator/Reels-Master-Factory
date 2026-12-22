@@ -1,0 +1,42 @@
+{
+ "ffprobe": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "duration=4.000000",
+  "runtime_s": 0.3
+ },
+ "opencv": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "cv2 5.1.0 frame (640, 360, 3)",
+  "runtime_s": 1.69
+ },
+ "pyscenedetect": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "scenes=0 on synthetic continuous video",
+  "runtime_s": 4.42
+ },
+ "imagehash": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "phash=860d3e964e1e0f1f",
+  "runtime_s": 3.59
+ },
+ "librosa": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "librosa 1.0.1 sr=16000 rms=0.0878",
+  "runtime_s": 4.9
+ },
+ "faster_whisper_tiny": {
+  "status": "INSTALLED_AND_TESTED",
+  "detail": "model tiny int8 CPU loaded; sine-tone transcript='' (empty expected); Arabic accuracy NOT proven by this test",
+  "runtime_s": 13.08
+ },
+ "mediainfo": {
+  "status": "UNAVAILABLE",
+  "detail": "binary not present, no sudo/apt in scope; ffprobe covers the need",
+  "runtime_s": 0.0
+ },
+ "openai_whisper": {
+  "status": "UNAVAILABLE",
+  "detail": "not installed: pulls PyTorch (~GBs) unsafe in 8GB RAM VM; faster-whisper (CTranslate2) is the tested substitute",
+  "runtime_s": 0.0
+ }
+}

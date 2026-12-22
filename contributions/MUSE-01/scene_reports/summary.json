@@ -1,0 +1,5 @@
+{
+ "sample": 150,
+ "zero_cuts": 85,
+ "note": "cut times per video in analysis/all_videos.json; PySceneDetect tested separately"
+}

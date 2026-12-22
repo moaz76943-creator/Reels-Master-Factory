@@ -1,0 +1,10 @@
+tool,version,status,evidence
+ffmpeg,9.1,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+ffprobe,9.1,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+opencv-python,5.1.0.95,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+pyscenedetect,0.7.4,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+imagehash,5.0.3,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+librosa,1.0.1,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+faster-whisper,1.2.1,INSTALLED_AND_TESTED,benchmarks/tool_tests.json
+openai-whisper,UNKNOWN,UNAVAILABLE,benchmarks/tool_tests.json
+mediainfo,UNKNOWN,UNAVAILABLE,benchmarks/tool_tests.json

@@ -1,0 +1,75 @@
+{
+ "account_id": "MUSE-01",
+ "measured_at": "2026-12-22",
+ "pins": {
+  "av": "18.0.0",
+  "huggingface_hub": "0.36.0"
+ },
+ "tools": [
+  {
+   "name": "ffmpeg",
+   "version": "9.1",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "system",
+   "license": "LGPL/GPL build-dependent"
+  },
+  {
+   "name": "ffprobe",
+   "version": "9.1",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "system",
+   "license": "LGPL/GPL build-dependent"
+  },
+  {
+   "name": "opencv-python",
+   "version": "5.1.0.95",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "venv",
+   "license": "Apache-2.0"
+  },
+  {
+   "name": "pyscenedetect",
+   "version": "0.7.4",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "venv",
+   "license": "BSD-3"
+  },
+  {
+   "name": "imagehash",
+   "version": "5.0.3",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "venv",
+   "license": "BSD-2"
+  },
+  {
+   "name": "librosa",
+   "version": "1.0.1",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "venv",
+   "license": "ISC"
+  },
+  {
+   "name": "faster-whisper",
+   "version": "1.2.1",
+   "status": "INSTALLED_AND_TESTED",
+   "where": "venv",
+   "license": "MIT"
+  },
+  {
+   "name": "openai-whisper",
+   "version": "UNKNOWN",
+   "status": "UNAVAILABLE",
+   "where": "-",
+   "license": "MIT; PyTorch too heavy here"
+  },
+  {
+   "name": "mediainfo",
+   "version": "UNKNOWN",
+   "status": "UNAVAILABLE",
+   "where": "-",
+   "license": "BSD; binary absent, ffprobe substitute"
+  }
+ ],
+ "research": "TOOLS_RESEARCH.md",
+ "smoke_tests": "benchmarks/tool_tests.json"
+}

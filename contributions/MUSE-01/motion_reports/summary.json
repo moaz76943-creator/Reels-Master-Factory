@@ -1,0 +1,6 @@
+{
+ "sample": 150,
+ "frozen_gt_0p5s": 35,
+ "slideshow_like": 21,
+ "note": "per-video motion series in analysis/all_videos.json"
+}

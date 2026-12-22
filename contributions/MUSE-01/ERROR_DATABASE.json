@@ -1,0 +1,118 @@
+{
+ "account_id": "MUSE-01",
+ "analyzed": 150,
+ "errors": [
+  {
+   "error_id": "ERR-001",
+   "code": "FROZEN_GT_0.5S",
+   "count": 35,
+   "share_of_analyzed": 0.2333,
+   "example_video_ids": [
+    "MUSE-01-R0003-V01",
+    "MUSE-01-R0015-V02",
+    "MUSE-01-R0020-V01",
+    "MUSE-01-R0088-V01",
+    "MUSE-01-R0104-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-002",
+   "code": "LANGUAGE_UNDER_10S",
+   "count": 30,
+   "share_of_analyzed": 0.2,
+   "example_video_ids": [
+    "MUSE-01-R0015-V02",
+    "MUSE-01-R0020-V01",
+    "MUSE-01-R0085-V01",
+    "MUSE-01-R0086-V01",
+    "MUSE-01-R0088-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-003",
+   "code": "SLIDESHOW_LIKE_STILL",
+   "count": 21,
+   "share_of_analyzed": 0.14,
+   "example_video_ids": [
+    "MUSE-01-R0007-V01",
+    "MUSE-01-R0015-V02",
+    "MUSE-01-R0020-V01",
+    "MUSE-01-R0289-V01",
+    "MUSE-01-R0291-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-004",
+   "code": "NO_AUDIO_TRACK",
+   "count": 19,
+   "share_of_analyzed": 0.1267,
+   "example_video_ids": [
+    "MUSE-01-R0470-V01",
+    "MUSE-01-R0493-V01",
+    "MUSE-01-R0749-V01",
+    "MUSE-01-R0759-V01",
+    "MUSE-01-R0768-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-005",
+   "code": "LEADING_SILENCE",
+   "count": 4,
+   "share_of_analyzed": 0.0267,
+   "example_video_ids": [
+    "MUSE-01-R0289-V01",
+    "MUSE-01-R0774-V01",
+    "MUSE-01-R0813-V01",
+    "MUSE-01-R0824-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-006",
+   "code": "AUDIO_CLIPPING_SUSPECTED",
+   "count": 2,
+   "share_of_analyzed": 0.0133,
+   "example_video_ids": [
+    "MUSE-01-R0145-V01",
+    "MUSE-01-R1436-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-007",
+   "code": "CULTURAL_UNDER_25S",
+   "count": 2,
+   "share_of_analyzed": 0.0133,
+   "example_video_ids": [
+    "MUSE-01-R0759-V01",
+    "MUSE-01-R1011-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-008",
+   "code": "NON_1080x1920",
+   "count": 2,
+   "share_of_analyzed": 0.0133,
+   "example_video_ids": [
+    "MUSE-01-R0996-V01",
+    "MUSE-01-R1011-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-009",
+   "code": "FPS_NOT_30",
+   "count": 1,
+   "share_of_analyzed": 0.0067,
+   "example_video_ids": [
+    "MUSE-01-R0749-V01"
+   ]
+  },
+  {
+   "error_id": "ERR-010",
+   "code": "DECODE_OR_PROBE_ERROR",
+   "count": 1,
+   "share_of_analyzed": 0.0067,
+   "example_video_ids": [
+    "MUSE-01-R0996-V01"
+   ]
+  }
+ ]
+}
