@@ -35,3 +35,15 @@ class StudioTests(unittest.TestCase):
             for t in (0,4,10,15,21,25,28):
                 a,b=[np.asarray(render(s))[400:1310] for s in (t,t+.4)]
                 self.assertGreater(np.count_nonzero(a!=b),5000)
+
+    def test_early_track(self):
+        # Gold diameter visible before the three-second reveal.
+        frame = np.asarray(orbit(2.6))
+        strip = frame[CY-1:CY+2, CX-330:CX+330]
+        self.assertGreater(np.count_nonzero(strip[:,:,0] > 140), 1200)
+
+    def test_replay_motion(self):
+        for render, times in ((orbit, [4.2,6,8.33,9.23]), (race, [25])):
+            for start in times:
+                a,b = [np.asarray(render(t))[400:1310].astype(float) for t in (start,start+.5)]
+                self.assertGreater(np.abs(a-b).mean(), .25)
