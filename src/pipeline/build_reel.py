@@ -42,6 +42,29 @@ def _sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+def _fingerprint(settings, paths):
+    """Include full inputs, not just names or a prefix. Missing optional files have a distinct key."""
+    h = hashlib.sha256(json.dumps(settings, sort_keys=True).encode())
+    for raw in paths:
+        path = Path(raw)
+        h.update(json.dumps(str(path)).encode())
+        if not path.is_file():
+            h.update(b"missing")
+            continue
+        digest = hashlib.sha256()
+        with path.open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        h.update(digest.digest())
+    return h.hexdigest()
+
+
+def _cache_hit(stage, key, outputs):
+    return (stage.get("status") == "DONE" and stage.get("hash") == key
+            and all(p.is_file() and p.stat().st_size > 0 for p in outputs)
+            and stage.get("outputs") == _fingerprint([], outputs))
+
+
 def _load_state(state_path: Path) -> dict:
     if state_path.is_file():
         return json.loads(state_path.read_text(encoding="utf-8"))
@@ -190,11 +213,11 @@ def run_pipeline(
     state = _load_state(state_path) if resume else {"reel_id": reel_id, "stages": {}}
     stages = state["stages"]
 
-    spec_hash = compute_content_digest([spec_path], params={"stage": "spec"})
+    spec_hash = _fingerprint([], [spec_path, DICT_DEFAULT, script_validator.__file__, arabic_tts_lint.__file__])
     t_start = time.time()
 
     # Stage 1: validate_script
-    if not (resume and stages.get("validate_script", {}).get("hash") == spec_hash):
+    if not (resume and stages.get("validate_script", {}).get("hash") == spec_hash and (out_dir / "script_validation.json").is_file()):
         print("[1/5] validate_script...", flush=True)
         dict_words = arabic_tts_lint.load_dictionary(DICT_DEFAULT) if DICT_DEFAULT.is_file() else None
         sres = script_validator.validate_spec(spec, dictionary_words=dict_words)
@@ -209,7 +232,12 @@ def run_pipeline(
         print("[1/5] validate_script (cached)", flush=True)
 
     # Stage 2: build_audio
-    audio_hash = _sha256_text(f"{spec_hash}:{backend}:{voice_wav}:{consent_id}:{ref_wav}")
+    if backend == "edge_tts_prototype" and not allow_unproven:
+        raise RuntimeError("pass --allow-unproven-prototype-voice for edge_tts_prototype")
+    audio_hash = _fingerprint(
+        [spec_hash, backend, consent_id, ref_text],
+        [rights_path, voice_engine.__file__, sfx_synth.__file__, __file__]
+        + [p for p in (voice_wav, ref_wav) if p])
     timing_path = out_dir / "timing_plan.json"
     cues_path = out_dir / "cues_karaoke.json"
     narration_wav = out_dir / "narration_master.wav"
@@ -217,11 +245,14 @@ def run_pipeline(
     mix_wav = out_dir / "audio_mix.wav"
     runtime_rights = out_dir / "rights_manifest.runtime.json"
 
-    if not (resume and stages.get("build_audio", {}).get("hash") == audio_hash and mix_wav.is_file()):
+    audio_files = [mix_wav, timing_path, cues_path, narration_wav, sfx_wav, runtime_rights]
+    saved_audio = stages.get("build_audio", {})
+    if not (resume and saved_audio.get("backend_used") == backend
+            and _cache_hit(saved_audio, audio_hash, audio_files)):
+        stages.pop("build_audio", None)
+        _save_state(state_path, state)
         print(f"[2/5] build_audio (backend={backend})...", flush=True)
         if backend == "edge_tts_prototype":
-            if not allow_unproven:
-                raise RuntimeError("pass --allow-unproven-prototype-voice for edge_tts_prototype")
             try:
                 prov = voice_engine.synthesize_edge_prototype(spec, out_dir)
             except Exception as exc:
@@ -246,6 +277,7 @@ def run_pipeline(
         stages["build_audio"] = {
             "status": "DONE",
             "hash": audio_hash,
+            "outputs": _fingerprint([], audio_files),
             "backend_used": prov["backend"],
             "duration_s": total_dur,
             "measured_wpm": prov["measured_wpm"],
@@ -255,11 +287,10 @@ def run_pipeline(
     else:
         print("[2/5] build_audio (cached)", flush=True)
 
-    # Stage 3: render_visual (full-file SHA-256 digest across scene, engine, runner, font, timing, cues, spec)
+    # Stage 3: render_visual (full-file SHA-256 across engine deps, spec, timing, cues + output integrity check)
     dep_files = [*engine_dependency_files(sel), spec_path, timing_path, cues_path]
-    vis_hash = compute_content_digest(
-        dep_files,
-        params={
+    vis_hash = _fingerprint(
+        {
             "audio_hash": audio_hash,
             "engine": sel.name,
             "scene_module": sel.scene_module,
@@ -269,9 +300,12 @@ def run_pipeline(
             "crf": crf,
             "max_frames": max_frames,
         },
+        dep_files,
     )
     visual_mp4 = out_dir / "visual_only.mp4"
-    if not (resume and stages.get("render_visual", {}).get("hash") == vis_hash and visual_mp4.is_file()):
+    if not (resume and _cache_hit(stages.get("render_visual", {}), vis_hash, [visual_mp4])):
+        stages.pop("render_visual", None)
+        _save_state(state_path, state)
         print(
             f"[3/5] render_visual (engine={sel.name}, scene={sel.scene_module}, "
             f"variant={sel.scene_variant}, scale={sel.render_scale})...",
@@ -292,7 +326,8 @@ def run_pipeline(
         (out_dir / "render_metrics.json").write_text(
             json.dumps(rmet, ensure_ascii=False, indent=2), encoding="utf-8"
         )
-        stages["render_visual"] = {"status": "DONE", "hash": vis_hash, **rmet}
+        stages["render_visual"] = {**rmet, "status": "DONE", "hash": vis_hash,
+                                   "outputs": _fingerprint([], [visual_mp4])}
         _save_state(state_path, state)
     else:
         print("[3/5] render_visual (cached)", flush=True)

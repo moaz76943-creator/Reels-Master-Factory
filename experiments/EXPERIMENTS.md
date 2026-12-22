@@ -58,3 +58,6 @@
 ## مؤجل صراحة (لا يُفتح بلا قرار)
 Pedalboard، DeepFilterNet، pyvips، resvg، Glaxnimate — واحدة تلو الأخرى عند حاجة سجل أخطاء. نماذج ثقيلة محلية مؤجلة لقيود CPU/RAM. أي أداة جدولة لا تؤخر تجربة المحتوى.
 
+
+## Resume integrity check
+Run tests/test_resume_inputs.py through unittest discovery. Fixtures cover changed file tails, same-path replacement, modified sidecars and missing outputs. This checks cache integrity only, not production readiness.
