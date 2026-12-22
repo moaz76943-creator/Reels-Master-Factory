@@ -1,0 +1,47 @@
+[
+ {
+  "video_id": "MUSE-04-R0516-V02",
+  "exit": 1,
+  "note": "timing.py fail-closed / script mismatch (script.txt != spoken M1 text); no WER"
+ },
+ {
+  "video_id": "MUSE-04-R0008-V01",
+  "exit": 2,
+  "note": "fail-closed: sentence similarity <0.35; no WER"
+ },
+ {
+  "video_id": "MUSE-04-R0142-V01",
+  "exit": 0,
+  "sentence_similarities": [
+   0.816,
+   0.944,
+   0.948,
+   1.0
+  ],
+  "heard_full": "ثلاجة ممتالعة حتى الباب قد لا تبرجيدا الحوائل بارد يحتاج أن يدور حول الطعام ليبرده أترك فرغات بين الأولاب ولا تسد فتحات الحوائب الطعام وتأكد أن الحرارة أربع درجات أو أقل",
+  "wer_proxy_normalized": 0.281
+ },
+ {
+  "video_id": "MUSE-04-R0005-V01",
+  "exit": 0,
+  "sentence_similarities": [
+   0.846
+  ],
+  "heard_full": "خمن نصفات فاحة واحد بالليمون وواحد بلا أيه ما يسمر أمضر أنصف العاري سمر وبقيا نصف الليمون فاتحن الهواق يؤكس دموركبات التفاح فيصنع اللون البنين وحمد الليمون يبطئ هذا التفعول جربها ورقب الفرق بنفسك",
+  "wer_proxy_normalized": 0.485
+ },
+ {
+  "video_id": "rice-01 (manual sample, not in SAMPLE)",
+  "exit": 0,
+  "wer_proxy_normalized": "UNKNOWN_not_computed_at_run",
+  "sentence_similarities": [
+   1.0,
+   0.75,
+   0.68,
+   0.87,
+   0.944,
+   0.839
+  ],
+  "note": "Chip voice; ASR errors: دافئ/سماً/علبة واسعة/خلال/فارمه — pronunciation vs ASR weakness confounded"
+ }
+]

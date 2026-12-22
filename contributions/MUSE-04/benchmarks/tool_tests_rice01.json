@@ -1,0 +1,112 @@
+{
+ "ffmpeg_ffprobe": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 0.46,
+  "output": {
+   "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+   "probe_duration": "24.000000"
+  }
+ },
+ "opencv_optical_flow": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 15.33,
+  "output": {
+   "opencv": "5.1.0",
+   "frames_read": 90,
+   "flow_mag_mean_per_0p2s": [
+    0.002,
+    0.002,
+    0.02,
+    0.072,
+    0.094,
+    0.105,
+    0.072,
+    0.081,
+    0.487,
+    0.123,
+    0.076,
+    0.089,
+    0.098,
+    0.132
+   ]
+  }
+ },
+ "pyscenedetect": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 7.56,
+  "output": {
+   "scenes": [
+    [
+     0.0,
+     12.3
+    ],
+    [
+     12.3,
+     15.23
+    ],
+    [
+     15.23,
+     19.7
+    ],
+    [
+     19.7,
+     24.0
+    ]
+   ]
+  }
+ },
+ "imagehash": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 16.76,
+  "output": {
+   "phashes": [
+    "df3aae2501983dd4",
+    "df1eafa140c82dc6",
+    "df1ebca1807825e9",
+    "de1e9fa160d029e5",
+    "c396a3874d2f3466"
+   ],
+   "adjacent_hamming": [
+    12,
+    14,
+    14,
+    32
+   ]
+  }
+ },
+ "mediainfo_pymediainfo": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 1.29,
+  "output": {
+   "tracks": [
+    {
+     "type": "General",
+     "format": "MP4",
+     "duration_ms": 24000
+    },
+    {
+     "type": "Video",
+     "format": "AVC",
+     "duration_ms": 24000
+    },
+    {
+     "type": "Audio",
+     "format": "AAC",
+     "duration_ms": 24000
+    }
+   ]
+  }
+ },
+ "librosa": {
+  "status": "INSTALLED_AND_TESTED",
+  "seconds": 19.6,
+  "output": {
+   "librosa": "1.0.1",
+   "samples": 384000,
+   "sr": 16000,
+   "rms_mean": 0.03316,
+   "duration_s": 24.0,
+   "note": "requires ffmpeg wav extraction first; direct mp4 load FAILED LibsndfileError"
+  }
+ }
+}
