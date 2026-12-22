@@ -8,13 +8,18 @@ from pathlib import Path
 def inspect(file):
     file=Path(file)
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries',
-        'stream=codec_name,width,height,pix_fmt,avg_frame_rate,nb_frames,sample_rate:format=duration','-of','json',file]))
+        'stream=codec_type,start_time,duration,codec_name,width,height,pix_fmt,avg_frame_rate,nb_frames,sample_rate:format=duration','-of','json',file]))
     check=sp.run(['ffmpeg','-nostats','-xerror','-i',file,'-vf','freezedetect=n=-50dB:d=0.5',
                   '-af','ebur128=peak=true','-f','null','-'],capture_output=True,text=True,check=True)
     log=check.stderr
     meta['low_change_at_minus50dB_s']=re.findall(r'freeze_start: ([\d.]+)',log)
-    meta['loudness_LUFS']=float(re.findall(r'I:\s+([-\d.]+) LUFS',log)[-1])
-    meta['true_peak_dBFS']=float(re.findall(r'Peak:\s+([-\d.]+) dBFS',log)[-1])
+    summary=log.rsplit('Summary:',1)[-1]
+    for key,pattern in [('loudness_LUFS',r'I:\s+([-\d.]+) LUFS'),
+                        ('true_peak_dBFS',r'Peak:\s+([-\d.]+) dBFS')]:
+        found=re.search(pattern,summary)
+        meta[key]=float(found.group(1)) if found else None
+    meta['audio_present']=any(s['codec_type']=='audio' for s in meta['streams'])
+    meta['narration_verified']=False
     with file.open('rb') as src:
         prefix=src.read(1024*1024)
     meta['faststart']=0<=prefix.find(b'moov')<prefix.find(b'mdat')

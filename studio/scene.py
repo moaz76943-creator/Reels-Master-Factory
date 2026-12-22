@@ -112,13 +112,13 @@ COPY={
 ('كل كرة تتحرّك','على قطر مختلف'),
 ('كلّها تمرّ بالمركز','في أوقات مختلفة'),
 ('الآن نُخفي الخطوط','راقب الشكل'),
-('ترى دائرة تدور','من جديد!'),
+('ترى دائرة تدور','من جديد'),
 ('السرّ في التوقيت','كلّ واحدة تتأخّر قليلاً'),
 ('هل ما زلت','ترى الدوران؟')],
 'race':[
 ('أيّهما تصل أولاً؟','البرتقالية أم الخضراء؟'),
 ('الأخضر أقصر','هل يصل أولاً؟'),
-('لكن…','سبقتها البرتقالية!'),
+('ماذا حدث؟','سبقتها البرتقالية'),
 ('لنُعِد السباق','ببطء'),
 ('المنحنى أشدّ ميلاً','في البداية'),
 ('فتهبط البرتقالية','أسرع في البداية'),
@@ -182,7 +182,7 @@ def orbit(t):
     focus=window(t,1.25,11.9,1.25)
     for i in [1,2,3,5,6,7,4,0]:
         x,y=point(i,t)
-        power=1 if i==0 else 1-focus*(1-(.11+.89*smooth((t-8.3)/.9) if i==4 else .1))
+        power=1 if i==0 else 1-focus*(1-(.26+.74*smooth((t-8.3)/.9) if i==4 else .26))
         col=GOLD if i==0 else TEAL
         # Mark earlier positions at equal time intervals on the selected diameter.
         trace=window(t,2.1,8.9,.65) if i==0 else window(t,8.8,11.8,.55) if i==4 else 0
@@ -193,11 +193,13 @@ def orbit(t):
         for j in range(14,0,-1):
             u,v=point(i,t-j*.018)
             dot(d,u,v,1+(14-j)*.54,rgb(col)+(int(124*(1-j/15)*power),))
+        emphasis=window(t,1.9,9.4,.75) if i==0 else window(t,8.65,11.9,.7) if i==4 else 0
+        if emphasis:place(im,glow(152,col),x,y,.72*emphasis)
         place(im,glow(82,col),x,y,.53*power)
-        place(im,ball(37 if i==0 else 29,col),x,y,power)
+        place(im,ball((37 if i==0 else 29)+round(16*emphasis),col),x,y,power)
         if i==0 and (t<9 or t>27):
             halo=1-smooth((t-8)/1) if t<9 else smooth((t-27)/1)
-            d.ellipse(box(x,y,48+7*m.sin(4*PI*t)),outline=(255,211,102,int(165*halo)),width=3)
+            d.ellipse(box(x,y,48+16*emphasis+7*m.sin(4*PI*t)),outline=(255,211,102,int(165*halo)),width=3)
     return titles(im,'orbit',t)
 
 A=750/PI

@@ -215,3 +215,6 @@ Early prototypes had a gauge over the track, overlapping title transitions and n
 
 ## ISSUE-STUDIO-02 — delayed visual proof
 The gold diameter originally began at 3.6 s, after the opening question. Begin at 1.65 s, then show equally timed past positions. Test the visible diameter at 2.6 s. Low pixel change is a diagnostic, not an audience measurement.
+
+## ISSUE-STUDIO-03 — sampled motion missed dim movement, punctuation missing on fallback font
+A complete encoded orbit review revealed seven low-change windows despite sampled motion checks. Stronger focus on the tracked ball, visible secondary motion and a larger glow removed these flags in the tested export. Noto Kufi Arabic Bold lacked U+0021 and U+2026. Rephrased the affected captions. Verify again after changing fonts or encoding.
