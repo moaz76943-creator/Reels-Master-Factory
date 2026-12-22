@@ -1,0 +1,9 @@
+tool,test,input,result,runtime_sec,memory_mb,verdict
+PySceneDetect 0.7.4,ContentDetector thr=27,phantom-vibration-v1.mp4,9 scenes; starts 0/3.27/7.1/10.67/16.03/20.2/24.43/28.5/31.23,UNKNOWN,UNKNOWN,works; experimental gate only
+OpenCV 5.1.0,frame-diff motion 2fps 144x256,analyzer tier2,see analysis/ aggregates,per-video in state,UNKNOWN,works
+ImageHash 5.0.3,phash first frame,phantom-vibration-v1.mp4,da9e2f71d9c62450,<1,UNKNOWN,works
+librosa 1.0.1,load wav 16k mono,20s extract,dur 20.0 rms 0.217,20.5 incl import under load,UNKNOWN,works on wav; fails on mp4 (extract first)
+faster-whisper 1.2.1 tiny,Arabic ASR word timestamps,20s phantom-vibration extract,"transcript heavily corrupted (e.g. اهتزاز->احتز, دماغك->دمارك)",37.6 under load,UNKNOWN,tiny insufficient for Arabic judgment; smoke alarm only
+faster-whisper 1.2.1 + PyAV 19.1.0,transcribe file path,wav file,TypeError metadata_errors,-,-,INCOMPATIBLE file input; pass numpy array
+MediaInfo,-,-,not installed,-,-,UNAVAILABLE; ffprobe substitutes
+Whisper original,-,-,not installed (torch/RAM),-,-,UNAVAILABLE; faster-whisper substitutes

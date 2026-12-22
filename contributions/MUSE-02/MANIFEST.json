@@ -1,0 +1,207 @@
+{
+ "account_id": "MUSE-02",
+ "generated": "2026-12-22",
+ "repo": "Reels-Master-Factory",
+ "privacy": "sanitized: no emails, no absolute home paths, no secrets, no original videos, no contact sheets, no pyc",
+ "counts": {
+  "videos_found": 5544,
+  "unique_sha256": 5215,
+  "technical_analyzed": 5215,
+  "motion_analyzed": 642,
+  "audio_loudness": 363
+ },
+ "files": [
+  {
+   "path": "ANTIGRAVITY_ADVICE.md",
+   "size_bytes": 12730,
+   "sha256": "7c91faf893174059ec28b22e6a3962f2dd1ce31120a1939f3e0ddeddc9f14484"
+  },
+  {
+   "path": "ASTRA_EVALUATION.md",
+   "size_bytes": 1028,
+   "sha256": "82414a09963399b22d0dc852a6e1f94cf55f57f33daf70ac222867065799f257"
+  },
+  {
+   "path": "CAMERA_RULES.md",
+   "size_bytes": 1353,
+   "sha256": "7a7d43ac49e5ae7dbaef15defc5b771fb619fb226ee70877fc3836e1c916e01b"
+  },
+  {
+   "path": "ENVIRONMENT.md",
+   "size_bytes": 1126,
+   "sha256": "127838d5a1fa309cb4beacf5fba315bbe28c0b4c6d38c1a3441ea85b1feda28c"
+  },
+  {
+   "path": "ERROR_DATABASE.json",
+   "size_bytes": 4841,
+   "sha256": "f0caf60f305cb21bba888487386c8c27d9a6a8bcf1750e8f83d0c1bbade86a51"
+  },
+  {
+   "path": "FAILED_EXPERIMENTS.md",
+   "size_bytes": 1762,
+   "sha256": "c56339d703a0b54b08d4bb3ce356d9f0774cfb9a55df18b7232a386411863986"
+  },
+  {
+   "path": "GITHUB_TOOLS_RESEARCH.md",
+   "size_bytes": 14882,
+   "sha256": "7e790c6b98842bcdbf605ea9dd5b4149e6a7e9b1705dda2f487f9006a7d55f98"
+  },
+  {
+   "path": "IDENTITY.md",
+   "size_bytes": 724,
+   "sha256": "e4a226828bb7c3ca57094ad6820aa303b01ec6ba45acc3bb9593f1df1ddbbe0f"
+  },
+  {
+   "path": "INFOGRAPHIC_SYSTEM.md",
+   "size_bytes": 3331,
+   "sha256": "dda9803b17a009e03cf43d7de37a0c02af6f468d2fd07d4041a2080df224ceb0"
+  },
+  {
+   "path": "MOTION_FAILURES.md",
+   "size_bytes": 2765,
+   "sha256": "94420e14ae3869b34c1282e784bb659363dfb354e43b40bb4980071ad71285ee"
+  },
+  {
+   "path": "OWNER_FEEDBACK.md",
+   "size_bytes": 6874,
+   "sha256": "a4cc063ab6198f912dc5103d01eebc913a8c064cc80db946ea0e61b6dd96d440"
+  },
+  {
+   "path": "PHYSICS_AND_ANIMATION.md",
+   "size_bytes": 1196,
+   "sha256": "f9f87232c1f8883c61b6803ef0068cea7d219f7b43539f421b1a9895771e9876"
+  },
+  {
+   "path": "QUALITY_SCORES.csv",
+   "size_bytes": 4749,
+   "sha256": "40143b9417a72700b6a4ce6867de5cf61aea9d3f35745270500f05a64040ab09"
+  },
+  {
+   "path": "RECOMMENDATIONS.md",
+   "size_bytes": 3398,
+   "sha256": "ca0c0b92e6e323ea5058ceb04d119997f832c1f776f0977cf0f39400a680192f"
+  },
+  {
+   "path": "REELS_INDEX.csv",
+   "size_bytes": 1408163,
+   "sha256": "b6e32236ba9d4d9d9cbe152a7161c10be9e0453d7ce47526781d9ca3dbfd8ed3"
+  },
+  {
+   "path": "REELS_INDEX.json",
+   "size_bytes": 3165628,
+   "sha256": "62885914af05874ebbf447f9bd4a30f120becd9f79bf049c5d936bc6babba460"
+  },
+  {
+   "path": "REPRODUCE.md",
+   "size_bytes": 1128,
+   "sha256": "3c245903ebcbd7d675e51c6be59da1324bc75ba45156201a843060fc43dc7015"
+  },
+  {
+   "path": "ROOT_CAUSES.md",
+   "size_bytes": 2469,
+   "sha256": "a21252232c1c573832045e417160acafe454aba2854e4b0132027cce551078a7"
+  },
+  {
+   "path": "START_HERE.md",
+   "size_bytes": 1648,
+   "sha256": "8b99a0a994e812688c1cba203c2a3222a730d80f3c080ca776a94986cde17813"
+  },
+  {
+   "path": "SUCCESSFUL_EXPERIMENTS.md",
+   "size_bytes": 2043,
+   "sha256": "83530cceb53146ea8f93604355ba2efc0d57c54988d65cfc2c1d6496b98b4bbf"
+  },
+  {
+   "path": "SUMMARY.md",
+   "size_bytes": 3255,
+   "sha256": "9a57d6db71f3f214392c5c7988b3300d899c58c88a1cbd1565094d37bb456ebc"
+  },
+  {
+   "path": "TOOLS_BENCHMARKS.csv",
+   "size_bytes": 1131,
+   "sha256": "ecc7ac353032be991604ddf0fdbfe44d759a859a0de4f3e0d57cf66f331523b2"
+  },
+  {
+   "path": "TOOLS_REGISTRY.json",
+   "size_bytes": 3731,
+   "sha256": "0813d13a891fef045cb83a37bcd69ab9bbf3eb52f352bee3d3e99ca9be412e2f"
+  },
+  {
+   "path": "TRANSITIONS.md",
+   "size_bytes": 1373,
+   "sha256": "66213be5f64406f2824b3ff27ea0839186328b141f8c8b5b902620641b488670"
+  },
+  {
+   "path": "UNRESOLVED_PROBLEMS.md",
+   "size_bytes": 1590,
+   "sha256": "4910eec9c3e87cfe8ee173a09a959560e5de9a0959414e624e2ef22090ad2976"
+  },
+  {
+   "path": "VISUAL_REGRESSION_TESTS.md",
+   "size_bytes": 1715,
+   "sha256": "1be65a6f05b227cdccc1a37a1a43da9284b98e7f5fd59ed47b66e968cc700646"
+  },
+  {
+   "path": "analysis/_state.json",
+   "size_bytes": 3614959,
+   "sha256": "6a173a58a3f49019ae255a19ed221e26b9a3c07adf6dedfc327b0353eb5ccc0d"
+  },
+  {
+   "path": "analysis/per_video_metrics.csv",
+   "size_bytes": 1139500,
+   "sha256": "dd0824bf6de803f5781bc45b9bfde29be3c1d26a0bf107222d880faf6d3a27a0"
+  },
+  {
+   "path": "audio_reports/AGGREGATE.md",
+   "size_bytes": 514,
+   "sha256": "1347238b163a7eaa4562335017691cc306afd6c7a4edc80cc2e02ab23653079f"
+  },
+  {
+   "path": "benchmarks/TOOLS_BENCHMARKS.csv",
+   "size_bytes": 1131,
+   "sha256": "ecc7ac353032be991604ddf0fdbfe44d759a859a0de4f3e0d57cf66f331523b2"
+  },
+  {
+   "path": "benchmarks/motion_v2_calibration.jsonl",
+   "size_bytes": 5617,
+   "sha256": "28df78537ce83d064f8c57e2beadb1edeee9c166290d5ee6d93a02a26c4139be"
+  },
+  {
+   "path": "motion_reports/AGGREGATE.md",
+   "size_bytes": 3490,
+   "sha256": "ff8794dd7614013c232f57a8b899a059ed261f54e90fce84e33e2a2b97d92f39"
+  },
+  {
+   "path": "scene_reports/AGGREGATE.md",
+   "size_bytes": 329,
+   "sha256": "5779b8a9af12a49c4e216d41e4173c34791db1e92760deb13b7d4b420a610edd"
+  },
+  {
+   "path": "scripts/make_aggregates.py",
+   "size_bytes": 4834,
+   "sha256": "89e154de0fcc14aa3236492fe6c165198c6de054006eca6b06d662bc6a956d07"
+  },
+  {
+   "path": "scripts/motion_v2.py",
+   "size_bytes": 4588,
+   "sha256": "adae873e686b98f492351e74b9534369ce3dc3117c505c3e25eca7321b7861f0"
+  },
+  {
+   "path": "scripts/reels_analyzer.py",
+   "size_bytes": 17010,
+   "sha256": "90666fb0ce35d208bacc50482be4f05f53516a0665bfe7bdaca12ba4901b14f0"
+  },
+  {
+   "path": "scripts/requirements-analyzer.txt",
+   "size_bytes": 209,
+   "sha256": "777b71ddd4abb3398c0be13563db02126a521ee59e7f6b5ddb5ee690d3cf17af"
+  },
+  {
+   "path": "tests/test_reels_analyzer.py",
+   "size_bytes": 789,
+   "sha256": "5865396d5923f76e7b1e4ac35d787eead01938065cf1ad0ecba587c44b95b586"
+  }
+ ],
+ "astra_evaluation": "72/100, 2026-12-22, fixes applied after review (quality mapping, pyc removal, count corrections)",
+ "version": "v2-safe-for-MUSE-01"
+}

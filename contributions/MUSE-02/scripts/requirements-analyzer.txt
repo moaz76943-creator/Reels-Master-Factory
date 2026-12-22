@@ -1,0 +1,11 @@
+ctranslate2==4.9.4
+faster-whisper==1.2.1
+ImageHash==5.0.3
+librosa==1.0.1
+numba==0.68.1
+numpy==2.5.5
+pillow==13.0.0
+scenedetect==0.7.4
+soundfile==0.14.0
+opencv-python==5.1.0.95
+opencv-python-headless==5.1.0.95

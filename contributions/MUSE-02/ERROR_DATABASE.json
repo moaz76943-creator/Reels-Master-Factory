@@ -1,0 +1,118 @@
+{
+ "account_id": "MUSE-02",
+ "note": "counts are log mentions/registry rows, not independent incident counts",
+ "errors": [
+  {
+   "id": "E-ASR-EMPHATIC",
+   "title": "ASR/pronunciation confusion on emphatics ض/ط/ق/ح/ص/ع",
+   "evidence": "18/64 registry rows; ASR mentioned 537x in logs",
+   "root_cause": "voice weakness + hero words in script",
+   "permanent_fix": "preventive substitution + full ASR gate + listening judgment",
+   "status": "partial; voice unapproved"
+  },
+  {
+   "id": "E-MANIM-CAPTION",
+   "title": "Manim graphics touch/enter caption zone or exit frame",
+   "evidence": "16/64 rows; 8/8 batch overlap",
+   "root_cause": "group scale not propagated; no lower bound; check after merge",
+   "permanent_fix": "layout constants + peak-frame assert",
+   "status": "rule applied; recurs in new shapes"
+  },
+  {
+   "id": "E-STATIC",
+   "title": "Static/slideshow, zoom-only, ease-then-hold",
+   "evidence": "80 mentions; 4 unique images failed 8/8; 5.2s frozen segment",
+   "root_cause": "template asks for no real motion",
+   "permanent_fix": "6+ assets, change/2.5s, sequential badges, freeze/scene gate",
+   "status": "applied; PySceneDetect not hard gate yet"
+  },
+  {
+   "id": "E-CAPTION",
+   "title": "Caption segmentation/orphan/tashkeel leak/safe-area/BiDi",
+   "evidence": "402 mentions; early scores 28-50/100",
+   "root_cause": "word-count split, LTR drawing, proportional timing",
+   "permanent_fix": "meaning capsules, single RTL draw, forced alignment, min 900ms",
+   "status": "applied"
+  },
+  {
+   "id": "E-LONG-SHOT",
+   "title": "Shot >4.5s",
+   "evidence": "10 registry rows; longest 7.6s first PySceneDetect measure",
+   "root_cause": "segments written 8-10 words before duration math",
+   "permanent_fix": "segment <=4.35s, <=7-8 words, split long segments",
+   "status": "writing rule applied"
+  },
+  {
+   "id": "E-TRUNCATION",
+   "title": "Last word of segment truncated (heavy final)",
+   "evidence": "6 rows; tail/peak 0.065-0.270 vs <=0.008 healthy",
+   "root_cause": "heavy-final word swallowed at segment boundary",
+   "permanent_fix": "light final word + truncation gate 0.05",
+   "status": "applied"
+  },
+  {
+   "id": "E-HOOK",
+   "title": "Answer burned early, 2 options, two correct options, image reveals answer",
+   "evidence": "hook 530 mentions",
+   "root_cause": "no shot map / option audit",
+   "permanent_fix": "3 options by 3s, one correct, no advice before penultimate scene",
+   "status": "applied"
+  },
+  {
+   "id": "E-BADGE",
+   "title": "Badge clipped/stale after substitution/myth badge without ?/third badge <0.8s",
+   "evidence": "261 mentions; banner_lint found 5/11 myth badges unmarked",
+   "root_cause": "badge not updated with narration changes",
+   "permanent_fix": "badge<=4-5 words, literal-match lint, third badge 150-200ms early",
+   "status": "applied"
+  },
+  {
+   "id": "E-DURATION",
+   "title": "Duration outside 30-40s, silent tail kills loop",
+   "evidence": "28.48-29.53s rejects; tail 0.7s",
+   "root_cause": "word-count estimate; code gate contradicted owner gate",
+   "permanent_fix": "~59 words, tail <=0.38s, one gate source",
+   "status": "applied"
+  },
+  {
+   "id": "E-FALSE-CLAIM",
+   "title": "Claimed check/quality that never happened; inflated self-score",
+   "evidence": "loop claimed matched at 160-170deg off; self 8.5 with 16.4s freeze",
+   "root_cause": "mid-scene-only checks; no asserts; wrong-python tool invocation",
+   "permanent_fix": "assert-per-claim; external critic; run tool via own entry point",
+   "status": "partial; permanent risk"
+  },
+  {
+   "id": "E-INVENTORY",
+   "title": "QUEUE inventory without publishing/measurement",
+   "evidence": "148 QUEUE files; ~142 packages; no retention data",
+   "root_cause": "reviewer access blocked + never-stop order; no cap",
+   "permanent_fix": "cap 10, publish first approved, measure 48-72h",
+   "status": "NOT applied (owner order + voice pending)"
+  },
+  {
+   "id": "E-IMAGE",
+   "title": "Generated image violations: living beings, music symbols, garbled Arabic, misleading drink",
+   "evidence": "registry rows; music note on flask image; plant leaves",
+   "root_cause": "unconstrained prompt; thumbnail-only check; mtime mixup",
+   "permanent_fix": "objects-only prompt, enlarged contact sheet, replace not patch",
+   "status": "applied"
+  },
+  {
+   "id": "E-LOUDNESS",
+   "title": "Single-pass loudnorm delivers -17.4 not -14 LUFS",
+   "evidence": "measured",
+   "root_cause": "misuse of loudnorm",
+   "permanent_fix": "two-pass measured_* + measure final file",
+   "status": "applied"
+  },
+  {
+   "id": "E-TRANSITION",
+   "title": "Dry cuts / weak transitions and loop",
+   "evidence": "weakest axis 7.5 in 91-scored reel",
+   "root_cause": "transition as afterthought",
+   "permanent_fix": "motivated match/whip/zoom-through; xfade selectively",
+   "status": "open"
+  }
+ ]
+}

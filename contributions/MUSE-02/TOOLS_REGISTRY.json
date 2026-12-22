@@ -1,0 +1,126 @@
+{
+ "account_id": "MUSE-02",
+ "measured": "2026-12-22",
+ "tools": [
+  {
+   "name": "FFmpeg/ffprobe",
+   "version": "9.1",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "LGPL/GPL per build (--enable-gpl here)",
+   "role": "spine: probe, loudnorm, silence, freeze/black detect, xfade, contact sheets",
+   "evidence": "used for all tier1/tier2 audio+probe"
+  },
+  {
+   "name": "OpenCV (headless)",
+   "version": "5.1.0.95",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "Apache-2.0",
+   "role": "frame-diff motion, hist scene cuts, visual stats",
+   "evidence": "cv2 import + analyzer motion on sample"
+  },
+  {
+   "name": "PySceneDetect",
+   "version": "0.7.4",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "BSD-3-Clause",
+   "role": "scene boundaries, longest shot",
+   "evidence": "phantom-vibration: 9 scenes at 0,3.27,7.1,10.67,16.03,20.2,24.43,28.5,31.23s"
+  },
+  {
+   "name": "Whisper (OpenAI original)",
+   "version": "-",
+   "status": "UNAVAILABLE",
+   "license": "MIT",
+   "role": "ASR",
+   "evidence": "not installed: torch weight vs 8GB RAM; faster-whisper substitutes"
+  },
+  {
+   "name": "faster-whisper",
+   "version": "1.2.1 (ctranslate2 4.9.4)",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "MIT",
+   "role": "ASR/alignment check only",
+   "evidence": "tiny model Arabic transcript poor (see benchmarks); file-input broken with PyAV 19.1.0 metadata_errors, numpy input works"
+  },
+  {
+   "name": "MediaInfo",
+   "version": "-",
+   "status": "UNAVAILABLE",
+   "license": "BSD-2-Clause",
+   "role": "metadata",
+   "evidence": "not installed; ffprobe covers fields"
+  },
+  {
+   "name": "librosa",
+   "version": "1.0.1",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "ISC",
+   "role": "audio features",
+   "evidence": "loads wav (20s, rms 0.217); cannot open mp4 directly - extract wav first"
+  },
+  {
+   "name": "ImageHash",
+   "version": "5.0.3",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "BSD-2-Clause",
+   "role": "perceptual dedupe",
+   "evidence": "phash of sample first frame computed"
+  },
+  {
+   "name": "ManimCE",
+   "version": "0.22.1",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "MIT",
+   "role": "scientific middle scene",
+   "evidence": "production use; 2752 partial fragments; caption-zone collisions documented"
+  },
+  {
+   "name": "Meta Image 2",
+   "version": "service",
+   "status": "INSTALLED_AND_TESTED",
+   "license": "service terms; owner-mandated",
+   "role": "stills",
+   "evidence": "scores 90-96 at Gemini; intake check required"
+  },
+  {
+   "name": "Muse TTS Spirited Canyon",
+   "version": "service",
+   "status": "INSTALLED_NOT_TESTED",
+   "license": "service terms",
+   "role": "male Arabic voice candidate",
+   "evidence": "NOT owner-approved by ear; weak emphatics"
+  },
+  {
+   "name": "Remotion",
+   "version": "4.0.550",
+   "status": "FAILED",
+   "license": "source-available, not OSI",
+   "role": "web renderer",
+   "evidence": "tested 82/100 but BANNED by owner + license cost at scale"
+  },
+  {
+   "name": "tiny-voca/eSpeak/Supertonic",
+   "version": "-",
+   "status": "FAILED",
+   "license": "various",
+   "role": "TTS",
+   "evidence": "BANNED by owner judgments 2026-12-17/18"
+  },
+  {
+   "name": "Blender/bpy",
+   "version": "venv present",
+   "status": "INSTALLED_NOT_TESTED",
+   "license": "GPL-3.0",
+   "role": "3D/camera",
+   "evidence": "no production test reel here; value UNKNOWN"
+  },
+  {
+   "name": "Three.js/Revideo/Motion Canvas/pymunk/Rapier/gl-transitions",
+   "version": "researched",
+   "status": "INSTALLED_NOT_TESTED",
+   "license": "MIT/BSD mostly; see research file",
+   "role": "camera/transitions/physics candidates",
+   "evidence": "research only, scores in GITHUB_TOOLS_RESEARCH.md; Arabic RTL UNVERIFIED"
+  }
+ ]
+}
