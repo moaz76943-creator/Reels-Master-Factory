@@ -166,7 +166,7 @@ def format_markdown(report: dict) -> str:
     ma = d["motion_audit"]
     lines.append(
         f"| motion_audit | {'PASS' if report['technical_checks']['motion_audit'] else 'FAIL'} "
-        f"| static={ma['masked_static_ratio']}, behind_cap={ma['frozen_behind_caption_ratio']}, zoom_suspect={ma['zoom_only_suspect']}, loop_mae={ma['loop_match_mae']} |"
+        f"| static={ma['masked_static_ratio']}, hero_px={ma.get('hero_strong_px_mean')}, bg_px={ma.get('bg_strong_px_mean')}, hero_excess={ma.get('hero_excess_px_mean')}, hero_static={ma.get('hero_static_ratio')}, behind_cap={ma['frozen_behind_caption_ratio']}, zoom_suspect={ma['zoom_only_suspect']}, loop_mae={ma['loop_match_mae']} |"
     )
     aq = d["audio_qc"]
     lines.append(

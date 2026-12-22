@@ -14,6 +14,8 @@
   - `zoom_only_suspect` (عبر phase correlation واختبار التحجيم المركزي)
   - `loop_match_mae` (للتحقق الرقمي من مطابقة إطار البداية والنهاية)
   - لوحة 12 إطاراً + لوحة `270px` لاختبار وضوح الهاتف الصغير.
+- تحميل خط `CairoLocal` إجبارياً قبل الإطار 0 عبر `document.fonts.load('800 52px "CairoLocal"', ...)` في `src/visual/storyboard_runner.html` لمنع `font_loaded: false`.
+- بوابة مقاومة التحايل (`hero_strong_px_mean`, `bg_strong_px_mean`, `hero_excess_px_mean`, `hero_static_ratio`, `max_hero_static_run_s`) التي تفشل أي فيديو يحرّك الخلفية/الجزيئات فقط فوق عنصر رئيسي ثابت.
 - قالب `src/animation/manim_vertical_template.py` محفوظ كما هو للاستخدام الاختياري.
 
 ## MUSE-03 (الصوت العربي والنطق والمزامنة)
@@ -27,3 +29,11 @@
 - **فاحص السيناريو:** ضع أي فكرة من بنك الـ100 هوك داخل صيغة `reels/<id>/reel_spec.json` (على غرار `reels/R0001_leidenfrost/reel_spec.json`) ثم شغّل `src/arabic/script_validator.py`.
 - يتحقق آلياً من: فصل النصوص الثلاثة، كثافة التشكيل، تطابق الأرقام المرسومة/المنطوقة `1:1`، وجود مصدرين علميين على الأقل، 3 هوكات مقارنة و3 خيارات بصرية، كشف المصطلح بعد الظاهرة، والخطوط الحمراء للمالك.
 - أثر الهوكات على الجمهور يبقى موسوم `HYPOTHESIS_UNTESTED` / `UNKNOWN` حتى تتوفر بيانات نشر حقيقية عند 48h/7d.
+
+## متطلبات التشغيل المستقل لدى حسابات MUSE (CPU دون GPU — صفر حصة AI)
+- **صفر اعتماد على حصة Antigravity:** بمجرد كتابة `reel_spec.json` يعمل مسار البناء والأنيميشن والمؤثرات والترجمة وQA بالكامل محلياً عبر Python + FFmpeg + Chromium دون استدعاء أي نموذج AI أو استهلاك حصة.
+- **متطلبات العتاد (CPU-only):** معالج 4 أنوية فأكثر (لا حاجة لـ GPU للرندر أو المؤثرات أو QA)، ذاكرة `4GB RAM` على الأقل (`~2GB` فارغة)، مساحة قرص `~3GB` (للمستودع + Chromium + ملفات البناء المؤقتة). زمن الرندر المقاس لريل 35 ثانية بدقة `1080×1920@30fps` على CPU فقط: `~2–3.5` دقيقة. (وجود GPU اختياري فقط لتسريع نماذج TTS العصبية المحلية مثل `SILMA`.)
+- **متطلبات البرمجيات:** Linux (Ubuntu 22.04/24.04) أو macOS أو WSL2، Python 3.10–3.12، `ffmpeg` 6+، متصفح Chrome/Chromium، تثبيت `pip install -r requirements-factory.txt` (يتضمن `numpy`، `Pillow` مع `libraqm`، `playwright`، `edge-tts`)، والخط المرخص `assets/fonts/Cairo-Variable.ttf` (SIL OFL 1.1) مدمج داخل المستودع.
+- **أمر التشغيل المستقل (دون إنترنت في مسار الصوت البشري):**
+  `python3 src/pipeline/build_reel.py --spec reels/R0001_leidenfrost/reel_spec.json --out /tmp/r0001_out --voice-backend human_wav --voice-wav /path/to/consented_male.wav --consent-id OWNER_CONSENT_01 --resume`
+- **التحقق قبل أي تسليم:** `python3 -m unittest discover -s tests -q` ثم `python3 scripts/secret_scan.py .`.
