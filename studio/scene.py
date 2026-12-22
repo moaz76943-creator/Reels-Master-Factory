@@ -105,7 +105,7 @@ RED='#e44720'
 GREEN='#008576'
 COPY={
 'orbit':[
-('هل تدور الكرات؟','راقب الذهبية'),
+('دائرة أم خطوط؟','تتبّع الكرة الذهبية'),
 ('ركّز على واحدة','وانسَ الباقي'),
 ('ذهاباً وإياباً','على خط مستقيم'),
 ('وهذه أيضاً','لها خطّها الخاص'),
@@ -117,7 +117,7 @@ COPY={
 ('هل ما زلت','ترى الدوران؟')],
 'race':[
 ('أيّهما تصل أولاً؟','البرتقالية أم الخضراء؟'),
-('الطريق الأقصر','هو المستقيم'),
+('الأخضر أقصر','هل يصل أولاً؟'),
 ('لكن…','سبقتها البرتقالية!'),
 ('لنُعِد السباق','ببطء'),
 ('المنحنى أشدّ ميلاً','في البداية'),
@@ -174,16 +174,22 @@ def orbit(t):
     for i in range(8):
         a=i*PI/8
         col=GOLD if i==0 else TEAL
-        v=max(window(t,3.6 if i==0 else 8.6 if i==4 else 10+i*.25,18.9-i*.12,.66),window(t,23.2+i*.23,27.85,.48))
+        v=max(window(t,1.65 if i==0 else 8.6 if i==4 else 10+i*.25,18.9-i*.12,.66),window(t,23.2+i*.23,27.85,.48))
         if v:
             ends=[polar(CX,CY,s*R*v,a) for s in (-1,1)]
             d.line(ends,rgb(col)+(int(v*(185 if not i else 225)),),4)
             for x,y in ends:dot(d,x,y,7,rgb(col)+(int(205*v),))
-    focus=window(t,2.35,11.9,1.25)
+    focus=window(t,1.25,11.9,1.25)
     for i in [1,2,3,5,6,7,4,0]:
         x,y=point(i,t)
         power=1 if i==0 else 1-focus*(1-(.11+.89*smooth((t-8.3)/.9) if i==4 else .1))
         col=GOLD if i==0 else TEAL
+        # Mark earlier positions at equal time intervals on the selected diameter.
+        trace=window(t,2.1,8.9,.65) if i==0 else window(t,8.8,11.8,.55) if i==4 else 0
+        if trace:
+            for j in range(8,0,-1):
+                px,py=point(i,t-j*.105)
+                d.ellipse(box(px,py,18-j),outline=rgb(col)+(round(trace*(205-17*j)),),width=4)
         for j in range(14,0,-1):
             u,v=point(i,t-j*.018)
             dot(d,u,v,1+(14-j)*.54,rgb(col)+(int(124*(1-j/15)*power),))
@@ -257,6 +263,8 @@ def race(t):
     # Follow the release and zoom in on the finish. Keep the gauge screen-fixed.
     start=max(.58*window(t,-.45,3.3,1.65),window(t,8.45,16.8,2.6),.58*window(t,27.15,30.45,1.65))
     finish=max(window(t,5.65,8.45,1.43),window(t,16.8,24.7,3.95))
+    # Follow the finish while the equal-speed indicators are visible.
+    finish=max(finish,.18*window(t,23.8,27.1,1.65))
     scale=1+.64*start+.38*finish
     if scale>1:
         anchor=116 if start>finish else 950

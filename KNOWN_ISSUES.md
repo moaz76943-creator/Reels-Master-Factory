@@ -212,3 +212,6 @@
 
 ## ISSUE-STUDIO-01 — small-screen overlap and slow motion
 Early prototypes had a gauge over the track, overlapping title transitions and nearly static release frames. The studio now separates the gauge, fades sequentially and follows the release. Review limited-change intervals visually, especially at turning points. No change to existing QA or release rules.
+
+## ISSUE-STUDIO-02 — delayed visual proof
+The gold diameter originally began at 3.6 s, after the opening question. Begin at 1.65 s, then show equally timed past positions. Test the visible diameter at 2.6 s. Low pixel change is a diagnostic, not an audience measurement.

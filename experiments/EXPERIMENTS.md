@@ -31,3 +31,6 @@ Pedalboard، DeepFilterNet، pyvips، resvg، Glaxnimate — واحدة تلو �
 
 ## EXP-STUDIO-01 — independent CPU previews, 2026-12-22
 Two private 30 s previews, each 900 frames at 1080×1920. Orbit and race both passed the project freeze check at -60 dB / 0.5 s. Race initially flagged four intervals before camera changes. At -50 dB the final orbit still reports low change at 4.2, 6, 8.33 and 9.23 s and race at 25 s. Integrated loudness / decoded true peak were -14.1 LUFS / -1.3 dBTP and -14.0 / -1.6 respectively. Five local unit tests passed. No narration, owner approval or audience evidence. Trial only.
+
+## EXP-STUDIO-02 — earlier evidence and motion traces
+Compared 16 frames at 30 fps starting at 4.2, 6, 8.33 and 9.23 seconds for orbit and 25 seconds for race. Maximum mean absolute RGB difference from the first frame in rows 400–1309 increased at each sample. Equal-time outlines show reversal on a diameter. A restrained finish zoom keeps the speed comparison visible. Seven local studio tests including loop continuity. Sampled frames only, no narration or retention result.
