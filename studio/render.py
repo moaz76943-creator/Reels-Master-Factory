@@ -1,6 +1,7 @@
 """Render a local review copy or remix a previously rendered clean picture."""
 import argparse
 import json
+from fractions import Fraction
 import subprocess as sp
 import tempfile
 import wave
@@ -18,7 +19,7 @@ def effects(k,path):
     if k=='orbit':
         pos=np.cos(t*2*np.pi/5+.7)
         rush=.15+.85*(1-pos**2)
-        events=[.08,3.85,8.9,10.4,11.1,11.75,12.2,18.2,23.65,24.5,27.8]
+        events=[.08,1.95,8.9,10.4,11.1,11.75,12.2,18.2,23.65,24.5,27.8]
     else:
         q=np.where(t<9,t/6,(t-9)/12.5)
         pos=np.clip(q*q*2-1,-1,1)
@@ -48,6 +49,37 @@ def picture(k,out):
         proc.stdin.close()
         if proc.wait(): raise RuntimeError('Picture render failed')
 
+def check_picture(path):
+    """The reused picture must cover the complete studio timeline."""
+    streams=json.loads(sp.check_output([
+        'ffprobe','-v','error','-select_streams','v:0','-show_entries',
+        'stream=width,height,avg_frame_rate,duration','-of','json',path]))['streams']
+    if not streams:
+        raise ValueError('No picture stream')
+    video=streams[0]
+    if (video.get('width'), video.get('height')) != (W,H):
+        raise ValueError('Expected 1080x1920 picture')
+    if Fraction(video.get('avg_frame_rate','0')) != FPS:
+        raise ValueError('Expected 30 fps picture')
+    if not abs(float(video.get('duration',0))-D) <= 1/FPS:
+        raise ValueError('Picture and 30 second studio timeline do not match')
+
+
+def check_voice(path):
+    with wave.open(str(path)) as wav:
+        count=wav.getnframes()
+        if not 0<count<=D*wav.getframerate():
+            raise ValueError('Check WAV duration')
+        expected=count*wav.getnchannels()*wav.getsampwidth()
+        if len(wav.readframes(count)) != expected:
+            raise ValueError('Truncated WAV')
+    pcm=sp.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',path,
+                         '-map','0:a:0','-ac','1','-ar','16000','-f','f32le','-'])
+    samples=np.frombuffer(pcm,dtype='<f4')
+    if not np.any(np.abs(samples)>.001):
+        raise ValueError('No usable signal in voice track before effects')
+
+
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('scene',choices=COPY)
@@ -61,9 +93,10 @@ def main():
     if args.hook:
         if args.picture or len(args.hook)>23:a.error('Render a fresh picture with a short hook')
         COPY[k][0]=(args.hook,COPY[k][0][1])
+    if args.picture:
+        check_picture(args.picture)
     if args.voice:
-        with wave.open(str(args.voice)) as wav:
-            if not 0<wav.getnframes()<=D*wav.getframerate():a.error('Check WAV duration')
+        check_voice(args.voice)
     with tempfile.TemporaryDirectory() as temp:
         visual=args.picture or Path(temp)/'picture.mp4'
         if not args.picture:picture(k,visual)

@@ -34,3 +34,6 @@ Two private 30 s previews, each 900 frames at 1080×1920. Orbit and race both pa
 
 ## EXP-STUDIO-02 — earlier evidence and motion traces
 Compared 16 frames at 30 fps starting at 4.2, 6, 8.33 and 9.23 seconds for orbit and 25 seconds for race. Maximum mean absolute RGB difference from the first frame in rows 400–1309 increased at each sample. Equal-time outlines show reversal on a diameter. A restrained finish zoom keeps the speed comparison visible. Seven local studio tests including loop continuity. Sampled frames only, no narration or retention result.
+
+## EXP-STUDIO-03 — encoded motion and track alignment
+Two local 30 s orbit renders, 1080×1920 at 30 fps. FFmpeg freezedetect at -50 dB for 0.5 s reported seven starts before and zero after emphasis changes. The final export had 900 frames, aligned AAC and video at 0–30 s, -14.1 LUFS and -1.0 dBTP. Effects only. No narrator, audience measurement or release approval. Moved the diameter cue to 1.95 s. Checked built-in caption characters against Noto Kufi Arabic Bold. Reject silent or truncated PCM takes before effects and mismatched reused pictures. Nine local studio tests passed.
