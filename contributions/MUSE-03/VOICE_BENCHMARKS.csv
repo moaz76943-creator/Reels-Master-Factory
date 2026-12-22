@@ -1,0 +1,10 @@
+account_id,engine,classification,quality_evidence,wer_median,cer_median,generation_time,cpu_ram,rights_status,decision
+MUSE-03,edge-tts Hamed,DOCUMENTED,سماع مالك مقبول 2026-12-18,UNKNOWN,UNKNOWN,UNKNOWN (خدمة شبكية),UNKNOWN,UNKNOWN تجارياً,مرجع جودة فقط
+MUSE-03,Gemini Charon,DOCUMENTED,84/100 سماعاً,UNKNOWN,UNKNOWN,حصة ~10/يوم ثم 429,UNKNOWN,UNKNOWN,مقيد
+MUSE-03,Piper arabic,REJECTED,2/10 سماعاً,UNKNOWN,UNKNOWN,محلي سريع تاريخياً,خفيف,REJECTED,مرفوض
+MUSE-03,Chatterbox local CPU,DOCUMENTED,عيب همزات موثق,UNKNOWN,UNKNOWN,101s لعينة 5.96s (2026-12-17),ثقيل CPU,مرجع بإذن شرط,مقارنة فقط
+MUSE-03,SILMA TTS,UNKNOWN,لا سماع مالك بعد,UNKNOWN,UNKNOWN,UNKNOWN على CPU,UNKNOWN,مرجع/بيانات UNKNOWN,تجربة مضبوطة
+MUSE-03,faster-whisper base ASR,VERIFIED,تفريغ عينة 12,0.466,0.129,وسيط ~44s/فيديو تحت حمل,int8 CPU,MIT,غير صالح بوابة نطق
+MUSE-03,faster-whisper medium ASR سابق,DOCUMENTED,عينات حديثة,0.025-0.085,UNKNOWN,UNKNOWN,int8 CPU,MIT,علم تحقق لا حكم
+MUSE-03,reels_analyzer audio,VERIFIED,433 ملفاً صوتياً، وسيط صمت ابتدائي 0.0s,-,-,محلي قابل استئناف,CPU مشارك,كودنا,بوابة قياس
+MUSE-03,reels_analyzer visual,VERIFIED,782 ملفاً غير جزئي بعد الإكمال,-,-,محلي قابل استئناف,CPU مشارك,كودنا,بوابة جمود/حركة

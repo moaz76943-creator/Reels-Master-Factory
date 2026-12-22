@@ -1,0 +1,914 @@
+{
+ "account_id": "MUSE-03",
+ "version": "1.0.0",
+ "date": "2026-12-22",
+ "purpose": "بنك اختبار نطق عربي رجالي: قارن المشكول/غير المشكول، سرعة طبيعية، وقفات، أرقام، همزات، شدة، تنوين، ملتبسات",
+ "rules": [
+  "نص النطق text_tts منفصل عن نص الترجمة text_subtitle",
+  "لا حكم نطق بـASR وحده؛ سماع بشري أعمى إلزامي",
+  "سجل زمن التوليد وCPU والذاكرة لكل محرك",
+  "أي صوت مستنسخ بلا إذن موثق ممنوع"
+ ],
+ "sentences": [
+  {
+   "id": "PTS-001",
+   "category": "numbers_units",
+   "text_display": "يغلي الماء عند مئة درجة مئوية عند سطح البحر.",
+   "text_tts_vocalized": "يَغْلِي الْمَاءُ عِنْدَ مِئَةِ دَرَجَةٍ مِئَوِيَّةْ عِنْدَ سَطْحِ الْبَحْرْ",
+   "text_subtitle": "يغلي الماء عند مئة درجة مئوية عند سطح البحر.",
+   "pitfall": "مئة/درجة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-002",
+   "category": "numbers_units",
+   "text_display": "سرعة الضوء نحو ثلاثمئة ألف كيلومتر في الثانية.",
+   "text_tts_vocalized": "سُرْعَةُ الضَّوْءِ نَحْوَ ثَلَاثِمِئَةِ أَلْفِ كِيلُومِتْرٍ فِي الثَّانِيَهْ",
+   "text_subtitle": "سرعة الضوء نحو ثلاثمئة ألف كيلومتر في الثانية.",
+   "pitfall": "عدد مركب",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-003",
+   "category": "numbers_units",
+   "text_display": "يحتاج الجسم إلى لترين من الماء يوميا تقريبا.",
+   "text_tts_vocalized": "يَحْتَاجُ الْجِسْمُ إِلَى لِتْرَيْنِ مِنَ الْمَاءِ يَوْمِيًّا تَقْرِيبًا",
+   "text_subtitle": "يحتاج الجسم إلى لترين من الماء يوميا تقريبا.",
+   "pitfall": "مثنى/تنوين",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-004",
+   "category": "numbers_units",
+   "text_display": "وزن القلب نحو ثلاثمئة غرام عند البالغ.",
+   "text_tts_vocalized": "وَزْنُ الْقَلْبِ نَحْوَ ثَلَاثِمِئَةِ غِرَامٍ عِنْدَ الْبَالِغْ",
+   "text_subtitle": "وزن القلب نحو ثلاثمئة غرام عند البالغ.",
+   "pitfall": "غرام",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-005",
+   "category": "numbers_units",
+   "text_display": "تبلغ حرارة الجسم سبعا وثلاثين درجة تقريبا.",
+   "text_tts_vocalized": "تَبْلُغُ حَرَارَةُ الْجِسْمِ سَبْعًا وَثَلَاثِينَ دَرَجَةً تَقْرِيبًا",
+   "text_subtitle": "تبلغ حرارة الجسم سبعا وثلاثين درجة تقريبا.",
+   "pitfall": "عدد معطوف",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-006",
+   "category": "numbers_units",
+   "text_display": "يضخ القلب خمسة لترات من الدم كل دقيقة.",
+   "text_tts_vocalized": "يَضُخُّ الْقَلْبُ خَمْسَةَ لِتْرَاتٍ مِنَ الدَّمِ كُلَّ دَقِيقَهْ",
+   "text_subtitle": "يضخ القلب خمسة لترات من الدم كل دقيقة.",
+   "pitfall": "شدة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-007",
+   "category": "numbers_units",
+   "text_display": "طول الأمعاء الدقيقة نحو ستة أمتار.",
+   "text_tts_vocalized": "طُولُ الْأَمْعَاءِ الدَّقِيقَةِ نَحْوَ سِتَّةِ أَمْتَارْ",
+   "text_subtitle": "طول الأمعاء الدقيقة نحو ستة أمتار.",
+   "pitfall": "همزة قطع",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-008",
+   "category": "numbers_units",
+   "text_display": "نسبة الماء في الجسم نحو ستين في المئة.",
+   "text_tts_vocalized": "نِسْبَةُ الْمَاءِ فِي الْجِسْمِ نَحْوَ سِتِّينَ فِي الْمِئَهْ",
+   "text_subtitle": "نسبة الماء في الجسم نحو ستين في المئة.",
+   "pitfall": "نسبة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-009",
+   "category": "numbers_units",
+   "text_display": "يتنفس الإنسان من اثنتي عشرة إلى عشرين مرة في الدقيقة.",
+   "text_tts_vocalized": "يَتَنَفَّسُ الْإِنْسَانُ مِنِ اثْنَتَيْ عَشْرَةَ إِلَى عِشْرِينَ مَرَّةً فِي الدَّقِيقَهْ",
+   "text_subtitle": "يتنفس الإنسان من اثنتي عشرة إلى عشرين مرة في الدقيقة.",
+   "pitfall": "عدد مركب مؤنث",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-010",
+   "category": "numbers_units",
+   "text_display": "ضغط الدم الطبيعي نحو مئة وعشرين على ثمانين.",
+   "text_tts_vocalized": "ضَغْطُ الدَّمِ الطَّبِيعِيُّ نَحْوَ مِئَةٍ وَعِشْرِينَ عَلَى ثَمَانِينْ",
+   "text_subtitle": "ضغط الدم الطبيعي نحو مئة وعشرين على ثمانين.",
+   "pitfall": "قراءة قياس",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-011",
+   "category": "numbers_units",
+   "text_display": "يدور الدم في الجسم خلال ستين ثانية تقريبا.",
+   "text_tts_vocalized": "يَدُورُ الدَّمُ فِي الْجِسْمِ خِلَالَ سِتِّينَ ثَانِيَةً تَقْرِيبًا",
+   "text_subtitle": "يدور الدم في الجسم خلال ستين ثانية تقريبا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-012",
+   "category": "numbers_units",
+   "text_display": "يحتوي اللتر على ألف مليلتر.",
+   "text_tts_vocalized": "يَحْتَوِي اللِّتْرُ عَلَى أَلْفِ مِلِّيلِتْرْ",
+   "text_subtitle": "يحتوي اللتر على ألف مليلتر.",
+   "pitfall": "وحدة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-013",
+   "category": "numbers_units",
+   "text_display": "ترتفع الحرارة درجتين فقط فيشعر الجسم بالخطر.",
+   "text_tts_vocalized": "تَرْتَفِعُ الْحَرَارَةُ دَرَجَتَيْنِ فَقَطْ فَيَشْعُرُ الْجِسْمُ بِالْخَطَرْ",
+   "text_subtitle": "ترتفع الحرارة درجتين فقط فيشعر الجسم بالخطر.",
+   "pitfall": "مثنى منصوب",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-014",
+   "category": "numbers_units",
+   "text_display": "سرعة الصوت في الهواء ثلاثمئة وثلاثة وأربعون مترا في الثانية.",
+   "text_tts_vocalized": "سُرْعَةُ الصَّوْتِ فِي الْهَوَاءِ ثَلَاثُمِئَةٍ وَثَلَاثَةٌ وَأَرْبَعُونَ مِتْرًا فِي الثَّانِيَهْ",
+   "text_subtitle": "سرعة الصوت في الهواء ثلاثمئة وثلاثة وأربعون مترا في الثانية.",
+   "pitfall": "عدد طويل",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-015",
+   "category": "numbers_units",
+   "text_display": "ينام البالغ من سبع إلى تسع ساعات ليلا.",
+   "text_tts_vocalized": "يَنَامُ الْبَالِغُ مِنْ سَبْعٍ إِلَى تِسْعِ سَاعَاتٍ لَيْلًا",
+   "text_subtitle": "ينام البالغ من سبع إلى تسع ساعات ليلا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-016",
+   "category": "science_terms",
+   "text_display": "تنقبض العضلة الصغيرة عند قاعدة الشعرة فتحدث القشعريرة.",
+   "text_tts_vocalized": "تَنْقَبِضُ الْعَضَلَةُ الصَّغِيرَةُ عِنْدَ قَاعِدَةِ الشَّعْرَةِ فَتَحْدُثُ الْقَشْعَرِيرَهْ",
+   "text_subtitle": "تنقبض العضلة الصغيرة عند قاعدة الشعرة فتحدث القشعريرة.",
+   "pitfall": "مصطلح",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-017",
+   "category": "science_terms",
+   "text_display": "يحمل الهيموغلوبين الأكسجين من الرئتين إلى الأنسجة.",
+   "text_tts_vocalized": "يَحْمِلُ الْهِيمُوغْلُوبِينُ الْأُكْسِجِينَ مِنَ الرِّئَتَيْنِ إِلَى الْأَنْسِجَهْ",
+   "text_subtitle": "يحمل الهيموغلوبين الأكسجين من الرئتين إلى الأنسجة.",
+   "pitfall": "مصطلح أجنبي معرب",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-018",
+   "category": "science_terms",
+   "text_display": "تفرز الغدة الدرقية هرمونات تنظم سرعة الأيض.",
+   "text_tts_vocalized": "تُفْرِزُ الْغُدَّةُ الدَّرَقِيَّةُ هُرْمُونَاتٍ تُنَظِّمُ سُرْعَةَ الْأَيْضْ",
+   "text_subtitle": "تفرز الغدة الدرقية هرمونات تنظم سرعة الأيض.",
+   "pitfall": "أيض",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-019",
+   "category": "science_terms",
+   "text_display": "يتحول الجلوكوز داخل الخلية إلى طاقة قابلة للاستخدام.",
+   "text_tts_vocalized": "يَتَحَوَّلُ الْجُلُوكُوزُ دَاخِلَ الْخَلِيَّةِ إِلَى طَاقَةٍ قَابِلَةٍ لِلِاسْتِخْدَامْ",
+   "text_subtitle": "يتحول الجلوكوز داخل الخلية إلى طاقة قابلة للاستخدام.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-020",
+   "category": "science_terms",
+   "text_display": "يحمي الميلانين الجلد من الأشعة فوق البنفسجية.",
+   "text_tts_vocalized": "يَحْمِي الْمِيلَانِينُ الْجِلْدَ مِنَ الْأَشِعَّةِ فَوْقَ الْبَنَفْسَجِيَّهْ",
+   "text_subtitle": "يحمي الميلانين الجلد من الأشعة فوق البنفسجية.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-021",
+   "category": "science_terms",
+   "text_display": "ينتج البنكرياس الإنسولين لتنظيم سكر الدم.",
+   "text_tts_vocalized": "يُنْتِجُ الْبَنْكِرْيَاسُ الْإِنْسُولِينَ لِتَنْظِيمِ سُكَّرِ الدَّمّ",
+   "text_subtitle": "ينتج البنكرياس الإنسولين لتنظيم سكر الدم.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-022",
+   "category": "science_terms",
+   "text_display": "تتكون العظام من الكالسيوم والفوسفور والكولاجين.",
+   "text_tts_vocalized": "تَتَكَوَّنُ الْعِظَامُ مِنَ الْكَالْسِيُومِ وَالْفُوسْفُورِ وَالْكُولَاجِينْ",
+   "text_subtitle": "تتكون العظام من الكالسيوم والفوسفور والكولاجين.",
+   "pitfall": "عناصر",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-023",
+   "category": "science_terms",
+   "text_display": "يمنع الحاجز الدموي الدماغي دخول مواد ضارة إلى الدماغ.",
+   "text_tts_vocalized": "يَمْنَعُ الْحَاجِزُ الدَّمَوِيُّ الدِّمَاغِيُّ دُخُولَ مَوَادَّ ضَارَّةٍ إِلَى الدِّمَاغْ",
+   "text_subtitle": "يمنع الحاجز الدموي الدماغي دخول مواد ضارة إلى الدماغ.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-024",
+   "category": "science_terms",
+   "text_display": "تتبخر جزيئات الماء السريعة فيبرد السائل المتبقي.",
+   "text_tts_vocalized": "تَتَبَخَّرُ جُزَيْئَاتُ الْمَاءِ السَّرِيعَةُ فَيَبْرُدُ السَّائِلُ الْمُتَبَقِّي",
+   "text_subtitle": "تتبخر جزيئات الماء السريعة فيبرد السائل المتبقي.",
+   "pitfall": "همزة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-025",
+   "category": "science_terms",
+   "text_display": "يذوب ثاني أكسيد الكربون في الماء مكوّنا حمضا ضعيفا.",
+   "text_tts_vocalized": "يَذُوبُ ثَانِي أُكْسِيدِ الْكَرْبُونِ فِي الْمَاءِ مُكَوِّنًا حَمْضًا ضَعِيفًا",
+   "text_subtitle": "يذوب ثاني أكسيد الكربون في الماء مكوّنا حمضا ضعيفا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-026",
+   "category": "science_terms",
+   "text_display": "تطفو السفينة لأن الماء المزاح يعادل وزنها.",
+   "text_tts_vocalized": "تَطْفُو السَّفِينَةُ لِأَنَّ الْمَاءَ الْمُزَاحَ يُعَادِلُ وَزْنَهَا",
+   "text_subtitle": "تطفو السفينة لأن الماء المزاح يعادل وزنها.",
+   "pitfall": "طفو",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-027",
+   "category": "science_terms",
+   "text_display": "يتمدد الهواء بالحرارة وينكمش بالبرودة.",
+   "text_tts_vocalized": "يَتَمَدَّدُ الْهَوَاءُ بِالْحَرَارَةِ وَيَنْكَمِشُ بِالْبُرُودَهْ",
+   "text_subtitle": "يتمدد الهواء بالحرارة وينكمش بالبرودة.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-028",
+   "category": "science_terms",
+   "text_display": "ينكسر الضوء عند انتقاله من الهواء إلى الماء.",
+   "text_tts_vocalized": "يَنْكَسِرُ الضَّوْءُ عِنْدَ انْتِقَالِهِ مِنَ الْهَوَاءِ إِلَى الْمَاءْ",
+   "text_subtitle": "ينكسر الضوء عند انتقاله من الهواء إلى الماء.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-029",
+   "category": "science_terms",
+   "text_display": "يولد الاحتكاك حرارة بين سطحين متلامسين.",
+   "text_tts_vocalized": "يُوَلِّدُ الِاحْتِكَاكُ حَرَارَةً بَيْنَ سَطْحَيْنِ مُتَلَامِسَيْنْ",
+   "text_subtitle": "يولد الاحتكاك حرارة بين سطحين متلامسين.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-030",
+   "category": "science_terms",
+   "text_display": "تحبس طبقة الهواء العازلة حرارة الجسم.",
+   "text_tts_vocalized": "تَحْبِسُ طَبَقَةُ الْهَوَاءِ الْعَازِلَةُ حَرَارَةَ الْجِسْمْ",
+   "text_subtitle": "تحبس طبقة الهواء العازلة حرارة الجسم.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-031",
+   "category": "science_terms",
+   "text_display": "يفرز الجلد العرق فيبرد الجسم بالتبخر.",
+   "text_tts_vocalized": "يُفْرِزُ الْجِلْدُ الْعَرَقَ فَيَبْرُدُ الْجِسْمُ بِالتَّبَخُّرْ",
+   "text_subtitle": "يفرز الجلد العرق فيبرد الجسم بالتبخر.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-032",
+   "category": "science_terms",
+   "text_display": "تتحرك الصفائح التكتونية ببطء شديد عبر ملايين السنين.",
+   "text_tts_vocalized": "تَتَحَرَّكُ الصَّفَائِحُ التِّكْتُونِيَّةُ بِبُطْءٍ شَدِيدٍ عَبْرَ مَلَايِينِ السِّنِينْ",
+   "text_subtitle": "تتحرك الصفائح التكتونية ببطء شديد عبر ملايين السنين.",
+   "pitfall": "مصطلح",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-033",
+   "category": "science_terms",
+   "text_display": "يمتص النبات ثاني أكسيد الكربون ويطلق الأكسجين.",
+   "text_tts_vocalized": "يَمْتَصُّ النَّبَاتُ ثَانِيَ أُكْسِيدِ الْكَرْبُونِ وَيُطْلِقُ الْأُكْسِجِينْ",
+   "text_subtitle": "يمتص النبات ثاني أكسيد الكربون ويطلق الأكسجين.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-034",
+   "category": "science_terms",
+   "text_display": "يذيب الزيت المواد الدهنية ولا يمتزج بالماء.",
+   "text_tts_vocalized": "يُذِيبُ الزَّيْتُ الْمَوَادَّ الدُّهْنِيَّةَ وَلَا يَمْتَزِجُ بِالْمَاءْ",
+   "text_subtitle": "يذيب الزيت المواد الدهنية ولا يمتزج بالماء.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-035",
+   "category": "science_terms",
+   "text_display": "تقاوم لزوجة العسل انسيابه السريع.",
+   "text_tts_vocalized": "تُقَاوِمُ لُزُوجَةُ الْعَسَلِ انْسِيَابَهُ السَّرِيعْ",
+   "text_subtitle": "تقاوم لزوجة العسل انسيابه السريع.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-036",
+   "category": "hamza",
+   "text_display": "بدأت التجربة الآن وانتهت قبل قليل.",
+   "text_tts_vocalized": "بَدَأَتِ التَّجْرِبَةُ الْآنَ وَانْتَهَتْ قَبْلَ قَلِيلْ",
+   "text_subtitle": "بدأت التجربة الآن وانتهت قبل قليل.",
+   "pitfall": "همزة متوسطة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-037",
+   "category": "hamza",
+   "text_display": "سأل الباحث عن سبب تأخر النتيجة.",
+   "text_tts_vocalized": "سَأَلَ الْبَاحِثُ عَنْ سَبَبِ تَأَخُّرِ النَّتِيجَهْ",
+   "text_subtitle": "سأل الباحث عن سبب تأخر النتيجة.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-038",
+   "category": "hamza",
+   "text_display": "رأس الإنسان يحمل أعضاء حس دقيقة.",
+   "text_tts_vocalized": "رَأْسُ الْإِنْسَانِ يَحْمِلُ أَعْضَاءَ حِسٍّ دَقِيقَهْ",
+   "text_subtitle": "رأس الإنسان يحمل أعضاء حس دقيقة.",
+   "pitfall": "همزة ساكنة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-039",
+   "category": "hamza",
+   "text_display": "امتلأت الرئة بالهواء ثم فرغت ببطء.",
+   "text_tts_vocalized": "امْتَلَأَتِ الرِّئَةُ بِالْهَوَاءِ ثُمَّ فَرَغَتْ بِبُطْءْ",
+   "text_subtitle": "امتلأت الرئة بالهواء ثم فرغت ببطء.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-040",
+   "category": "hamza",
+   "text_display": "يؤثر الضوء الأزرق في إيقاع النوم.",
+   "text_tts_vocalized": "يُؤَثِّرُ الضَّوْءُ الْأَزْرَقُ فِي إِيقَاعِ النَّوْمْ",
+   "text_subtitle": "يؤثر الضوء الأزرق في إيقاع النوم.",
+   "pitfall": "همزة على واو",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-041",
+   "category": "hamza",
+   "text_display": "شيء صغير قد يغير النتيجة كلها.",
+   "text_tts_vocalized": "شَيْءٌ صَغِيرٌ قَدْ يُغَيِّرُ النَّتِيجَةَ كُلَّهَا",
+   "text_subtitle": "شيء صغير قد يغير النتيجة كلها.",
+   "pitfall": "تنوين بعد همزة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-042",
+   "category": "hamza",
+   "text_display": "قرأ الطالب السؤال ثم أجاب بهدوء.",
+   "text_tts_vocalized": "قَرَأَ الطَّالِبُ السُّؤَالَ ثُمَّ أَجَابَ بِهُدُوءْ",
+   "text_subtitle": "قرأ الطالب السؤال ثم أجاب بهدوء.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-043",
+   "category": "hamza",
+   "text_display": "مؤشر الحرارة ارتفع فجأة دون سبب واضح.",
+   "text_tts_vocalized": "مُؤَشِّرُ الْحَرَارَةِ ارْتَفَعَ فَجْأَةً دُونَ سَبَبٍ وَاضِحْ",
+   "text_subtitle": "مؤشر الحرارة ارتفع فجأة دون سبب واضح.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-044",
+   "category": "hamza",
+   "text_display": "بيئة الخلية تؤثر في نشاطها اليومي.",
+   "text_tts_vocalized": "بِيئَةُ الْخَلِيَّةِ تُؤَثِّرُ فِي نَشَاطِهَا الْيَوْمِيّ",
+   "text_subtitle": "بيئة الخلية تؤثر في نشاطها اليومي.",
+   "pitfall": "همزة على نبرة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-045",
+   "category": "hamza",
+   "text_display": "أخطأ القياس الأول فأعدنا التجربة.",
+   "text_tts_vocalized": "أَخْطَأَ الْقِيَاسُ الْأَوَّلُ فَأَعَدْنَا التَّجْرِبَهْ",
+   "text_subtitle": "أخطأ القياس الأول فأعدنا التجربة.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-046",
+   "category": "hamza",
+   "text_display": "يبدأ الصوت ضعيفا ثم يقوى تدريجيا.",
+   "text_tts_vocalized": "يَبْدَأُ الصَّوْتُ ضَعِيفًا ثُمَّ يَقْوَى تَدْرِيجِيًّا",
+   "text_subtitle": "يبدأ الصوت ضعيفا ثم يقوى تدريجيا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-047",
+   "category": "hamza",
+   "text_display": "مسؤولية الباحث أن يتحقق قبل أن ينشر.",
+   "text_tts_vocalized": "مَسْؤُولِيَّةُ الْبَاحِثِ أَنْ يَتَحَقَّقَ قَبْلَ أَنْ يَنْشُرْ",
+   "text_subtitle": "مسؤولية الباحث أن يتحقق قبل أن ينشر.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-048",
+   "category": "hamza",
+   "text_display": "تأمل سطح الماء ترى انعكاس الضوء.",
+   "text_tts_vocalized": "تَأَمَّلْ سَطْحَ الْمَاءِ تَرَ انْعِكَاسَ الضَّوْءْ",
+   "text_subtitle": "تأمل سطح الماء ترى انعكاس الضوء.",
+   "pitfall": "أمر مهموز",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-049",
+   "category": "hamza",
+   "text_display": "إشارة صغيرة من الدماغ تحرك العضلة.",
+   "text_tts_vocalized": "إِشَارَةٌ صَغِيرَةٌ مِنَ الدِّمَاغِ تُحَرِّكُ الْعَضَلَهْ",
+   "text_subtitle": "إشارة صغيرة من الدماغ تحرك العضلة.",
+   "pitfall": "همزة قطع",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-050",
+   "category": "hamza",
+   "text_display": "استخرج الباحث النتيجة من البيانات الخام.",
+   "text_tts_vocalized": "اسْتَخْرَجَ الْبَاحِثُ النَّتِيجَةَ مِنَ الْبَيَانَاتِ الْخَامْ",
+   "text_subtitle": "استخرج الباحث النتيجة من البيانات الخام.",
+   "pitfall": "همزة وصل",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-051",
+   "category": "shadda_tanween",
+   "text_display": "الشدّة في الحرف تغيّر المعنى أحيانا.",
+   "text_tts_vocalized": "الشَّدَّةُ فِي الْحَرْفِ تُغَيِّرُ الْمَعْنَى أَحْيَانًا",
+   "text_subtitle": "الشدّة في الحرف تغيّر المعنى أحيانا.",
+   "pitfall": "شدة صريحة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-052",
+   "category": "shadda_tanween",
+   "text_display": "علّم المعلم الطالبَ كيف يقرأ بدقة.",
+   "text_tts_vocalized": "عَلَّمَ الْمُعَلِّمُ الطَّالِبَ كَيْفَ يَقْرَأُ بِدِقَّهْ",
+   "text_subtitle": "علّم المعلم الطالبَ كيف يقرأ بدقة.",
+   "pitfall": "علم/علم",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-053",
+   "category": "shadda_tanween",
+   "text_display": "إنّ التجربةَ الناجحةَ تحتاج صبرا طويلا.",
+   "text_tts_vocalized": "إِنَّ التَّجْرِبَةَ النَّاجِحَةَ تَحْتَاجُ صَبْرًا طَوِيلًا",
+   "text_subtitle": "إنّ التجربةَ الناجحةَ تحتاج صبرا طويلا.",
+   "pitfall": "إن",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-054",
+   "category": "shadda_tanween",
+   "text_display": "مرّ الهواء سريعا فوق سطح الماء.",
+   "text_tts_vocalized": "مَرَّ الْهَوَاءُ سَرِيعًا فَوْقَ سَطْحِ الْمَاءْ",
+   "text_subtitle": "مرّ الهواء سريعا فوق سطح الماء.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-055",
+   "category": "shadda_tanween",
+   "text_display": "حبّة رمل واحدة قد تسد الفتحة الضيقة.",
+   "text_tts_vocalized": "حَبَّةُ رَمْلٍ وَاحِدَةٌ قَدْ تَسُدُّ الْفَتْحَةَ الضَّيِّقَهْ",
+   "text_subtitle": "حبّة رمل واحدة قد تسد الفتحة الضيقة.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-056",
+   "category": "shadda_tanween",
+   "text_display": "تتحرك الجزيئات حركة مستمرة لا تتوقف.",
+   "text_tts_vocalized": "تَتَحَرَّكُ الْجُزَيْئَاتُ حَرَكَةً مُسْتَمِرَّةً لَا تَتَوَقَّفْ",
+   "text_subtitle": "تتحرك الجزيئات حركة مستمرة لا تتوقف.",
+   "pitfall": "تنوين نصب",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-057",
+   "category": "shadda_tanween",
+   "text_display": "سمعنا صوتا خافتا جدا خلف الباب.",
+   "text_tts_vocalized": "سَمِعْنَا صَوْتًا خَافِتًا جِدًّا خَلْفَ الْبَابْ",
+   "text_subtitle": "سمعنا صوتا خافتا جدا خلف الباب.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-058",
+   "category": "shadda_tanween",
+   "text_display": "يمرّ الضوء عبر عدسة محدّبة فيتجمع.",
+   "text_tts_vocalized": "يَمُرُّ الضَّوْءُ عَبْرَ عَدَسَةٍ مُحَدَّبَةٍ فَيَتَجَمَّعْ",
+   "text_subtitle": "يمرّ الضوء عبر عدسة محدّبة فيتجمع.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-059",
+   "category": "shadda_tanween",
+   "text_display": "كلّما زادت الحرارة زادت حركة الجزيئات.",
+   "text_tts_vocalized": "كُلَّمَا زَادَتِ الْحَرَارَةُ زَادَتْ حَرَكَةُ الْجُزَيْئَاتْ",
+   "text_subtitle": "كلّما زادت الحرارة زادت حركة الجزيئات.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-060",
+   "category": "shadda_tanween",
+   "text_display": "إنّما يحدث التبخر من سطح السائل فقط.",
+   "text_tts_vocalized": "إِنَّمَا يَحْدُثُ التَّبَخُّرُ مِنْ سَطْحِ السَّائِلِ فَقَطْ",
+   "text_subtitle": "إنّما يحدث التبخر من سطح السائل فقط.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-061",
+   "category": "shadda_tanween",
+   "text_display": "شدّ الحبل بقوة فانقطع فجأة.",
+   "text_tts_vocalized": "شَدَّ الْحَبْلَ بِقُوَّةٍ فَانْقَطَعَ فَجْأَهْ",
+   "text_subtitle": "شدّ الحبل بقوة فانقطع فجأة.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-062",
+   "category": "shadda_tanween",
+   "text_display": "يُعدّ النوم العميق ضروريا لترميم الجسم.",
+   "text_tts_vocalized": "يُعَدُّ النَّوْمُ الْعَمِيقُ ضَرُورِيًّا لِتَرْمِيمِ الْجِسْمْ",
+   "text_subtitle": "يُعدّ النوم العميق ضروريا لترميم الجسم.",
+   "pitfall": "مبني للمجهول",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-063",
+   "category": "shadda_tanween",
+   "text_display": "تُفتح الصمامات وتُغلق بإيقاع منتظم.",
+   "text_tts_vocalized": "تُفْتَحُ الصِّمَامَاتُ وَتُغْلَقُ بِإِيقَاعٍ مُنْتَظِمْ",
+   "text_subtitle": "تُفتح الصمامات وتُغلق بإيقاع منتظم.",
+   "pitfall": "مبني للمجهول",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-064",
+   "category": "shadda_tanween",
+   "text_display": "لم يتوقّف المطر منذ ساعات طويلة.",
+   "text_tts_vocalized": "لَمْ يَتَوَقَّفِ الْمَطَرُ مُنْذُ سَاعَاتٍ طَوِيلَهْ",
+   "text_subtitle": "لم يتوقّف المطر منذ ساعات طويلة.",
+   "pitfall": "جزم",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-065",
+   "category": "shadda_tanween",
+   "text_display": "لن يذوب الثلج فورا في الماء البارد.",
+   "text_tts_vocalized": "لَنْ يَذُوبَ الثَّلْجُ فَوْرًا فِي الْمَاءِ الْبَارِدْ",
+   "text_subtitle": "لن يذوب الثلج فورا في الماء البارد.",
+   "pitfall": "نصب",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-066",
+   "category": "ambiguous",
+   "text_display": "علم الإنسان أن العلم نور.",
+   "text_tts_vocalized": "عَلِمَ الْإِنْسَانُ أَنَّ الْعِلْمَ نُورْ",
+   "text_subtitle": "علم الإنسان أن العلم نور.",
+   "pitfall": "علم فعل/اسم",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-067",
+   "category": "ambiguous",
+   "text_display": "كتب الكاتب كتابا عن كتب قديمة.",
+   "text_tts_vocalized": "كَتَبَ الْكَاتِبُ كِتَابًا عَنْ كُتُبٍ قَدِيمَهْ",
+   "text_subtitle": "كتب الكاتب كتابا عن كتب قديمة.",
+   "pitfall": "جذر واحد",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-068",
+   "category": "ambiguous",
+   "text_display": "ذهب الرجل إلى السوق ليشتري ذهبا.",
+   "text_tts_vocalized": "ذَهَبَ الرَّجُلُ إِلَى السُّوقِ لِيَشْتَرِيَ ذَهَبًا",
+   "text_subtitle": "ذهب الرجل إلى السوق ليشتري ذهبا.",
+   "pitfall": "ذهب فعل/اسم",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-069",
+   "category": "ambiguous",
+   "text_display": "عين الماء لا ترى بعين الإنسان.",
+   "text_tts_vocalized": "عَيْنُ الْمَاءِ لَا تُرَى بِعَيْنِ الْإِنْسَانْ",
+   "text_subtitle": "عين الماء لا ترى بعين الإنسان.",
+   "pitfall": "عين مشتركة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-070",
+   "category": "ambiguous",
+   "text_display": "ساعة اليد تقيس ساعة من الزمن.",
+   "text_tts_vocalized": "سَاعَةُ الْيَدِ تَقِيسُ سَاعَةً مِنَ الزَّمَنْ",
+   "text_subtitle": "ساعة اليد تقيس ساعة من الزمن.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-071",
+   "category": "ambiguous",
+   "text_display": "وضع الملح على الجرح فازداد الألم.",
+   "text_tts_vocalized": "وَضَعَ الْمِلْحَ عَلَى الْجُرْحِ فَازْدَادَ الْأَلَمْ",
+   "text_subtitle": "وضع الملح على الجرح فازداد الألم.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-072",
+   "category": "ambiguous",
+   "text_display": "شرب الماء البارد بعد جري طويل.",
+   "text_tts_vocalized": "شَرِبَ الْمَاءَ الْبَارِدَ بَعْدَ جَرْيٍ طَوِيلْ",
+   "text_subtitle": "شرب الماء البارد بعد جري طويل.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-073",
+   "category": "ambiguous",
+   "text_display": "يُرى القمر ليلا ولا يُسمع له صوت.",
+   "text_tts_vocalized": "يُرَى الْقَمَرُ لَيْلًا وَلَا يُسْمَعُ لَهُ صَوْتْ",
+   "text_subtitle": "يُرى القمر ليلا ولا يُسمع له صوت.",
+   "pitfall": "مبني للمجهول",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-074",
+   "category": "ambiguous",
+   "text_display": "من يرفع شعرك: إرادتك أم عضلة خفية؟",
+   "text_tts_vocalized": "مَنْ يَرْفَعُ شَعْرَكْ: إِرَادَتُكَ أَمْ عَضَلَةٌ خَفِيَّهْ؟",
+   "text_subtitle": "من يرفع شعرك: إرادتك أم عضلة خفية؟",
+   "pitfall": "استفهام/CTA",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-075",
+   "category": "ambiguous",
+   "text_display": "هل تستطيع أن توقف الحازوقة بإرادتك؟",
+   "text_tts_vocalized": "هَلْ تَسْتَطِيعُ أَنْ تُوقِفَ الْحَازُوقَةَ بِإِرَادَتِكْ؟",
+   "text_subtitle": "هل تستطيع أن توقف الحازوقة بإرادتك؟",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-076",
+   "category": "ambiguous",
+   "text_display": "ما الذي يجعل البالون ينكمش في الثلاجة؟",
+   "text_tts_vocalized": "مَا الَّذِي يَجْعَلُ الْبَالُونَ يَنْكَمِشُ فِي الثَّلَّاجَهْ؟",
+   "text_subtitle": "ما الذي يجعل البالون ينكمش في الثلاجة؟",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-077",
+   "category": "ambiguous",
+   "text_display": "لماذا ترى البرق قبل أن تسمع الرعد؟",
+   "text_tts_vocalized": "لِمَاذَا تَرَى الْبَرْقَ قَبْلَ أَنْ تَسْمَعَ الرَّعْدْ؟",
+   "text_subtitle": "لماذا ترى البرق قبل أن تسمع الرعد؟",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-078",
+   "category": "ambiguous",
+   "text_display": "جرب أن تلمس أنفك وأنت مغمض العينين.",
+   "text_tts_vocalized": "جَرِّبْ أَنْ تَلْمِسَ أَنْفَكَ وَأَنْتَ مُغْمِضُ الْعَيْنَيْنْ",
+   "text_subtitle": "جرب أن تلمس أنفك وأنت مغمض العينين.",
+   "pitfall": "أمر",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-079",
+   "category": "ambiguous",
+   "text_display": "اكتب واحدا أو اثنين في التعليقات.",
+   "text_tts_vocalized": "اُكْتُبْ وَاحِدًا أَوِ اثْنَيْنِ فِي التَّعْلِيقَاتْ",
+   "text_subtitle": "اكتب واحدا أو اثنين في التعليقات.",
+   "pitfall": "أرقام CTA",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-080",
+   "category": "ambiguous",
+   "text_display": "انتبه: النتيجة تختلف باختلاف الحرارة.",
+   "text_tts_vocalized": "انْتَبِهْ: النَّتِيجَةُ تَخْتَلِفُ بِاخْتِلَافِ الْحَرَارَهْ",
+   "text_subtitle": "انتبه: النتيجة تختلف باختلاف الحرارة.",
+   "pitfall": "تنبيه",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-081",
+   "category": "pauses_long",
+   "text_display": "عندما يبرد الجلد فجأة، يرسل الدماغ إشارة سريعة إلى عضلات صغيرة عند قاعدة كل شعرة، فتنقبض وتشد الجلد حولها.",
+   "text_tts_vocalized": "عِنْدَمَا يَبْرُدُ الْجِلْدُ فَجْأَةً، يُرْسِلُ الدِّمَاغُ إِشَارَةً سَرِيعَةً إِلَى عَضَلَاتٍ صَغِيرَةٍ عِنْدَ قَاعِدَةِ كُلِّ شَعْرَةٍ، فَتَنْقَبِضُ وَتَشُدُّ الْجِلْدَ حَوْلَهَا",
+   "text_subtitle": "عندما يبرد الجلد فجأة، يرسل الدماغ إشارة سريعة إلى عضلات صغيرة عند قاعدة كل شعرة، فتنقبض وتشد الجلد حولها.",
+   "pitfall": "نفس طويل",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-082",
+   "category": "pauses_long",
+   "text_display": "إذا وضعت بالونا في الثلاجة، تباطأت جزيئات الهواء داخله، وقل ضغطها على جداره، فانكمش حجمه بوضوح.",
+   "text_tts_vocalized": "إِذَا وَضَعْتَ بَالُونًا فِي الثَّلَّاجَةِ، تَبَاطَأَتْ جُزَيْئَاتُ الْهَوَاءِ دَاخِلَهُ، وَقَلَّ ضَغْطُهَا عَلَى جِدَارِهِ، فَانْكَمَشَ حَجْمُهُ بِوُضُوحْ",
+   "text_subtitle": "إذا وضعت بالونا في الثلاجة، تباطأت جزيئات الهواء داخله، وقل ضغطها على جداره، فانكمش حجمه بوضوح.",
+   "pitfall": "شرط",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-083",
+   "category": "pauses_long",
+   "text_display": "الصوت الذي تسمعه في التسجيل هو صوتك الحقيقي، أما الصوت الذي تعرفه من داخل رأسك فيصلك عبر العظام أيضا.",
+   "text_tts_vocalized": "الصَّوْتُ الَّذِي تَسْمَعُهُ فِي التَّسْجِيلِ هُوَ صَوْتُكَ الْحَقِيقِيُّ، أَمَّا الصَّوْتُ الَّذِي تَعْرِفُهُ مِنْ دَاخِلِ رَأْسِكَ فَيَصِلُكَ عَبْرَ الْعِظَامِ أَيْضًا",
+   "text_subtitle": "الصوت الذي تسمعه في التسجيل هو صوتك الحقيقي، أما الصوت الذي تعرفه من داخل رأسك فيصلك عبر العظام أيضا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-084",
+   "category": "pauses_long",
+   "text_display": "بينما يتحرك الضوء بسرعة هائلة، يحتاج الصوت إلى وقت أطول، ولذلك ترى الوميض قبل أن تسمع الدوي.",
+   "text_tts_vocalized": "بَيْنَمَا يَتَحَرَّكُ الضَّوْءُ بِسُرْعَةٍ هَائِلَةٍ، يَحْتَاجُ الصَّوْتُ إِلَى وَقْتٍ أَطْوَلَ، وَلِذَلِكَ تَرَى الْوَمِيضَ قَبْلَ أَنْ تَسْمَعَ الدَّوِيَّ",
+   "text_subtitle": "بينما يتحرك الضوء بسرعة هائلة، يحتاج الصوت إلى وقت أطول، ولذلك ترى الوميض قبل أن تسمع الدوي.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-085",
+   "category": "pauses_long",
+   "text_display": "حين تتثاءب، لا يعني ذلك دائما أنك نعسان؛ فقد يستجيب الدماغ لتغير حرارة الجسم أو لملل طويل.",
+   "text_tts_vocalized": "حِينَ تَتَثَاءَبُ، لَا يَعْنِي ذَلِكَ دَائِمًا أَنَّكَ نَعْسَانُ؛ فَقَدْ يَسْتَجِيبُ الدِّمَاغُ لِتَغَيُّرِ حَرَارَةِ الْجِسْمِ أَوْ لِمَلَلٍ طَوِيلْ",
+   "text_subtitle": "حين تتثاءب، لا يعني ذلك دائما أنك نعسان؛ فقد يستجيب الدماغ لتغير حرارة الجسم أو لملل طويل.",
+   "pitfall": "فاصلة منقوطة",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-086",
+   "category": "pauses_long",
+   "text_display": "الماء لا يختفي حين يتبخر، بل يتحول إلى غاز غير مرئي ينتشر في الهواء من حولك.",
+   "text_tts_vocalized": "الْمَاءُ لَا يَخْتَفِي حِينَ يَتَبَخَّرُ، بَلْ يَتَحَوَّلُ إِلَى غَازٍ غَيْرِ مَرْئِيٍّ يَنْتَشِرُ فِي الْهَوَاءِ مِنْ حَوْلِكْ",
+   "text_subtitle": "الماء لا يختفي حين يتبخر، بل يتحول إلى غاز غير مرئي ينتشر في الهواء من حولك.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-087",
+   "category": "pauses_long",
+   "text_display": "كلما ازداد ارتفاعك عن سطح البحر، قل ضغط الهواء، وانخفضت درجة غليان الماء تدريجيا.",
+   "text_tts_vocalized": "كُلَّمَا ازْدَادَ ارْتِفَاعُكَ عَنْ سَطْحِ الْبَحْرِ، قَلَّ ضَغْطُ الْهَوَاءِ، وَانْخَفَضَتْ دَرَجَةُ غَلَيَانِ الْمَاءِ تَدْرِيجِيًّا",
+   "text_subtitle": "كلما ازداد ارتفاعك عن سطح البحر، قل ضغط الهواء، وانخفضت درجة غليان الماء تدريجيا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-088",
+   "category": "pauses_long",
+   "text_display": "قد تبدو قطرة الماء ساكنة، لكن جزيئاتها في حركة مستمرة لا تهدأ أبدا.",
+   "text_tts_vocalized": "قَدْ تَبْدُو قَطْرَةُ الْمَاءِ سَاكِنَةً، لَكِنَّ جُزَيْئَاتِهَا فِي حَرَكَةٍ مُسْتَمِرَّةٍ لَا تَهْدَأُ أَبَدًا",
+   "text_subtitle": "قد تبدو قطرة الماء ساكنة، لكن جزيئاتها في حركة مستمرة لا تهدأ أبدا.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-089",
+   "category": "pauses_long",
+   "text_display": "إذا أغلقت أذنيك وسمعت طنينا خفيفا، فأنت تسمع نشاطا داخليا كان الضجيج الخارجي يخفيه.",
+   "text_tts_vocalized": "إِذَا أَغْلَقْتَ أُذُنَيْكَ وَسَمِعْتَ طَنِينًا خَفِيفًا، فَأَنْتَ تَسْمَعُ نَشَاطًا دَاخِلِيًّا كَانَ الضَّجِيجُ الْخَارِجِيُّ يُخْفِيهْ",
+   "text_subtitle": "إذا أغلقت أذنيك وسمعت طنينا خفيفا، فأنت تسمع نشاطا داخليا كان الضجيج الخارجي يخفيه.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-090",
+   "category": "pauses_long",
+   "text_display": "النوم ليس إطفاء كاملا للدماغ، بل إعادة تنظيم نشطة للذاكرة والطاقة والهرمونات.",
+   "text_tts_vocalized": "النَّوْمُ لَيْسَ إِطْفَاءً كَامِلًا لِلدِّمَاغِ، بَلْ إِعَادَةُ تَنْظِيمٍ نَشِطَةٌ لِلذَّاكِرَةِ وَالطَّاقَةِ وَالْهُرْمُونَاتْ",
+   "text_subtitle": "النوم ليس إطفاء كاملا للدماغ، بل إعادة تنظيم نشطة للذاكرة والطاقة والهرمونات.",
+   "pitfall": "",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-091",
+   "category": "hooks_short",
+   "text_display": "دماغك يكذب عليك كل يوم!",
+   "text_tts_vocalized": "دِمَاغُكَ يَكْذِبُ عَلَيْكَ كُلَّ يَوْمْ!",
+   "text_subtitle": "دماغك يكذب عليك كل يوم!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-092",
+   "category": "hooks_short",
+   "text_display": "عضلة خفية ترفع شعرك الآن!",
+   "text_tts_vocalized": "عَضَلَةٌ خَفِيَّةٌ تَرْفَعُ شَعْرَكَ الْآنْ!",
+   "text_subtitle": "عضلة خفية ترفع شعرك الآن!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-093",
+   "category": "hooks_short",
+   "text_display": "لماذا تكره صوتك المسجل؟",
+   "text_tts_vocalized": "لِمَاذَا تَكْرَهُ صَوْتَكَ الْمُسَجَّلْ؟",
+   "text_subtitle": "لماذا تكره صوتك المسجل؟",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-094",
+   "category": "hooks_short",
+   "text_display": "جسمك يهتز وحده في البرد!",
+   "text_tts_vocalized": "جِسْمُكَ يَهْتَزُّ وَحْدَهُ فِي الْبَرْدْ!",
+   "text_subtitle": "جسمك يهتز وحده في البرد!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-095",
+   "category": "hooks_short",
+   "text_display": "الماء أثقل مما تظن!",
+   "text_tts_vocalized": "الْمَاءُ أَثْقَلُ مِمَّا تَظُنّ!",
+   "text_subtitle": "الماء أثقل مما تظن!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-096",
+   "category": "hooks_short",
+   "text_display": "أنت تتنفس خطأ الآن؟",
+   "text_tts_vocalized": "أَنْتَ تَتَنَفَّسُ خَطَأً الْآنْ؟",
+   "text_subtitle": "أنت تتنفس خطأ الآن؟",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-097",
+   "category": "hooks_short",
+   "text_display": "قلبك لا يرتاح أبدا!",
+   "text_tts_vocalized": "قَلْبُكَ لَا يَرْتَاحُ أَبَدًا!",
+   "text_subtitle": "قلبك لا يرتاح أبدا!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-098",
+   "category": "hooks_short",
+   "text_display": "الثلج يطفو لسبب غريب!",
+   "text_tts_vocalized": "الثَّلْجُ يَطْفُو لِسَبَبٍ غَرِيبْ!",
+   "text_subtitle": "الثلج يطفو لسبب غريب!",
+   "pitfall": "هوك",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-099",
+   "category": "hooks_short",
+   "text_display": "عيناك ترمش ألف مرة اليوم!",
+   "text_tts_vocalized": "عَيْنَاكَ تَرْمِشُ أَلْفَ مَرَّةٍ الْيَوْمْ!",
+   "text_subtitle": "عيناك ترمش ألف مرة اليوم!",
+   "pitfall": "هوك عدد",
+   "classification": "DOCUMENTED"
+  },
+  {
+   "id": "PTS-100",
+   "category": "hooks_short",
+   "text_display": "حاول إيقاف قشعريرتك الآن!",
+   "text_tts_vocalized": "حَاوِلْ إِيقَافَ قَشْعَرِيرَتِكَ الْآنْ!",
+   "text_subtitle": "حاول إيقاف قشعريرتك الآن!",
+   "pitfall": "هوك تحد",
+   "classification": "DOCUMENTED"
+  }
+ ]
+}

@@ -1,0 +1,1405 @@
+{
+ "account_id": "MUSE-03",
+ "date": "2026-12-22",
+ "total_entries": 117,
+ "warning": "مدخل القاموس لا يعني خطأ نطق مثبتاً؛ قد يكون خطأ ASR. الحكم سماع بشري.",
+ "entries": [
+  {
+   "correct_word": "الاولي",
+   "heard_or_asr_word": "الاوله",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0168-V02",
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اللون",
+   "heard_or_asr_word": "لون",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0168-V02",
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اعرف،",
+   "heard_or_asr_word": "اعرف",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0168-V02",
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يصدا",
+   "heard_or_asr_word": "يصدق",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الصدا",
+   "heard_or_asr_word": "الصدي",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "كيلومتر",
+   "heard_or_asr_word": "كيلوماتر",
+   "occurrences": 2,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الصبغات",
+   "heard_or_asr_word": "السبغات",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0168-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "بدل",
+   "heard_or_asr_word": "بدلا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0168-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "كنزتك",
+   "heard_or_asr_word": "كنزدك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "طفل",
+   "heard_or_asr_word": "تفل",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "انكمش",
+   "heard_or_asr_word": "كمشا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "فعلا؟",
+   "heard_or_asr_word": "فعلن",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "القشور،",
+   "heard_or_asr_word": "القشور",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الرجوع",
+   "heard_or_asr_word": "رجوع",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الثالثه",
+   "heard_or_asr_word": "الثالفه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0355-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "المس",
+   "heard_or_asr_word": "الناس",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "جافه،",
+   "heard_or_asr_word": "جفه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "بالماء،",
+   "heard_or_asr_word": "بالماء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "لماذا؟",
+   "heard_or_asr_word": "لماذا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "المبلله",
+   "heard_or_asr_word": "المبللت",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تنزلق",
+   "heard_or_asr_word": "تنزلقوا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "السر",
+   "heard_or_asr_word": "اسر",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "التصق،",
+   "heard_or_asr_word": "التصق",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0105-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "وحده",
+   "heard_or_asr_word": "واحده",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يامر",
+   "heard_or_asr_word": "يامروا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "بالارتجاف؟",
+   "heard_or_asr_word": "بالارتجاف",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "واعضايك،",
+   "heard_or_asr_word": "واعضايك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اطرافك",
+   "heard_or_asr_word": "اطرافه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "المهاد",
+   "heard_or_asr_word": "المهدي",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "دماغك",
+   "heard_or_asr_word": "دمارك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تدفعك",
+   "heard_or_asr_word": "تتفاوك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تدفي",
+   "heard_or_asr_word": "تتفي",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "سبع",
+   "heard_or_asr_word": "سبعا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "درجه،",
+   "heard_or_asr_word": "درجه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ترتجف",
+   "heard_or_asr_word": "ترتجفوا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0270-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "احذر",
+   "heard_or_asr_word": "تحذر",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تتثاءب",
+   "heard_or_asr_word": "تتثاء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تثاوب،",
+   "heard_or_asr_word": "تثاء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "عينيك؛",
+   "heard_or_asr_word": "عيني",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "التثاوب،",
+   "heard_or_asr_word": "تثاء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يحسم",
+   "heard_or_asr_word": "يحسن",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تقاوم؟",
+   "heard_or_asr_word": "تقوم",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0360-V03"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "قل",
+   "heard_or_asr_word": "كل",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "سهل؟",
+   "heard_or_asr_word": "سهل",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تعثرت؟",
+   "heard_or_asr_word": "تعثرت",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يقرا",
+   "heard_or_asr_word": "يقري",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "لونها،",
+   "heard_or_asr_word": "لونها",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "طريقان",
+   "heard_or_asr_word": "الطريقان",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "راسك،",
+   "heard_or_asr_word": "راسك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اجابتك",
+   "heard_or_asr_word": "يجابتك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تخطي",
+   "heard_or_asr_word": "تخطق",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تسارعت",
+   "heard_or_asr_word": "تصارعات",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "وحدك،",
+   "heard_or_asr_word": "واحدك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0309-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "والهواء",
+   "heard_or_asr_word": "والحواء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الصدا",
+   "heard_or_asr_word": "الصداء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الهش",
+   "heard_or_asr_word": "الحش",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ويتقشر،",
+   "heard_or_asr_word": "ويتقشر",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الحديد،",
+   "heard_or_asr_word": "الحديد",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "سطحا",
+   "heard_or_asr_word": "صدحا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ليصدا",
+   "heard_or_asr_word": "ليصدعا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اسرع،",
+   "heard_or_asr_word": "اسرع",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "طبقه",
+   "heard_or_asr_word": "الطبقي",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ملتصقه",
+   "heard_or_asr_word": "ملتسقه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0255-V04"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يجف",
+   "heard_or_asr_word": "يجب",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "جديد",
+   "heard_or_asr_word": "جديده",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "مجهري",
+   "heard_or_asr_word": "مجهريم",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ارجل",
+   "heard_or_asr_word": "اجل",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الخلايا",
+   "heard_or_asr_word": "الخلاله",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الانواع،",
+   "heard_or_asr_word": "الانواء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "زجاجيه",
+   "heard_or_asr_word": "زوجاجيه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اجزاءها",
+   "heard_or_asr_word": "ازاءها",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الحيوانات",
+   "heard_or_asr_word": "الحيوانا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "باختلاف",
+   "heard_or_asr_word": "باستلاف",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الايقاف",
+   "heard_or_asr_word": "الاقافه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0316-V02"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "شمس",
+   "heard_or_asr_word": "شمسه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اجسام",
+   "heard_or_asr_word": "السامن",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يساعدها",
+   "heard_or_asr_word": "يساعده",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الاكسجين،",
+   "heard_or_asr_word": "الاكسجين",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ضوء،",
+   "heard_or_asr_word": "ضوء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الانواع",
+   "heard_or_asr_word": "الامواء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ضوييه،",
+   "heard_or_asr_word": "ضويه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الفاس",
+   "heard_or_asr_word": "الفاسي",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ظلالها",
+   "heard_or_asr_word": "بلالها",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "وانواع",
+   "heard_or_asr_word": "وانواء",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ترسل",
+   "heard_or_asr_word": "ترسلوا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "هناك،",
+   "heard_or_asr_word": "هناك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الوميض؟",
+   "heard_or_asr_word": "الميدي",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0098-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "تعكس",
+   "heard_or_asr_word": "تعكسوا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ويسارك",
+   "heard_or_asr_word": "ويساركوا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الامام؟",
+   "heard_or_asr_word": "الامامه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اليمين",
+   "heard_or_asr_word": "الامين",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "يمينا،",
+   "heard_or_asr_word": "يمينا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "مقلوبا؟",
+   "heard_or_asr_word": "وكلوبا",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ادرت",
+   "heard_or_asr_word": "اداره",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "المراه،",
+   "heard_or_asr_word": "المراه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "وجهها",
+   "heard_or_asr_word": "وجه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "اكتب",
+   "heard_or_asr_word": "يكتب",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "وارفعها",
+   "heard_or_asr_word": "المرفعها",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0196-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "كيلومترا",
+   "heard_or_asr_word": "كيلوماتران",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "عنا؟",
+   "heard_or_asr_word": "عنه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "برقمك؛",
+   "heard_or_asr_word": "برقمك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "العد",
+   "heard_or_asr_word": "الاد",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "المفاجاه",
+   "heard_or_asr_word": "المفاجيه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الضوء",
+   "heard_or_asr_word": "الظوق",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "الثانيه،",
+   "heard_or_asr_word": "الثانيه",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "فقط،",
+   "heard_or_asr_word": "فقط",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "نحو",
+   "heard_or_asr_word": "نهو",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "ثوان",
+   "heard_or_asr_word": "ثواني",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "البرق",
+   "heard_or_asr_word": "البرك",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "كيلومترات",
+   "heard_or_asr_word": "كيلوماترات",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "البيت،",
+   "heard_or_asr_word": "البيت",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "التعليقات؟",
+   "heard_or_asr_word": "التعليقات",
+   "occurrences": 1,
+   "examples_video_ids": [
+    "MUSE-03-R0171-V01"
+   ],
+   "source_model": "faster-whisper-base",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "UNKNOWN",
+   "action": "راجع سماعاً بشرياً؛ أضف تشكيلاً/قاموس نطق إن ثبت خطأ صوتي"
+  },
+  {
+   "correct_word": "القشعريرة",
+   "heard_or_asr_word": "القش عريرة",
+   "occurrences": 1,
+   "examples_video_ids": [],
+   "source_model": "ASR medium سابق، تقطيع كلمة",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "DOCUMENTED",
+   "action": "كلمة خطرة: تشكيل كامل + سماع قبل اعتماد"
+  },
+  {
+   "correct_word": "يحبس",
+   "heard_or_asr_word": "يحبص",
+   "occurrences": 1,
+   "examples_video_ids": [],
+   "source_model": "ASR medium سابق",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "DOCUMENTED",
+   "action": "كلمة خطرة: تشكيل كامل + سماع قبل اعتماد"
+  },
+  {
+   "correct_word": "ضئيل",
+   "heard_or_asr_word": "ضائيل",
+   "occurrences": 1,
+   "examples_video_ids": [],
+   "source_model": "ASR medium سابق",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "DOCUMENTED",
+   "action": "كلمة خطرة: تشكيل كامل + سماع قبل اعتماد"
+  },
+  {
+   "correct_word": "طقطقة",
+   "heard_or_asr_word": "سمعت خطأً في knuckle حسب سجل ASR",
+   "occurrences": 1,
+   "examples_video_ids": [],
+   "source_model": "موثق في سجلات",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "DOCUMENTED",
+   "action": "كلمة خطرة: تشكيل كامل + سماع قبل اعتماد"
+  },
+  {
+   "correct_word": "تحت المهاد",
+   "heard_or_asr_word": "تحت المهدي",
+   "occurrences": 1,
+   "examples_video_ids": [],
+   "source_model": "ASR base في عينتنا",
+   "cause": "UNKNOWN_ASR_OR_PRONUNCIATION",
+   "classification": "DOCUMENTED",
+   "action": "كلمة خطرة: تشكيل كامل + سماع قبل اعتماد"
+  }
+ ]
+}
