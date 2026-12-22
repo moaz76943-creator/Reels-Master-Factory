@@ -208,3 +208,20 @@
 - **حلول دائمة منفذة فعلاً ومجرَّبة:** 4 كاملة (ISSUE-004 ترجمة Pillow/libraqm، ISSUE-005 حظر Piper، ISSUE-006 حظر Tiny Voca، ISSUE-014 قص الصمت والتطبيع) + 3 قواعد منفذة لم تثبت نتيجتها على الجمهور بعد (ISSUE-012، ISSUE-017، ISSUE-020).
 - **حلول جزئية/تجريبية:** 4 (ISSUE-001، ISSUE-011، ISSUE-016، وأسلوب الهوك في ISSUE-009).
 - **مقترحة غير منفذة:** الباقي، وفي مقدمتها الأهم: ISSUE-008 و009 و010 و018 و021. أي ادعاء بأن المصنع «محلول» قبل هذه كذب على الأرقام.
+
+---
+
+## تحديث المهمة الهندسية الأولى (2026-12-22 — فرع `feat/factory-v1-leidenfrost-pipeline`)
+
+- **بوابات واختبارات منع رجوع نُفّذت فعلاً ومُتحقَّق منها (`51/51`):**
+  - `ISSUE-002` (سلايدشو/zoom-only): أُضيف `src/quality/motion_audit.py` + شدّدت عتبة `freeze_detect.py` إلى `0.5s` مع اختبارات سالبة صريحة (`tests/test_factory_regression.py`).
+  - `ISSUE-003` (القطع الجاف): انتقالات تداخلية ناعمة في `src/visual/scenes/leidenfrost_reel.js` مع `loop_match_mae=7.64`؛ لم يُغلق كلياً قبل تعميمه على قوالب متعددة.
+  - `ISSUE-013` (رسوم بدائية): محرك Canvas2D/3D بإضاءة وظلال وجزيئات وقطرات 3D (`src/visual/engine_core.js`)؛ بانتظار حكم Saleem البصري.
+  - `ISSUE-014` (صمت زائد/ذيل): ضغط الصمت الداخلي `>0.18s -> 0.12s` داخل `src/audio/voice_engine.py` مع فحص `lead/tail/clipping` في `audio_qc.py` (`long_gaps=0` على `R0001_v3`).
+  - `ISSUE-015` (تطابق مرسوم/منطوق وحروف مفردة): `src/arabic/script_validator.py` + قاعدة `SINGLE_LETTER_SPOKEN` وإصلاح خطأ `DOUBLE_DIACRITIC` في `arabic_tts_lint.py` + قاموس MUSE-03.
+  - `ISSUE-020` (خلط طبقات الحقوق): `src/quality/rights_gate.py` يفصل 6 طبقات Fail-Closed ويحظر الأصوات المرفوضة في جميع الأوضاع.
+  - `ISSUE-022` (مدة غير منضبطة و4:4:4): `video_probe.py` يتحقق من `yuv420p` و`faststart` ومدة `30–40s` المفضلة؛ `R0001_v3` جاء عند `35.232s`.
+- **تبقى مفتوحة بصراحة دون أي ادعاء حل:**
+  - `ISSUE-008` / `ISSUE-021` (الجمهور والتوزيع): `UNKNOWN` — لم يُنشر النموذج الأول ولم تتوفر بيانات احتفاظ.
+  - `ISSUE-010` (حقوق الصوت التجاري): **العائق الأعلى للمصنع** — `rights_gate --mode publish` يرفض `edge_tts_prototype` صراحةً حتى توفير تسجيل بشري مأذون أو `SILMA TTS v1` بمرجع مملوك.
+

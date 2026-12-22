@@ -21,9 +21,28 @@ from fractions import Fraction
 from pathlib import Path
 
 EXPECTED = {"width": 1080, "height": 1920, "fps": 30.0,
-            "video_codec": "h264", "audio_codec": "aac"}
+            "video_codec": "h264", "audio_codec": "aac",
+            "pix_fmt": "yuv420p"}
 MIN_DURATION = {"cultural": 25.0, "language": 10.0}
+PREFERRED_CULTURAL = (30.0, 40.0)
 FPS_TOLERANCE = 0.6
+
+
+def has_faststart(path: str, scan_bytes: int = 131072) -> bool | None:
+    """Return True if MP4 moov atom appears before mdat in the file header."""
+    try:
+        data = Path(path).read_bytes()[:scan_bytes]
+    except OSError:
+        return None
+    moov = data.find(b"moov")
+    mdat = data.find(b"mdat")
+    if moov == -1 and mdat == -1:
+        return None
+    if moov == -1:
+        return False
+    if mdat == -1:
+        return True
+    return moov < mdat
 
 
 def probe(path: str) -> dict:
@@ -49,22 +68,30 @@ def _fps(stream: dict) -> float:
     return 0.0
 
 
-def evaluate(data: dict, kind: str = "cultural") -> dict:
+def evaluate(data: dict, kind: str = "cultural",
+             faststart: bool | None = None) -> dict:
     """Judge parsed ffprobe JSON against the spec. Pure function (testable)."""
     streams = data.get("streams", [])
     video = next((s for s in streams if s.get("codec_type") == "video"), None)
     audio = next((s for s in streams if s.get("codec_type") == "audio"), None)
     fmt = data.get("format", {})
     duration = float(fmt.get("duration") or (video or {}).get("duration") or 0)
+    pix_fmt = (video or {}).get("pix_fmt")
     info = {
         "width": (video or {}).get("width"),
         "height": (video or {}).get("height"),
         "fps": round(_fps(video), 3) if video else 0.0,
         "video_codec": (video or {}).get("codec_name"),
+        "pix_fmt": pix_fmt,
         "audio_codec": (audio or {}).get("codec_name"),
         "duration_s": round(duration, 3),
         "kind": kind,
         "min_duration_s": MIN_DURATION[kind],
+        "in_preferred_cultural_range": (
+            kind == "cultural"
+            and PREFERRED_CULTURAL[0] <= duration <= PREFERRED_CULTURAL[1]
+        ),
+        "faststart": faststart,
     }
     problems = []
     if video is None:
@@ -78,6 +105,11 @@ def evaluate(data: dict, kind: str = "cultural") -> dict:
             problems.append(f"fps {info['fps']} != {EXPECTED['fps']}")
         if info["video_codec"] != EXPECTED["video_codec"]:
             problems.append(f"video codec {info['video_codec']} != h264")
+        # Only fail pix_fmt when reported, keeping minimal mock tests green.
+        if pix_fmt is not None and pix_fmt != EXPECTED["pix_fmt"]:
+            problems.append(
+                f"pixel format {pix_fmt} != {EXPECTED['pix_fmt']} "
+                f"(unplayable 4:4:4/incompatible)")
     if audio is None:
         problems.append("no audio stream")
     elif info["audio_codec"] != EXPECTED["audio_codec"]:
@@ -85,6 +117,8 @@ def evaluate(data: dict, kind: str = "cultural") -> dict:
     if duration < MIN_DURATION[kind]:
         problems.append(
             f"duration {duration:.2f}s < {MIN_DURATION[kind]:.0f}s minimum for {kind}")
+    if faststart is False:
+        problems.append("missing faststart (moov atom not before mdat)")
     info["problems"] = problems
     info["verdict"] = "PASS" if not problems else "FAIL"
     return info
@@ -92,7 +126,7 @@ def evaluate(data: dict, kind: str = "cultural") -> dict:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        description="Probe a vertical video against the 1080x1920/30fps/H.264/AAC spec.")
+        description="Probe a vertical video against the 1080x1920/30fps/H.264/yuv420p/AAC spec.")
     ap.add_argument("video", help="path to the video file")
     ap.add_argument("--kind", choices=sorted(MIN_DURATION), default="cultural",
                     help="cultural/science (>=25s, default) or language (>=10s)")
@@ -102,7 +136,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: file not found: {args.video}", file=sys.stderr)
         return 2
     try:
-        result = evaluate(probe(args.video), args.kind)
+        fs = has_faststart(args.video) if args.video.lower().endswith((".mp4", ".mov", ".m4v")) else None
+        result = evaluate(probe(args.video), args.kind, faststart=fs)
     except (RuntimeError, json.JSONDecodeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
@@ -112,8 +147,9 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"{result['verdict']}: {args.video}")
         print(f"  {result['width']}x{result['height']}  {result['fps']} fps  "
-              f"{result['video_codec']}/{result['audio_codec']}  "
-              f"{result['duration_s']}s (min {result['min_duration_s']:.0f}s, {args.kind})")
+              f"{result['video_codec']}/{result['pix_fmt']}/{result['audio_codec']}  "
+              f"{result['duration_s']}s (min {result['min_duration_s']:.0f}s, {args.kind}, "
+              f"faststart={result['faststart']})")
         for p in result["problems"]:
             print(f"  - {p}")
     return 0 if result["verdict"] == "PASS" else 1

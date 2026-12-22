@@ -38,17 +38,38 @@ ERROR_RULES = [
     ("FINAL_SUKUN_PUNCT", re.compile(r"ْ(?=[\.\!؟…])")),
     ("DIGITS", re.compile(r"[0-9٠-٩]")),
     ("LATIN_ABBREV", re.compile(r"\b[A-Z]{2,}\b")),
+    # ISSUE-015: standalone single Arabic letter (except connector و/أ/ب/ف/ل/ك attached or و standalone)
+    ("SINGLE_LETTER_SPOKEN", re.compile(r"(?:^|\s)[أإآابتثجحخدذرزسشصضطظعغفقكلمنهي](?=[\s\.\،\!؟…،]|$)")),
 ]
 WARNING_RULES = [
     ("TATWEEL", re.compile(r"ـ")),
-    ("DOUBLE_DIACRITIC", re.compile(r"[\u064b-\u0652]{2}")),
+    # Valid Arabic allows shadda (\u0651) paired with one vowel/tanwin mark (either order).
+    ("DOUBLE_DIACRITIC", re.compile(r"[\u064b-\u0650\u0652]{2}|\u0651\u0651")),
 ]
 ARABIC_LETTER = re.compile(r"[\u0621-\u064a]")
 DIACRITIC = re.compile(r"[\u064b-\u0652]")
+_STRIP_AR = re.compile(r"[\u064b-\u0652\u0670\u0640]")
 MAX_SENTENCE_WORDS = 25
 
 
-def lint(text: str) -> list[dict]:
+def _norm_ar(word: str) -> str:
+    w = _STRIP_AR.sub("", word).strip(".,،؛:!?؟…\"'()[]{}")
+    w = w.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
+    return w
+
+
+def load_dictionary(path: str | Path) -> set[str]:
+    """Load MUSE-03 ARABIC_ERROR_DICTIONARY.json into normalized watch words."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    words: set[str] = set()
+    for entry in data.get("entries", []):
+        cw = _norm_ar(str(entry.get("correct_word", "")))
+        if len(cw) >= 3:
+            words.add(cw)
+    return words
+
+
+def lint(text: str, dictionary_words: set[str] | None = None) -> list[dict]:
     """Return findings [{rule, severity, offset, context}]. Pure function."""
     findings = []
     for severity, rules in (("error", ERROR_RULES), ("warning", WARNING_RULES)):
@@ -71,6 +92,19 @@ def lint(text: str) -> list[dict]:
                          "offset": 0,
                          "context": "long text with <2% vocalisation; "
                                     "ambiguous words may be misread"})
+    if dictionary_words:
+        seen_dict: set[str] = set()
+        for m in re.finditer(r"[\u0621-\u0652\u0670]+", text):
+            raw = m.group(0)
+            nw = _norm_ar(raw)
+            if nw in dictionary_words and nw not in seen_dict:
+                seen_dict.add(nw)
+                findings.append({
+                    "rule": "DICTIONARY_WATCH",
+                    "severity": "warning",
+                    "offset": m.start(),
+                    "context": f"verify vocalization of {raw!r} (MUSE-03 watch word)",
+                })
     return sorted(findings, key=lambda f: f["offset"])
 
 
@@ -78,10 +112,19 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
         description="Lint Arabic narration text for TTS mispronunciation traps.")
     ap.add_argument("files", nargs="+", help="UTF-8 text files, or - for stdin")
+    ap.add_argument("--dictionary", default=None,
+                    help="optional MUSE-03 ARABIC_ERROR_DICTIONARY.json path")
     ap.add_argument("--strict", action="store_true",
                     help="treat warnings as failures too")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = ap.parse_args(argv)
+    dict_words = None
+    if args.dictionary:
+        try:
+            dict_words = load_dictionary(args.dictionary)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            print(f"error: failed to load dictionary: {exc}", file=sys.stderr)
+            return 2
     report, failed = {}, False
     for name in args.files:
         try:
@@ -90,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         except OSError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        findings = lint(text)
+        findings = lint(text, dictionary_words=dict_words)
         report[name] = findings
         if any(f["severity"] == "error" for f in findings) or \
                 (args.strict and findings):

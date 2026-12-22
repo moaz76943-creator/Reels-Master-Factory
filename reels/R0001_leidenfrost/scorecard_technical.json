@@ -1,0 +1,42 @@
+{
+  "reel_id": "R0001_leidenfrost",
+  "version": "v3",
+  "evaluated_at": "2026-12-22",
+  "technical_gate": "PASS",
+  "rights_gate_prototype": "PASS",
+  "rights_gate_publish": "BLOCKED",
+  "human_review": "REQUIRED_OWNER_SALEEM",
+  "audience_metrics": "UNKNOWN",
+  "honest_technical_measurements": {
+    "resolution": "1080x1920",
+    "fps": 30.0,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "faststart": true,
+    "duration_s": 35.232,
+    "in_preferred_cultural_range_30_40s": true,
+    "freeze_segments_ge_0_5s": 0,
+    "masked_static_ratio": 0.0,
+    "frozen_behind_caption_ratio": 0.0,
+    "zoom_only_suspect": false,
+    "loop_match_mae": 7.64,
+    "integrated_lufs": -14.19,
+    "max_volume_db": -1.4,
+    "leading_silence_s": 0.104,
+    "trailing_silence_s": 0.199,
+    "internal_silence_gaps_gt_0_22s": 0,
+    "subtitle_cues": 24,
+    "subtitle_errors": 0,
+    "script_red_line_hits": 0,
+    "measured_wpm": 119.1,
+    "render_fps": 9.17,
+    "render_wall_time_s": 115.33,
+    "total_pipeline_wall_s": 189.95
+  },
+  "known_minor_notes": [
+    "render_metrics.font_loaded reported false before first draw triggered @font-face; visual inspection confirmed crisp connected Arabic RTL shaping in all frames",
+    "scene_pacing ffmpeg-scene reported 1 cut because overlapping crossfades avoid hard cuts (continuous motion verified by freeze_detect=0 and motion_audit static=0.0)",
+    "commercial monetization blocked until edge_tts_prototype is swapped for consented human_wav or SILMA TTS v1 with owned male ref WAV"
+  ]
+}

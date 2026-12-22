@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Reels-Master-Factory Renderer</title>
+  <style>
+    @font-face {
+      font-family: "CairoLocal";
+      src: url("/assets/fonts/Cairo-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 1080px; height: 1920px;
+      overflow: hidden; background: #070C17;
+    }
+    canvas { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <script type="module">
+    import { renderLeidenfrostFrame } from "/src/visual/scenes/leidenfrost_reel.js";
+
+    const canvas = document.getElementById("stage");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    let TIMING = null;
+    let CUES = [];
+
+    window.initScene = async function (timingUrl, cuesUrl) {
+      await document.fonts.ready;
+      const [tRes, cRes] = await Promise.all([fetch(timingUrl), fetch(cuesUrl)]);
+      TIMING = await tRes.json();
+      const cRaw = await cRes.json();
+      CUES = Array.isArray(cRaw) ? cRaw : (cRaw.cues || []);
+      return {
+        fontLoaded: [...document.fonts].some(f => f.family.includes("CairoLocal") && f.status === "loaded"),
+        totalDurationS: TIMING.total_duration_s,
+        cueCount: CUES.length,
+      };
+    };
+
+    window.renderAndPushFrame = async function (frameIdx, totalFrames, fps) {
+      // Exact cyclic time: frameIdx=totalFrames-1 maps to totalDur, ensuring smooth loop.
+      const totalDur = TIMING ? TIMING.total_duration_s : totalFrames / fps;
+      const t = (frameIdx === totalFrames - 1) ? totalDur : (frameIdx / fps);
+      renderLeidenfrostFrame(ctx, t, totalDur, TIMING, CUES);
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.96));
+      await fetch(`/frame/${frameIdx}`, {
+        method: "POST",
+        headers: { "Content-Type": "image/jpeg" },
+        body: blob,
+      });
+      return true;
+    };
+
+    window.renderFrameOnly = function (frameIdx, totalFrames, fps) {
+      const totalDur = TIMING ? TIMING.total_duration_s : totalFrames / fps;
+      const t = (frameIdx === totalFrames - 1) ? totalDur : (frameIdx / fps);
+      renderLeidenfrostFrame(ctx, t, totalDur, TIMING, CUES);
+      return true;
+    };
+  </script>
+</body>
+</html>

@@ -44,7 +44,7 @@ def parse_freeze_log(stderr: str) -> list[dict]:
     return segments
 
 
-def detect(path: str, noise: float = -60.0, min_duration: float = 1.0) -> list[dict]:
+def detect(path: str, noise: float = -60.0, min_duration: float = 0.5) -> list[dict]:
     """Run ffmpeg freezedetect. noise is in dB (more negative = stricter)."""
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg not found on PATH; install FFmpeg first")
@@ -63,8 +63,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("video", help="path to the video file")
     ap.add_argument("--noise-db", type=float, default=-60.0,
                     help="freeze noise tolerance in dB (default -60, strict)")
-    ap.add_argument("--min-duration", type=float, default=1.0,
-                    help="minimum freeze length in seconds to report (default 1.0)")
+    ap.add_argument("--min-duration", type=float, default=0.5,
+                    help="minimum freeze length in seconds to report (default 0.5)")
     ap.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = ap.parse_args(argv)
     if not Path(args.video).is_file():

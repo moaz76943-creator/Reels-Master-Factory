@@ -1,0 +1,29 @@
+# MUSE_INTEGRATION_GUIDE — كيف يستفيد كل حساب MUSE من التحسينات فوراً
+
+## MUSE-01 (الهندسة والأتمتة والاختبارات)
+- **البوابة الموحدة:** استخدم `src/quality/qa_gate.py` كبوابة Fail-Closed قبل أي عرض أو جدولة (يجمع `video_probe` المطوّر بـ `yuv420p/faststart` + `freeze_detect` بعتبة `0.5s` + `motion_audit` + `audio_qc` + `subtitle_check` + `script_validator` + `rights_gate`).
+- **الجدولة:** استخدم `src/pipeline/scheduler.py` لتنفيذ أولوية «الأفضل أولاً» واستبعاد غير المتحقق من نطقه أو حقوقه آلياً.
+- **الاستئناف:** `src/pipeline/build_reel.py --resume` يحفظ `state.json` ويمنع إعادة تنفيذ المراحل السليمة.
+- **الاختبارات:** شغّل `python3 -m unittest discover -s tests -v` (يغطي الآن كل الأخطاء التاريخية في `REGRESSION_TESTS.md`).
+
+## MUSE-02 (الأنيميشن والإنفوجرافيك والإخراج)
+- **محرك الرسم الجديد:** استخدم `src/visual/engine_core.js` لبناء مشاهد 1080×1920 عمودية جديدة بإضاءة وظلال وجزيئات فيزيائية وقطرات ثلاثية الأبعاد، دون مخلفات `partial_movie_files` التي سببت 88% من تضخم أرشيف Manim.
+- **بوابة الحركة المطورة:** `src/quality/motion_audit.py` يعمل بـ NumPy + Pillow + FFmpeg دون الحاجة لـ OpenCV، ويقيس:
+  - `masked_static_ratio` (بعزل شريط الترجمة `y 65–84%`)
+  - `frozen_behind_caption_ratio`
+  - `zoom_only_suspect` (عبر phase correlation واختبار التحجيم المركزي)
+  - `loop_match_mae` (للتحقق الرقمي من مطابقة إطار البداية والنهاية)
+  - لوحة 12 إطاراً + لوحة `270px` لاختبار وضوح الهاتف الصغير.
+- قالب `src/animation/manim_vertical_template.py` محفوظ كما هو للاستخدام الاختياري.
+
+## MUSE-03 (الصوت العربي والنطق والمزامنة)
+- **محرك الصوت القابل للتبديل:** `src/audio/voice_engine.py` يدعم 4 مسارات (`human_wav`, `silma_local`, `edge_tts_prototype`, `silent_master`)، ويقص الصمت جملة-بجملة مع إعادة معايرة توقيت `WordBoundary` لمنع أي انزلاق للترجمة.
+- **قاموس الأخطاء:** `src/arabic/arabic_tts_lint.py --dictionary contributions/MUSE-03/ARABIC_ERROR_DICTIONARY.json` يفعّل تحذيرات `DICTIONARY_WATCH` على الكلمات التاريخية الحساسة، كما أُصلِح خطأ `DOUBLE_DIACRITIC` الذي كان يعترض على الشدة+الحركة الصحيحة، وأُضيفت قاعدة `SINGLE_LETTER_SPOKEN`.
+- **الترجمة المستقلة:** `src/subtitles/rtl_karaoke_renderer.py` جاهز كمسار Pillow+`libraqm` رسمي مستقل عن `libass`.
+- **المؤثرات:** `src/audio/sfx_synth.py` يولّد مؤثرات فيزيائية **غير موسيقية** 48kHz stereo خالية تماماً من الحقوق.
+- **بوابة الحقوق:** `src/quality/rights_gate.py` يفصل الطبقات الست ويمنع نهائياً الأصوات المحظورة (`piper`, `tiny_voca`, `supertonic`, `taim`, `xtts`, `fasih_cpml`).
+
+## MUSE-04 (الهوكات والسيناريو والاحتفاظ)
+- **فاحص السيناريو:** ضع أي فكرة من بنك الـ100 هوك داخل صيغة `reels/<id>/reel_spec.json` (على غرار `reels/R0001_leidenfrost/reel_spec.json`) ثم شغّل `src/arabic/script_validator.py`.
+- يتحقق آلياً من: فصل النصوص الثلاثة، كثافة التشكيل، تطابق الأرقام المرسومة/المنطوقة `1:1`، وجود مصدرين علميين على الأقل، 3 هوكات مقارنة و3 خيارات بصرية، كشف المصطلح بعد الظاهرة، والخطوط الحمراء للمالك.
+- أثر الهوكات على الجمهور يبقى موسوم `HYPOTHESIS_UNTESTED` / `UNKNOWN` حتى تتوفر بيانات نشر حقيقية عند 48h/7d.
