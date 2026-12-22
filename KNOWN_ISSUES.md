@@ -225,3 +225,6 @@
   - `ISSUE-008` / `ISSUE-021` (الجمهور والتوزيع): `UNKNOWN` — لم يُنشر النموذج الأول ولم تتوفر بيانات احتفاظ.
   - `ISSUE-010` (حقوق الصوت التجاري): **العائق الأعلى للمصنع** — `rights_gate --mode publish` يرفض `edge_tts_prototype` صراحةً حتى توفير تسجيل بشري مأذون أو `SILMA TTS v1` بمرجع مملوك.
 
+
+## ISSUE-023 — stale audio or visual stages on resume
+A changed recording at the same path, a change past character 2000 in a scene or a missing sidecar could reuse an outdated stage. New stage fingerprints include full input contents and verify output files. Existing caches rebuild once. No change to approval rules.

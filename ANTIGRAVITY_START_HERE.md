@@ -11,5 +11,4 @@ Read only these, in order. Do NOT read thousands of files.
 7. REGRESSION_TESTS.md — gates that must exist in the factory.
 8. contributions/MUSE-01/scripts/reels_analyzer.py — runnable stage-1 code.
 Only then open indexes (REELS_INDEX_PUBLIC.json) for specific video IDs.
-Status warning: MUSE-02 and MUSE-04 contributions NOT received yet;
-MUSE-03 indexes missing from repo. Handover is NOT complete.
+All four submissions are present. Check FINAL_HANDOVER_STATUS.md for remaining gaps.
