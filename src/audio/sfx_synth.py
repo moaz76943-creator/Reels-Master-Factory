@@ -101,6 +101,49 @@ def _make_cue(kind: str, seed: int = 42) -> np.ndarray:
         hiss_r = hiss_r / (float(np.max(np.abs(hiss_r))) + 1e-6) * 0.45
         return np.stack([sig, hiss_r], axis=1)
 
+    if kind == "water_plink":
+        # 42ms damped hydro-impact transient (rapid unpitched micro-bubble + splash puff, zero melody).
+        dur = 0.045
+        n = int(SR * dur)
+        t = np.linspace(0.0, dur, n, dtype=np.float32)
+        noise = rng.standard_normal(n).astype(np.float32)
+        splash = (_moving_avg(noise, 4) - _moving_avg(noise, 24)) * np.exp(-t * 140.0)
+        # Brief damped transient pulse mimicking meniscus snap without sustained pitch.
+        freq_sweep = 480.0 * np.exp(-t * 58.0) + 190.0
+        phase = 2.0 * np.pi * np.cumsum(freq_sweep) / float(SR)
+        pulse = np.sin(phase) * np.exp(-t * 95.0) * (1.0 - np.exp(-t * 1600.0))
+        mono = 0.68 * pulse + 0.48 * splash
+        mono = mono / (float(np.max(np.abs(mono))) + 1e-6) * 0.64
+        delay = max(1, int(SR * 0.0004))
+        right = np.concatenate([np.zeros(delay, dtype=np.float32), mono[:-delay]])
+        return np.stack([mono, right], axis=1)
+
+    if kind == "pan_sizzle":
+        # 0.95s sizzling skillet steam bed + random multi-crackle pops (decorrelated stereo, non-musical).
+        dur = 0.95
+        n = int(SR * dur)
+        t = np.linspace(0.0, 1.0, n, dtype=np.float32)
+        env = np.minimum(1.0, t / 0.06) * np.exp(-((t - 0.06).clip(0.0) * 1.9))
+        env *= np.minimum(1.0, (1.0 - t) / 0.14)
+        channels = []
+        for _ in range(2):
+            bed_n = rng.standard_normal(n).astype(np.float32)
+            bed = (_moving_avg(bed_n, 2) - _moving_avg(bed_n, 10)) * 0.62
+            crackle = np.zeros(n, dtype=np.float32)
+            n_pops = int(rng.integers(18, 26))
+            pop_len = max(16, int(SR * 0.0022))
+            tp = np.linspace(0.0, 1.0, pop_len, dtype=np.float32)
+            pop_env = np.exp(-tp * 8.0) * (1.0 - np.exp(-tp * 40.0))
+            for _p in range(n_pops):
+                pos = int(rng.integers(0, max(1, n - pop_len)))
+                amp = float(rng.uniform(0.35, 1.0))
+                burst = rng.standard_normal(pop_len).astype(np.float32) * pop_env * amp
+                crackle[pos:pos + pop_len] += burst
+            sig = (bed + 0.85 * crackle) * env
+            sig = sig / (float(np.max(np.abs(sig))) + 1e-6) * 0.50
+            channels.append(sig)
+        return np.stack(channels, axis=1)
+
     if kind == "lock_snap":
         c1 = _make_cue("tick_click", seed=seed)
         c2 = _make_cue("soft_pop", seed=seed + 1) * 0.85

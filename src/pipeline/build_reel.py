@@ -165,6 +165,16 @@ def _write_runtime_rights(base_rights: dict, prov: dict, out_path: Path) -> None
             "voice_identity": f"VERIFIED consented speaker {cid}",
             "output": "VERIFIED owned recording",
         }
+    elif backend == "audar_gguf_local":
+        v["provider"] = "Audar-TTS-V1-Flash (local GGUF, synthetic male gallery voice)"
+        v["layers"] = {
+            "code": "AudarAI/Audar-TTS-V1 Apache-2.0 + neuphonic/neucodec Apache-2.0",
+            "weights_or_service": "AudarAI Open License v1.0 (§2.3/§2.6 unrestricted commercial use, zero royalty) + neucodec Apache-2.0 (gated HF terms)",
+            "training_data": "Commercial-licensed release per AudarAI Open License v1.0; verify final output via human listen",
+            "reference_voice": f"Synthetic multi-speaker interpolated male voice ({prov.get('voice_name')}) per voices/registry.json",
+            "voice_identity": "Non-replicating synthetic male voice (does not resemble any real individual)",
+            "output": "No ownership claimed by AudarAI (§4.4); pending owner_listening_approved=true before publish",
+        }
     elif backend == "silent_master":
         v["provider"] = "WAITING_FOR_VOICE (non-musical procedural SFX only)"
         v["layers"] = {
@@ -187,6 +197,7 @@ def run_pipeline(
     consent_id: str = "",
     ref_wav: str | None = None,
     ref_text: str = "",
+    voice_name: str | None = None,
     resume: bool = False,
     preset: str = "medium",
     crf: int = 18,
@@ -263,6 +274,10 @@ def run_pipeline(
             prov = voice_engine.process_human_wav(spec, out_dir, Path(voice_wav or ""), consent_id)
         elif backend == "silma_local":
             prov = voice_engine.synthesize_silma_local(spec, out_dir, Path(ref_wav or ""), ref_text, consent_id)
+        elif backend == "audar_gguf_local":
+            prov = voice_engine.synthesize_audar_gguf_local(
+                spec, out_dir, voice=(voice_name or "demo_male_1")
+            )
         else:
             prov = voice_engine.build_silent_master(spec, out_dir)
 
@@ -383,8 +398,9 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Build a complete reel with resumable checkpoints & QA.")
     ap.add_argument("reel_dir", help="directory containing reel_spec.json and rights_manifest.json")
     ap.add_argument("--output-dir", required=True, help="output build directory (keep outside git)")
-    ap.add_argument("--backend", choices=("edge_tts_prototype", "human_wav", "silma_local", "silent_master"),
+    ap.add_argument("--backend", choices=("edge_tts_prototype", "human_wav", "silma_local", "audar_gguf_local", "silent_master"),
                     default="silent_master")
+    ap.add_argument("--voice", default=None, help="voice ID (e.g. demo_male_1..3 for audar_gguf_local)")
     ap.add_argument("--allow-unproven-prototype-voice", action="store_true")
     ap.add_argument("--voice-wav", default=None, help="consented human male WAV for hot-swap")
     ap.add_argument("--consent-id", default="", help="written speaker consent ID")
@@ -411,6 +427,7 @@ def main(argv: list[str] | None = None) -> int:
             consent_id=args.consent_id,
             ref_wav=args.ref_wav,
             ref_text=args.ref_text,
+            voice_name=args.voice,
             resume=args.resume,
             preset=args.preset,
             crf=args.crf,

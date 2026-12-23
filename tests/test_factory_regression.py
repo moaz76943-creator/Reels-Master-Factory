@@ -34,7 +34,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from src.arabic import arabic_tts_lint, script_validator  # noqa: E402
-from src.audio import audio_qc, sfx_synth  # noqa: E402
+from src.audio import audio_qc, sfx_synth, voice_engine  # noqa: E402
 from src.pipeline import build_reel, scheduler, style_registry  # noqa: E402
 from src.quality import creative_critic, motion_audit, rights_gate, video_probe  # noqa: E402
 from src.subtitles import rtl_karaoke_renderer  # noqa: E402
@@ -274,12 +274,14 @@ class SchedulerAndRendererRegressionTests(unittest.TestCase):
             out = Path(tmp) / "sfx.wav"
             events = [
                 {"t": 0.1, "kind": "soft_pop", "gain_db": -16},
+                {"t": 0.25, "kind": "water_plink", "gain_db": -14},
                 {"t": 0.4, "kind": "air_whoosh", "gain_db": -15},
                 {"t": 0.9, "kind": "steam_hiss", "gain_db": -20},
+                {"t": 1.15, "kind": "pan_sizzle", "gain_db": -18},
                 {"t": 1.6, "kind": "lock_snap", "gain_db": -16},
             ]
             info = sfx_synth.render_sfx_track(events, 2.5, out)
-            self.assertEqual(info["events_placed"], 4)
+            self.assertEqual(info["events_placed"], 6)
             self.assertFalse(info["music"])
             self.assertLess(info["peak_dbfs"], -0.5)
             with wave.open(str(out), "rb") as wf:
@@ -537,6 +539,31 @@ class EngineAndCriticRegressionTests(unittest.TestCase):
         self.assertEqual(r_sync["beat_sync"]["synced_beats"], 3)
         self.assertTrue(any("BEAT_VISUAL_DESYNC" in f for f in r_bad["flags"]), r_bad["flags"])
         self.assertGreaterEqual(len(r_bad["beat_sync"]["desynced_beats"]), 1)
+
+    def test_audar_gguf_local_rejects_female_and_fails_closed_with_honest_rights(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp)
+            with self.assertRaises(ValueError):
+                voice_engine.synthesize_audar_gguf_local({"beats": []}, out_dir, voice="demo_female_1")
+            with self.assertRaises(RuntimeError):
+                voice_engine.synthesize_audar_gguf_local({"beats": []}, out_dir, voice="demo_male_1")
+
+            base_rights = json.loads((ROOT / "reels/R0001_leidenfrost_v2/rights_manifest.json").read_text(encoding="utf-8"))
+            prov = {
+                "backend": "audar_gguf_local",
+                "voice_name": "demo_male_1",
+                "commercial_eligible": True,
+                "publish_blocked": False,
+                "owner_listening_approved": False,
+            }
+            rr_path = out_dir / "rights_manifest.runtime.json"
+            build_reel._write_runtime_rights(base_rights, prov, rr_path)
+            rr = json.loads(rr_path.read_text(encoding="utf-8"))
+            self.assertEqual(rr["voice"]["engine_id"], "audar_gguf_local")
+            self.assertFalse(rr["voice"]["owner_listening_approved"])
+            self.assertIn("AudarAI Open License v1.0", rr["voice"]["layers"]["weights_or_service"])
+            gate = rights_gate.evaluate_manifest(rr, mode="publish")
+            self.assertEqual(gate["verdict"], "BLOCKED")
 
 
 if __name__ == "__main__":

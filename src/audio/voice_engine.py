@@ -668,6 +668,69 @@ def synthesize_silma_local(spec: dict, out_dir: Path, ref_wav: Path,
     }
 
 
+AUDAR_MALE_VOICES = ("demo_male_1", "demo_male_2", "demo_male_3")
+
+
+def synthesize_audar_gguf_local(
+    spec: dict,
+    out_dir: Path,
+    voice: str = "demo_male_1",
+    model_path: str | None = None,
+    decoder_path: str | None = None,
+) -> dict:
+    """Fail-closed adapter for Audar-TTS-V1-Flash (0.55B GGUF, Apache-2.0 code / AudarAI Open License v1.0 weights).
+
+    Strictly enforces synthetic male gallery voices only (demo_male_1..3).
+    Never bypasses HuggingFace access gates or downloads unverified mirrors for neuphonic/neucodec.
+    """
+    import os
+
+    if voice not in AUDAR_MALE_VOICES:
+        raise ValueError(
+            f"audar_gguf_local only permits synthetic male voices {AUDAR_MALE_VOICES}; got {voice!r}"
+        )
+    if decoder_path and not Path(decoder_path).is_file():
+        raise FileNotFoundError(f"Audar decoder path not found: {decoder_path}")
+    if model_path and not Path(model_path).is_file():
+        raise FileNotFoundError(f"Audar GGUF model path not found: {model_path}")
+
+    missing: list[str] = []
+    try:
+        import llama_cpp  # type: ignore  # noqa: F401
+    except ImportError:
+        missing.append("llama-cpp-python")
+    has_neucodec = False
+    try:
+        import neucodec  # type: ignore  # noqa: F401
+        has_neucodec = True
+    except ImportError:
+        pass
+    has_ort = False
+    try:
+        import onnxruntime  # type: ignore  # noqa: F401
+        has_ort = True
+    except ImportError:
+        pass
+    if not (has_neucodec or (has_ort and decoder_path)):
+        missing.append("neucodec (or onnxruntime + local --decoder-path)")
+    if not decoder_path and not os.environ.get("HF_TOKEN"):
+        missing.append("HF_TOKEN (or local --decoder-path from authorized neuphonic/neucodec download)")
+    if missing:
+        raise RuntimeError(
+            "audar_gguf_local runtime prerequisites missing: " + ", ".join(missing) + ". "
+            "Setup: accept Apache-2.0 terms on https://huggingface.co/neuphonic/neucodec-onnx-decoder "
+            "with your free HF_TOKEN, install llama-cpp-python + onnxruntime/neucodec, and supply "
+            "Audar-TTS-V1-Flash-Q4_K_M.gguf (commercial-clean under AudarAI Open License v1.0). "
+            "Zero gate bypasses or unverified mirrors are permitted."
+        )
+
+    raise RuntimeError(
+        "audar_gguf_local inference driver requires local Audar prompt formatting & codec weights "
+        "installed on a runner with authorized neucodec access; verify against samples in "
+        "audarai/Audar-TTS-V1-Flash before rendering full beats."
+    )
+
+
 def write_outputs(out_dir: Path, prov: dict, spec: dict) -> dict:
     cues = _group_karaoke_cues(prov["word_timings"])
     total_dur = prov["total_duration_s"]
@@ -699,23 +762,30 @@ def write_outputs(out_dir: Path, prov: dict, spec: dict) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Pluggable Arabic voice engine (human_wav / silma_local / edge_tts_prototype / silent_master).")
+    ap = argparse.ArgumentParser(
+        description="Pluggable Arabic voice engine (human_wav / silma_local / audar_gguf_local / edge_tts_prototype / silent_master)."
+    )
     ap.add_argument("spec_json", help="path to reel_spec.json")
-    ap.add_argument("--backend", choices=("human_wav", "silma_local", "edge_tts_prototype", "silent_master"),
+    ap.add_argument("--backend", choices=("human_wav", "silma_local", "audar_gguf_local", "edge_tts_prototype", "silent_master"),
                     default="silent_master")
     ap.add_argument("--out-dir", required=True)
-    ap.add_argument("--voice", default="ar-SA-HamedNeural")
+    ap.add_argument("--voice", default=None)
     ap.add_argument("--rate", default="+6%")
     ap.add_argument("--input-wav", default=None)
     ap.add_argument("--ref-wav", default=None)
     ap.add_argument("--ref-text", default="")
+    ap.add_argument("--model-path", default=None, help="local GGUF path for audar_gguf_local")
+    ap.add_argument("--decoder-path", default=None, help="local neucodec ONNX decoder path for audar_gguf_local")
     ap.add_argument("--consent-id", default="")
     ap.add_argument("--allow-unproven-prototype-voice", action="store_true")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args(argv)
 
-    if any(b in args.voice.lower() for b in HARD_BANNED):
-        print(f"error: voice {args.voice!r} is HARD-BANNED", file=sys.stderr)
+    default_voice = "demo_male_1" if args.backend == "audar_gguf_local" else "ar-SA-HamedNeural"
+    eff_voice = args.voice or default_voice
+
+    if any(b in eff_voice.lower() for b in HARD_BANNED):
+        print(f"error: voice {eff_voice!r} is HARD-BANNED", file=sys.stderr)
         return 1
     if shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None:
         print("error: ffmpeg/ffprobe required on PATH", file=sys.stderr)
@@ -733,7 +803,7 @@ def main(argv: list[str] | None = None) -> int:
                     file=sys.stderr,
                 )
                 return 1
-            prov = synthesize_edge_prototype(spec, out_dir, voice=args.voice, rate=args.rate)
+            prov = synthesize_edge_prototype(spec, out_dir, voice=eff_voice, rate=args.rate)
         elif args.backend == "human_wav":
             if not args.input_wav:
                 ap.error("--input-wav required for human_wav")
@@ -742,6 +812,10 @@ def main(argv: list[str] | None = None) -> int:
             if not args.ref_wav:
                 ap.error("--ref-wav required for silma_local")
             prov = synthesize_silma_local(spec, out_dir, Path(args.ref_wav), args.ref_text, args.consent_id)
+        elif args.backend == "audar_gguf_local":
+            prov = synthesize_audar_gguf_local(
+                spec, out_dir, voice=eff_voice, model_path=args.model_path, decoder_path=args.decoder_path
+            )
         else:
             prov = build_silent_master(spec, out_dir)
         summary = write_outputs(out_dir, prov, spec)

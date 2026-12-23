@@ -228,9 +228,17 @@ void hitDroplet(
     if (rippleAmp > 0.0) {
       vec3 q = p - center;
       float rr = length(q.xz);
+      float ang = atan(q.z, q.x);
       float ph1 = rr * 12.0 - u_time * 8.0 + phase;
       float ph2 = q.x * 10.0 + q.z * 8.0 + u_time * 5.0 + phase;
-      vec2 grad = (q.xz / max(rr, 0.05)) * cos(ph1) * 0.60 - vec2(sin(ph2), 0.8 * sin(ph2)) * 0.40;
+      vec2 grad = (q.xz / max(rr, 0.05)) * cos(ph1) * 0.55 - vec2(sin(ph2), 0.8 * sin(ph2)) * 0.35;
+      if (id < 2.5) {
+        // Leidenfrost polygonal star-mode capillary oscillation (n=4 lobes)
+        float starPhase = 4.0 * ang + u_time * 7.2 + phase;
+        float starEnv = smoothstep(0.10, 0.65, rr / max(0.08, rad));
+        vec2 tang = vec2(-q.z, q.x) / max(rr, 0.05);
+        grad += tang * cos(starPhase) * 0.42 * starEnv;
+      }
       n = normalize(n + vec3(grad.x, 0.0, grad.y) * rippleAmp);
     }
   }
@@ -284,6 +292,17 @@ Hit traceScene(vec3 ro, vec3 rd) {
 
   if (u_shot == 3) {
     hitBoxSlab(ro, rd, vec3(-2.9, -0.62, -2.2), vec3(2.9, 0.0, 0.0), 1.0, best);
+  } else if (u_shot == 2) {
+    // Rim-free extended mirror-brushed stainless steel macro deck (eliminates foreground rim wall!)
+    if (abs(rd.y) > 1e-6) {
+      float t = -ro.y / rd.y;
+      if (t > 0.001 && t < best.t) {
+        vec3 p = ro + rd * t;
+        if (dot(p.xz, p.xz) <= 144.0) {
+          best = Hit(t, t, vec3(0.0, 1.0, 0.0), 1.0, vec3(0.0), vec3(12.0), 0.0);
+        }
+      }
+    }
   } else {
     hitDiscPan(ro, rd, 2.74, 2.98, 0.22, best);
   }
@@ -371,7 +390,8 @@ float steelBrushFast(vec2 p, vec2 c) {
 }
 
 vec3 shadeSteel(vec3 p, vec3 n, vec3 rd, float shKey, vec3 lKey, vec3 lRim) {
-  vec2 center = (u_shot == 0 || u_shot == 7) ? vec2(p.x < 0.0 ? -0.62 : 0.64, 0.04) : vec2(0.0, 0.0);
+  bool isSplitPan = (u_shot == 0 || u_shot == 5 || u_shot == 6 || u_shot == 7);
+  vec2 center = isSplitPan ? vec2(p.x < 0.0 ? -0.62 : 0.64, 0.04) : vec2(0.0, 0.0);
   vec2 qc = p.xz - center;
   float rr = length(qc);
   float ang = atan(qc.y, qc.x);
@@ -379,22 +399,29 @@ vec3 shadeSteel(vec3 p, vec3 n, vec3 rd, float shKey, vec3 lKey, vec3 lRim) {
   // Silky analytic brushed stainless steel grain (ZERO fbm2/hash21 per pixel!)
   float brush = 0.5 + 0.28 * sin(rr * 24.0 + sin(ang * 2.0) * 1.4) + 0.22 * cos(rr * 44.0 - ang * 3.0);
   float fineRing = 0.5 + 0.5 * sin(rr * 36.0);
-  float rough = mix(0.18, 0.34, brush * 0.78 + fineRing * 0.22);
-  vec3 tanN = normalize(n + vec3(cos(ang), 0.0, sin(ang)) * (brush - 0.5) * 0.045);
+  float rough = mix(u_shot == 2 ? 0.10 : 0.18, u_shot == 2 ? 0.22 : 0.34, brush * 0.78 + fineRing * 0.22);
+  vec3 tanN = normalize(n + vec3(cos(ang), 0.0, sin(ang)) * (brush - 0.5) * (u_shot == 2 ? 0.025 : 0.045));
 
-  float isHot = (u_shot == 0 || u_shot == 7 || u_shot == 3) ? smoothstep(-0.03, 0.03, p.x) : (u_shot == 5 ? 0.0 : 1.0);
+  float isHot = (isSplitPan || u_shot == 3) ? smoothstep(-0.03, 0.03, p.x) : 1.0;
 
-  vec3 metalCool = vec3(0.072, 0.092, 0.128);
-  vec3 metalHot  = vec3(0.120, 0.124, 0.136);
+  vec3 metalCool = vec3(0.068, 0.092, 0.132);
+  vec3 metalHot  = vec3(0.118, 0.122, 0.136);
   vec3 base = mix(metalCool, metalHot, isHot * 0.85) * (0.90 + 0.18 * (brush * 0.75 + fineRing * 0.25));
 
-  // Shot 3 cutaway front face: smooth vertical thermal gradient
-  if (u_shot == 3 && p.z > -0.015 && p.y < -0.006) {
+  // Shot 3 cutaway front face: machined chamfered steel edge + internal thermal gradient + center break
+  if (u_shot == 3 && p.z > -0.015 && p.y < -0.004) {
     float depthT = clamp((p.y + 0.62) / 0.62, 0.0, 1.0);
-    vec3 coldSlab = mix(vec3(0.05, 0.08, 0.14), vec3(0.16, 0.21, 0.28), depthT);
-    vec3 hotSlab  = mix(vec3(0.58, 0.18, 0.04), vec3(0.17, 0.12, 0.10), depthT);
+    float slabGrain = 0.92 + 0.08 * sin(p.y * 125.0 + p.x * 3.5);
+    vec3 coldSlab = mix(vec3(0.045, 0.075, 0.135), vec3(0.15, 0.20, 0.28), depthT) * slabGrain;
+    vec3 hotSlab  = mix(vec3(0.72, 0.21, 0.04), vec3(0.19, 0.12, 0.10), depthT) * slabGrain;
     vec3 slab = mix(coldSlab, hotSlab, isHot);
-    slab += vec3(0.68, 0.84, 0.98) * smoothstep(-0.018, -0.006, p.y) * 0.50;
+    // Machined metallic top bevel chamfer
+    float chamfer = smoothstep(-0.028, -0.005, p.y);
+    slab += vec3(0.74, 0.88, 1.02) * chamfer * 0.58;
+    // Recessed center thermal divider seam
+    float seam = smoothstep(0.026, 0.0, abs(p.x));
+    slab = mix(slab, vec3(0.015, 0.022, 0.036), seam * 0.88);
+    slab += vec3(0.55, 0.72, 0.90) * smoothstep(0.009, 0.0, abs(p.x)) * 0.35;
     return slab;
   }
 
@@ -402,7 +429,7 @@ vec3 shadeSteel(vec3 p, vec3 n, vec3 rd, float shKey, vec3 lKey, vec3 lRim) {
   if (u_split > 0.01 && p.y < 0.02) {
     float seam = smoothstep(0.028, 0.0, abs(p.x));
     base *= mix(1.0, 0.12, seam * u_split);
-    divGlow = smoothstep(0.012, 0.0, abs(p.x)) * u_split * 0.85;
+    divGlow = smoothstep(0.012, 0.0, abs(p.x)) * u_split * 0.88;
   }
 
   vec3 reflDir = reflect(rd, tanN);
@@ -412,24 +439,32 @@ vec3 shadeSteel(vec3 p, vec3 n, vec3 rd, float shKey, vec3 lKey, vec3 lRim) {
   float om2 = om * om;
   float fres = 0.30 + 0.70 * om2 * om2;
   float diffKey = max(dot(tanN, lKey), 0.0) * shKey;
-  float spKey = pow(max(dot(reflDir, lKey), 0.0), mix(88.0, 26.0, rough)) * shKey;
-  float spRim = pow(max(dot(reflDir, lRim), 0.0), 48.0);
+  float spKey = pow(max(dot(reflDir, lKey), 0.0), mix(96.0, 28.0, rough)) * shKey;
+  float spRim = pow(max(dot(reflDir, lRim), 0.0), 52.0);
 
-  vec3 col = base * (0.30 + 1.05 * diffKey) + env * fres * 0.42;
-  col += vec3(1.40, 1.00, 0.66) * spKey * 1.12;
-  col += vec3(0.46, 1.10, 1.52) * spRim * 0.78;
+  vec3 col = base * (0.28 + 1.04 * diffKey) + env * fres * (u_shot == 2 ? 0.34 : 0.42);
+  col += vec3(1.42, 1.02, 0.68) * spKey * 1.12;
+  col += vec3(0.46, 1.12, 1.56) * spRim * 0.78;
   col += vec3(0.84, 0.92, 1.0) * divGlow;
 
-  float hotDist = (u_shot == 0 || u_shot == 7) ? length(p.xz - vec2(0.64, 0.04)) : length(p.xz);
-  col += vec3(1.08, 0.36, 0.05) * exp(-hotDist * hotDist * 1.65) * isHot * u_heatGlow * 0.15;
+  // Radiant stove-lab induction burner ring beneath hot steel + cool-blue rim sheen on cooler side
+  float hotDist = isSplitPan ? length(p.xz - vec2(0.64, 0.04)) : length(p.xz);
+  float ringD = hotDist - (isSplitPan ? 0.56 : 0.68);
+  float burnerRing = exp(-ringD * ringD * 22.0) * 0.26 + exp(-hotDist * hotDist * 1.45) * 0.16;
+  col += vec3(1.18, 0.34, 0.05) * burnerRing * isHot * u_heatGlow;
+  if (isSplitPan) {
+    vec2 cd = p.xz - vec2(-0.62, 0.04);
+    col += vec3(0.14, 0.36, 0.68) * exp(-dot(cd, cd) * 1.65) * (1.0 - isHot) * 0.10;
+  }
 
   // Crisp luminous caustic focal pool directly under levitating crystal droplet
   if (isHot > 0.3) {
     float cDist = length(p.xz - u_causticPos) * (u_shot == 2 ? 0.65 : 1.0);
     float cdOff = cDist - 0.16;
     float caustic = exp(-cdOff * cdOff * 40.0) * 0.58 + exp(-cDist * cDist * 26.0) * 1.18;
-    col += vec3(0.72, 0.95, 1.15) * caustic * (u_shot == 2 ? 0.88 : 0.46);
+    col += vec3(0.72, 0.95, 1.15) * caustic * (u_shot == 2 ? 0.96 : 0.48);
   }
+
   return col;
 }
 
@@ -438,9 +473,9 @@ vec4 marchVapor(vec3 ro, vec3 rd, float maxT) {
   vec3 acc = vec3(0.0);
   float alpha = 0.0;
 
-  if (u_shot == 0 || u_shot == 7 || u_shot == 5) {
-    vec2 pc = (u_shot == 5) ? vec2(0.0, 0.0) : vec2(-0.62, 0.04);
-    float radBound = (u_shot == 5) ? 1.28 : 1.05;
+  if (u_shot == 0 || u_shot == 5 || u_shot == 6 || u_shot == 7) {
+    vec2 pc = vec2(-0.62, 0.04);
+    float radBound = 1.05;
     float denom = max(1e-4, dot(rd.xz, rd.xz));
     float tClose = clamp(dot(pc - ro.xz, rd.xz) / denom, 0.0, min(maxT, 6.0));
     float miss = length(ro.xz + rd.xz * tClose - pc);
@@ -462,7 +497,7 @@ vec4 marchVapor(vec3 ro, vec3 rd, float maxT) {
           alpha += (1.0 - alpha) * min(0.58, c);
         }
       }
-      float dropFade = (u_shot == 5) ? 1.0 : smoothstep(0.08, 0.01, u_dropH);
+      float dropFade = (u_shot == 5 || u_shot == 6) ? 1.0 : smoothstep(0.08, 0.01, u_dropH);
       acc *= edgeFade * dropFade;
       alpha *= edgeFade * dropFade;
     }
@@ -470,7 +505,7 @@ vec4 marchVapor(vec3 ro, vec3 rd, float maxT) {
   }
 
   if (u_shot == 2) {
-    if (abs(rd.y) < 0.45 && ro.y < 0.85) {
+    if (abs(rd.y) < 0.45 && ro.y < 0.95) {
       float t0 = 0.55;
       float dt = min(maxT - t0, 3.0) / 4.0;
       if (dt > 0.01) {
@@ -518,8 +553,12 @@ void main() {
   const vec3 lKey = normalize(vec3(1.8, 2.1, 1.3));
   const vec3 lRim = normalize(vec3(-1.8, 1.3, -1.4));
 
-  vec3 col = mix(vec3(0.008, 0.011, 0.020), vec3(0.018, 0.026, 0.044), clamp(rd.y * 0.9 + 0.3, 0.0, 1.0));
-  col += vec3(0.022, 0.038, 0.064) * exp(-length(st - vec2(0.0, 0.04)) * 2.0);
+  // Dual-temperature luxury dark science studio cyclorama backdrop
+  vec3 col = mix(vec3(0.007, 0.010, 0.018), vec3(0.017, 0.025, 0.042), clamp(rd.y * 0.9 + 0.3, 0.0, 1.0));
+  vec2 bgL = st - vec2(-0.28, 0.06);
+  vec2 bgR = st - vec2(0.30, 0.04);
+  col += vec3(0.018, 0.036, 0.064) * exp(-dot(bgL, bgL) * 4.2);
+  col += vec3(0.046, 0.020, 0.008) * exp(-dot(bgR, bgR) * 4.6) * max(0.35, u_heatGlow);
 
   // Sky early-out skips traceScene entirely on upper dark background pixels!
   bool skySkip = (u_shot != 2 && u_shot != 3 && u_dropH <= 0.04 && u_ro.y > 0.25 && rd.y > 0.14);
@@ -536,6 +575,48 @@ void main() {
     if (hit.id < 1.5) {
       float shKey = analyticShadow(p, lKey);
       col = shadeSteel(p, n, rd, shKey, lKey, lRim);
+      // Shot 2 macro deck: hoisted here (outside shadeSteel) so GLSL does not double-inline hitDroplet inside boiling puddle feathering!
+      if (u_shot == 2) {
+        float ndvM = max(dot(n, -rd), 0.0);
+        float omM = 1.0 - ndvM;
+        float omM2 = omM * omM;
+        float fresM = 0.30 + 0.70 * omM2 * omM2;
+        vec3 smoothRefl = reflect(rd, n);
+        if (u_dropCount > 0 && smoothRefl.y > 0.008 && dot(p.xz, p.xz) < 12.25) {
+          Hit rHit = makeMiss();
+          vec4 dp0 = u_dropPos[0];
+          vec4 dm0 = u_dropMeta[0];
+          vec3 rRo = p + vec3(0.0, 0.002, 0.0);
+          hitDroplet(rRo, smoothRefl, dp0.xyz, dp0.w, dm0.x, dm0.y, dm0.z, 0.0, false, dm0.w, rHit);
+          if (rHit.id > 0.5) {
+            vec3 rp = rRo + smoothRefl * rHit.t;
+            vec3 rn = rHit.n;
+            vec3 rCol;
+            float rAlpha = 1.0;
+            if (rHit.onCap > 0.5 && rHit.onCap < 1.5) {
+              float rrU = length(rp.xz - rHit.center.xz) / max(0.1, rHit.rad.x);
+              rCol = mix(vec3(0.24, 0.62, 0.90), vec3(0.55, 0.98, 1.24), smoothstep(0.10, 0.88, rrU));
+              rAlpha = smoothstep(1.02, 0.72, rrU);
+            } else {
+              float rNdv = clamp(dot(rn, -smoothRefl), 0.0, 1.0);
+              float rOm = 1.0 - rNdv;
+              float rOm2 = rOm * rOm;
+              float rFres = 0.08 + 0.92 * rOm2 * rOm2 * rOm;
+              vec3 rRefl = reflect(smoothRefl, rn);
+              float rSp1 = pow(max(dot(rRefl, lKey), 0.0), 220.0);
+              float rSp2 = pow(max(dot(rRefl, lRim), 0.0), 140.0);
+              float rLocY = clamp((rp.y - (rHit.center.y - rHit.rad.y)) / max(0.1, rHit.rad.y * 2.0), 0.0, 1.0);
+              vec3 rBody = vec3(0.025, 0.075, 0.13) + vec3(0.36, 0.78, 1.06) * smoothstep(0.45, 0.04, rLocY) * 0.72;
+              rCol = mix(rBody, studioEnv(rRefl) * 0.85, rFres) + vec3(2.2, 1.85, 1.45) * rSp1 + vec3(0.95, 1.75, 2.35) * rSp2;
+              rAlpha = smoothstep(0.0, 0.18, rNdv);
+            }
+            col = mix(col, rCol, clamp(fresM * 0.68 * rAlpha, 0.0, 0.74));
+          }
+        }
+        float macroFade = exp(-dot(p.xz, p.xz) * 0.042);
+        float fgCalm = smoothstep(3.4, 0.95, p.z);
+        col = mix(vec3(0.008, 0.012, 0.022), col, macroFade * mix(0.32, 1.0, fgCalm));
+      }
 
     } else if (u_shot == 3 && hit.onCap > 1.5) {
       // Crisp glassy translucent 3D cross-section water slice in Shot 3 cutaway
@@ -543,64 +624,76 @@ void main() {
       float rEd = clamp(length(qNorm.xy), 0.0, 1.2);
       float rim = smoothstep(0.74, 0.99, rEd);
       if (hit.id < 2.5) {
-        // Right levitating crystal droplet cross-section: darker glassier core + sharp cyan-white meniscus rim
-        vec3 core = mix(vec3(0.015, 0.05, 0.09), vec3(0.07, 0.22, 0.34), smoothstep(-0.6, 0.85, qNorm.y));
-        float vaporBaseGlow = smoothstep(0.02, -0.58, qNorm.y) * 0.62;
-        float specBand = exp(-pow(qNorm.y - 0.38, 2.0) * 32.0) * (1.0 - rEd * 0.6) * 0.20;
-        col = core + vec3(0.62, 1.02, 1.32) * (rim * 0.88 + vaporBaseGlow + specBand);
+        // Right levitating crystal droplet cross-section: obsidian-navy glass core + sharp cyan-white meniscus rim
+        vec3 core = mix(vec3(0.012, 0.042, 0.082), vec3(0.065, 0.21, 0.34), smoothstep(-0.6, 0.85, qNorm.y));
+        float vaporBaseGlow = smoothstep(0.02, -0.58, qNorm.y) * 0.68;
+        float specBand = exp(-pow(qNorm.y - 0.38, 2.0) * 32.0) * (1.0 - rEd * 0.6) * 0.24;
+        col = core + vec3(0.62, 1.04, 1.36) * (rim * 0.92 + vaporBaseGlow + specBand);
       } else {
-        // Left boiling wet dome cross-section
+        // Left boiling wet dome cross-section with animated rising interior nucleate-boiling vapor bubbles
         float swirl = smoothstep(0.30, 0.80, fbm2(vec2(p.x * 7.0, p.y * 8.0 - u_time * 3.8)));
-        vec3 core = mix(vec3(0.28, 0.14, 0.08), vec3(0.11, 0.28, 0.44), clamp((p.y + 0.02) / 0.38, 0.0, 1.0));
-        col = core + vec3(0.95, 0.65, 0.36) * swirl * smoothstep(0.34, 0.0, p.y) * 0.60 + vec3(0.72, 0.88, 1.0) * rim * 0.62;
+        vec3 core = mix(vec3(0.30, 0.14, 0.07), vec3(0.09, 0.26, 0.42), clamp((p.y + 0.02) / 0.38, 0.0, 1.0));
+        float bubGlow = 0.0;
+        for (int bi = 0; bi < 3; bi++) {
+          float fi = float(bi);
+          float cyc = fract(u_time * (0.95 + fi * 0.22) + fi * 0.37);
+          float bx = -0.98 + fi * 0.24 + sin(u_time * 2.6 + fi * 2.0) * 0.04;
+          float by = 0.03 + cyc * 0.26;
+          float bRad = 0.028 + 0.022 * cyc;
+          float dB = length(p.xy - vec2(bx, by));
+          bubGlow += smoothstep(bRad * 1.35, bRad * 0.55, dB) * (0.55 + 0.45 * smoothstep(bRad * 0.72, bRad * 1.05, dB));
+        }
+        col = core + vec3(0.98, 0.66, 0.34) * swirl * smoothstep(0.34, 0.0, p.y) * 0.62
+            + vec3(1.15, 0.96, 0.78) * bubGlow * 0.78
+            + vec3(0.74, 0.90, 1.05) * rim * 0.66;
       }
 
     } else if (hit.id < 2.5 || hit.id > 3.5) {
-      // Photorealistic Crystal-Clear Dielectric Water Optics (Blender Cycles reference!)
+      // Photorealistic Crystal-Clear Dielectric Water Optics (deep obsidian-navy core + luminous caustic pool!)
       float ndv = clamp(dot(n, -rd), 0.0, 1.0);
       float om = 1.0 - ndv;
       float om2 = om * om;
-      float fres = 0.04 + 0.96 * om2 * om2 * om;
+      float fres = 0.05 + 0.95 * om2 * om2 * om;
       vec3 refl = reflect(rd, n);
       vec3 refr = refract(rd, n, 1.0 / 1.333);
       if (dot(refr, refr) < 0.01) refr = refl;
 
-      vec3 insideCol = vec3(0.010, 0.016, 0.026);
+      vec3 insideCol = vec3(0.012, 0.026, 0.048);
       if (hit.onCap > 0.5 && hit.onCap < 1.5) {
         // Flat underside of hovering crystal pill: bright cyan-silver vapor cushion reflection
         float rrU = length(p.xz - hit.center.xz) / max(0.1, hit.rad.x);
-        insideCol = mix(vec3(0.24, 0.56, 0.78), vec3(0.50, 0.88, 1.12), smoothstep(0.15, 0.95, rrU));
-        col = insideCol + studioEnv(refl) * 0.28;
+        insideCol = mix(vec3(0.24, 0.60, 0.84), vec3(0.58, 0.96, 1.24), smoothstep(0.14, 0.94, rrU));
+        col = insideCol + studioEnv(refl) * 0.30;
       } else {
         float localY = clamp((p.y - (hit.center.y - hit.rad.y)) / max(0.1, hit.rad.y * 2.0), 0.0, 1.0);
         if (refr.y < -0.02) {
           float tp = clamp(-p.y / refr.y, 0.0, 1.8);
           vec2 pp = (p + refr * tp * 1.15).xz;
           float streak = steelBrushFast(pp, vec2(0.0));
-          insideCol = vec3(0.11, 0.16, 0.23) * (0.72 + 0.95 * streak) + vec3(0.025, 0.075, 0.115);
-          // Droplet-relative luminous bottom caustic transmission (bright cyan-silver glow under Shot 2!)
-          float bBase = smoothstep(0.55, 0.0, localY);
-          float bLight = exp(-dot(pp - p.xz, pp - p.xz) * (u_shot == 2 ? 2.4 : 4.6)) * bBase;
-          insideCol += vec3(0.55, 0.90, 1.12) * bLight * (u_shot == 2 ? 1.35 : 0.78);
+          insideCol = vec3(0.048, 0.088, 0.145) * (0.62 + 1.08 * streak) + vec3(0.014, 0.048, 0.085);
+          // Droplet-relative luminous bottom caustic transmission + warm amber steel under-bounce
+          float bBase = smoothstep(0.56, 0.0, localY);
+          float bLight = exp(-dot(pp - p.xz, pp - p.xz) * (u_shot == 2 ? 2.2 : 4.2)) * bBase;
+          insideCol += vec3(0.52, 0.94, 1.22) * bLight * (u_shot == 2 ? 1.50 : 0.88);
+          insideCol += vec3(0.46, 0.22, 0.08) * smoothstep(0.46, 0.0, localY) * u_heatGlow * 0.36;
         } else {
-          insideCol += studioEnv(refr) * 0.36;
+          insideCol += studioEnv(refr) * 0.34;
         }
-        float topCaustic = smoothstep(0.35, 0.92, localY) * (1.0 - om2) * 0.22;
-        insideCol += vec3(0.75, 0.92, 1.05) * topCaustic;
+        float topCaustic = smoothstep(0.35, 0.92, localY) * (1.0 - om2) * 0.24;
+        insideCol += vec3(0.78, 0.94, 1.08) * topCaustic;
         // Subtle glowing meniscus transmission rim at bottom curve for Shot 2 readability
         if (u_shot == 2) {
-          insideCol += vec3(0.38, 0.74, 0.98) * smoothstep(0.42, 0.08, localY) * (0.38 + 0.62 * om2);
+          insideCol += vec3(0.40, 0.82, 1.08) * smoothstep(0.42, 0.06, localY) * (0.42 + 0.58 * om2);
         }
-        insideCol *= vec3(0.92, 0.98, 1.03);
+        insideCol *= vec3(0.90, 0.98, 1.04);
 
-        fres = 0.06 + 0.94 * om2 * om2 * om;
         vec3 reflCol = studioEnv(refl);
-        float sp1 = pow(max(dot(refl, lKey), 0.0), 340.0);
-        float sp2 = pow(max(dot(refl, lRim), 0.0), 220.0);
+        float sp1 = pow(max(dot(refl, lKey), 0.0), 380.0);
+        float sp2 = pow(max(dot(refl, lRim), 0.0), 240.0);
         col = mix(insideCol, reflCol, fres);
-        col += vec3(2.9, 2.45, 1.95) * sp1;
-        col += vec3(1.2, 2.15, 2.95) * sp2;
-        col += vec3(0.76, 0.96, 1.12) * (om2 * om2) * 0.62;
+        col += vec3(3.15, 2.65, 2.10) * sp1;
+        col += vec3(1.30, 2.25, 3.10) * sp2;
+        col += vec3(0.82, 0.98, 1.15) * (om2 * om2) * 0.68;
       }
 
     } else {
@@ -625,35 +718,45 @@ void main() {
     col = mix(col, vec3(0.010, 0.015, 0.026), 1.0 - exp(-hit.t * hit.t * 0.016));
   }
 
-  // Shot 3 cutaway animated glowing heat tracers (strictly clipped inside metal or left dome!)
+  // Shot 3 cutaway continuous glowing thermal streamlines (left: fast conduction into dome; right: blocked & deflected sideways along 0.1mm vapor shield!)
   if (u_shot == 3) {
     float tz = -u_ro.z / (abs(rd.z) > 1e-4 ? rd.z : -1e-4);
     if (tz > 0.0 && tz < hitT + 1.5) {
       vec3 qp = u_ro + rd * tz;
-      if (qp.x < -0.18 && qp.x > -1.34 && qp.y > -0.58 && qp.y < 0.40) {
+      if (qp.x < -0.20 && qp.x > -1.28 && qp.y > -0.58 && qp.y < 0.38) {
         vec2 domeRel = (qp.xy - vec2(-0.74, 0.0)) / vec2(0.52, 0.36);
         bool inLeftDome = (qp.y <= 0.02) || (dot(domeRel, domeRel) < 0.92);
         if (inLeftDome) {
-          float colIdx = floor((qp.x + 1.34) / 0.24);
-          float lx = fract((qp.x + 1.34) / 0.24) - 0.5;
-          float py = fract(qp.y * 2.1 - u_time * 2.1 + colIdx * 0.37);
-          float bolt = exp(-lx * lx * 240.0) * smoothstep(0.0, 0.20, py) * smoothstep(0.60, 0.20, py);
-          col += vec3(2.3, 0.78, 0.16) * bolt;
+          float sway = sin(qp.y * 10.5 - u_time * 4.8 + qp.x * 5.0) * 0.028;
+          float sx = (qp.x + 1.24 + sway) / 0.25;
+          float colIdx = floor(sx);
+          float lx = fract(sx) - 0.5;
+          float ribbon = exp(-lx * lx * 95.0);
+          float pulse = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(qp.y * 15.0 - u_time * 12.0 + colIdx * 1.4), 2.0);
+          float topFade = smoothstep(0.35, 0.10, qp.y);
+          col += vec3(2.15, 0.72, 0.14) * ribbon * pulse * topFade * 0.85;
         }
       }
-      if (qp.x > 0.18 && qp.x < 1.34 && qp.y > -0.58 && qp.y < 0.24) {
-        float lx = fract((qp.x - 0.18) / 0.24) - 0.5;
-        float py = fract(qp.y * 2.1 - u_time * 2.1);
-        float inMetal = smoothstep(0.04, -0.02, qp.y);
-        float bolt = exp(-lx * lx * 240.0) * smoothstep(0.0, 0.20, py) * smoothstep(0.60, 0.20, py) * inMetal;
-        float gy = qp.y - 0.09;
-        float deflect = exp(-gy * gy * 820.0) * (0.55 + 0.45 * sin(abs(qp.x - 0.74) * 26.0 - u_time * 13.0));
-        col += vec3(2.0, 0.68, 0.14) * bolt + vec3(0.45, 1.38, 1.98) * deflect;
+      if (qp.x > 0.20 && qp.x < 1.28 && qp.y > -0.58 && qp.y < 0.22) {
+        float swayR = sin(qp.y * 10.5 - u_time * 4.2 + qp.x * 5.0) * 0.022;
+        float sxR = (qp.x - 0.22 + swayR) / 0.25;
+        float lxR = fract(sxR) - 0.5;
+        float inMetal = smoothstep(0.025, -0.025, qp.y);
+        float ribbonR = exp(-lxR * lxR * 95.0) * inMetal;
+        float pulseR = 0.40 + 0.60 * pow(0.5 + 0.5 * sin(qp.y * 14.0 - u_time * 10.5 + floor(sxR) * 1.1), 2.0);
+        // Compressed thermal pile-up right under metal top boundary
+        float barrierGlow = exp(-pow(qp.y + 0.015, 2.0) * 420.0) * smoothstep(0.22, 0.40, qp.x) * smoothstep(1.26, 1.08, qp.x);
+        // Luminous cyan insulating vapor flow sweeping horizontally sideways out of 0.1mm cushion
+        float gy = qp.y - 0.092;
+        float sideStream = exp(-gy * gy * 680.0) * (0.48 + 0.52 * sin(abs(qp.x - 0.74) * 28.0 - u_time * 15.0));
+        float sideEdge = smoothstep(0.18, 0.34, qp.x) * smoothstep(1.30, 1.12, qp.x);
+        col += vec3(2.05, 0.64, 0.12) * (ribbonR * pulseR * 0.78 + barrierGlow * 0.65)
+            + vec3(0.45, 1.42, 2.05) * sideStream * sideEdge * 1.12;
       }
     }
   }
 
-  vec4 vap = (skySkip && u_shot != 0 && u_shot != 5 && u_shot != 7) ? vec4(0.0) : marchVapor(u_ro, rd, hitT);
+  vec4 vap = (skySkip && u_shot != 0 && u_shot != 5 && u_shot != 6 && u_shot != 7) ? vec4(0.0) : marchVapor(u_ro, rd, hitT);
   col = col * (1.0 - vap.a) + vap.rgb;
 
   // ACES Filmic Tone Mapping
@@ -777,10 +880,10 @@ function buildScenePrimitives(st, t, dir) {
     const rY = rRad * rSy * 0.78;
     pushDrop(st, dc++, 0.74, hoverGap + rY * 0.56, -0.34, rRad, 0.04, 0.56, 2.1, 2.0, 0.038);
     cx = 0.74; cz = -0.34;
-  } else if (dir.shot === 0 || dir.shot === 7) {
+  } else if (dir.shot === 0 || dir.shot === 5 || dir.shot === 6 || dir.shot === 7) {
     const fall = dir.dropH;
-    const isPreImpact = (dir.shot === 0 && fall > 0.04) || (dir.shot === 7 && fall > 0.04);
-    const tImpactL = (dir.shot === 7) ? 2.0 : clamp(dir.shotTime - 0.22, 0.0, 6.0);
+    const isPreImpact = (dir.shot === 0 || dir.shot === 7) && fall > 0.04;
+    const tImpactL = (dir.shot === 0) ? clamp(dir.shotTime - 0.22, 0.0, 6.0) : 2.0;
     if (isPreImpact) {
       pushDrop(st, dc++, -0.62, 0.24 + fall, 0.04, 0.25, -0.18, 0.96, 0.0, 3.0, 0.04);
     } else {
@@ -807,10 +910,13 @@ function buildScenePrimitives(st, t, dir) {
     const hY = hRad * Math.max(0.54, 1.0 - squashRaw * 0.28) * 0.78;
     const gapOsc = 0.028 * Math.sin(tDrift * 4.8) * (1.0 - loopBlend);
     const gap = 0.11 + gapOsc + fall;
-    cx = 0.64 + Math.sin(tDrift * 1.15) * 0.10 * (1.0 - loopBlend);
-    cz = 0.04 + Math.cos(tDrift * 0.90) * 0.08 * (1.0 - loopBlend);
+    const skateBoost = (dir.shot === 6) ? Math.sin(clamp(dir.shotTime / Math.max(0.01, dir.shotDur), 0.0, 1.0) * Math.PI) : 0.0;
+    const ampX = 0.10 + 0.14 * skateBoost;
+    const ampZ = 0.08 + 0.10 * skateBoost;
+    cx = 0.64 + Math.sin(tDrift * 1.15) * ampX * (1.0 - loopBlend);
+    cz = 0.04 + Math.cos(tDrift * 0.90) * ampZ * (1.0 - loopBlend);
     pushDrop(st, dc++, cx, gap + hY * 0.56, cz, hRad, squashRaw, 0.56, 1.4, 2.0, 0.052);
-  } else if (dir.shot === 1 || dir.shot === 6) {
+  } else if (dir.shot === 1) {
     const hSq = 0.09 * Math.sin(t * 6.8);
     const hRad = 0.42;
     const hY = hRad * Math.max(0.54, 1.0 - hSq * 0.28) * 0.78;
@@ -850,20 +956,6 @@ function buildScenePrimitives(st, t, dir) {
       pushDrop(st, dc++, Math.cos(a) * rr, gap + rY * 0.56, Math.sin(a) * rr * 0.76, rad, sq, 0.56, i * 1.9, 2.0, 0.052);
     }
     cx = 0.0; cz = 0.0;
-  } else if (dir.shot === 5) {
-    addBubbles(0.0, 0.0, 0.66, Math.max(0.0, dir.shotTime * 0.65));
-    for (let i = 0; i < 6; i++) {
-      const cyc = fract(t * (1.35 + i * 0.19) + i * 0.23);
-      const ang = i * 1.047 + Math.sin(t * 0.5 + i) * 0.28;
-      pushSphere(
-        st, sc++,
-        Math.cos(ang) * (0.18 + cyc * 0.58),
-        0.06 + cyc * (1.0 - cyc) * 1.38,
-        Math.sin(ang) * (0.18 + cyc * 0.50),
-        0.044 * (1.0 - cyc * 0.42),
-        4.0
-      );
-    }
   }
   return { dc, sc, px, py, pz, pr, cx, cz };
 }
@@ -977,14 +1069,14 @@ function evaluateDirector(t, dur, variant, timing = null) {
     let roBase, ta, fov;
     if (u <= 0.44) {
       const u2a = smooth01(u / 0.44);
-      roBase = lerp3([0.65, 1.05, 3.85], [0.12, 0.34, 3.28], u2a);
-      ta = lerp3([0.0, 0.48, 0.0], [0.0, 0.34, 0.0], u2a);
-      fov = lerp(1.42, 1.62, u2a);
+      roBase = lerp3([0.62, 0.96, 3.85], [0.14, 0.34, 3.38], u2a);
+      ta = lerp3([0.0, 0.50, 0.0], [0.0, 0.38, 0.0], u2a);
+      fov = lerp(1.38, 1.48, u2a);
     } else {
       const u2b = smooth01((u - 0.44) / 0.56);
-      roBase = lerp3([0.12, 0.34, 3.28], [-0.36, 0.28, 3.12], u2b);
-      ta = lerp3([0.0, 0.34, 0.0], [0.04, 0.30, 0.0], u2b);
-      fov = lerp(1.62, 1.72, u2b);
+      roBase = lerp3([0.14, 0.34, 3.38], [-0.36, 0.22, 3.16], u2b);
+      ta = lerp3([0.0, 0.38, 0.0], [0.04, 0.35, 0.0], u2b);
+      fov = lerp(1.48, 1.54, u2b);
     }
     const ro = add3(roBase, [breath[0] * 0.25, breath[1] * 0.12, 0]);
     return { shot: 2, shotTime: st, shotDur: sd, bounds, ro, ta, fov, roll: Math.sin(u * Math.PI) * 0.015, split: 0.0, heatGlow: 1.0, dropH: 0.0, loopEnd: 0.0 };
@@ -999,16 +1091,29 @@ function evaluateDirector(t, dur, variant, timing = null) {
     return { shot: 4, shotTime: st, shotDur: sd, bounds, ro: add3([Math.sin(ang) * rad, lerp(2.08, 1.24, u), Math.cos(ang) * rad], breath), ta: [0.0, 0.22, 0.0], fov: 1.48, roll: lerp(0.018, -0.018, u), split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
   }
   if (shot === 5) {
-    const ang = lerp(0.32, -0.32, u);
-    return { shot: 5, shotTime: st, shotDur: sd, bounds, ro: add3([Math.sin(ang) * 2.85, lerp(1.32, 0.86, u), Math.cos(ang) * 2.85], breath), ta: [0.0, 0.16, 0.0], fov: lerp(1.48, 1.62, u), roll: -0.015, split: 0.0, heatGlow: 0.0, dropH: 0.0, loopEnd: 0.0 };
+    return {
+      shot: 5, shotTime: st, shotDur: sd, bounds,
+      ro: add3(lerp3([-1.32, 1.08, 2.28], [-0.95, 0.94, 2.22], u), breath),
+      ta: lerp3([-0.62, 0.16, 0.04], [-0.56, 0.18, 0.04], u),
+      fov: lerp(1.48, 1.56, u), roll: -0.012, split: 1.0, heatGlow: 0.9, dropH: 0.0, loopEnd: 0.0
+    };
   }
   if (shot === 6) {
-    const sx = Math.sin(t * 1.25) * 0.45;
-    const sz = Math.cos(t * 0.85) * 0.30;
-    return { shot: 6, shotTime: st, shotDur: sd, bounds, ro: add3([sx + lerp(1.25, -0.95, u), lerp(1.18, 0.72, u), sz + lerp(2.65, 2.25, u)], breath), ta: [sx * 0.65, 0.26, sz * 0.65], fov: 1.56, roll: 0.015, split: 0.0, heatGlow: 0.95, dropH: 0.0, loopEnd: 0.0 };
+    return {
+      shot: 6, shotTime: st, shotDur: sd, bounds,
+      ro: add3(lerp3([-0.95, 0.94, 2.22], [1.12, 0.92, 2.24], u), breath),
+      ta: lerp3([-0.56, 0.18, 0.04], [0.64, 0.22, 0.04], u),
+      fov: lerp(1.56, 1.54, u), roll: lerp(-0.012, 0.014, u), split: 1.0, heatGlow: 0.9, dropH: 0.0, loopEnd: 0.0
+    };
   }
   const endLoop = smooth01((st - (sd - 0.45)) / 0.45);
-  return { shot: 7, shotTime: st, shotDur: sd, bounds, ro: lerp3([0.55, 2.05, 4.35], f0Ro, u), ta: lerp3([0.0, 0.14, 0.0], f0Ta, u), fov: lerp(1.36, 1.42, u), roll: lerp(-0.015, 0.01, u), split: 1.0, heatGlow: 0.9, dropH: endLoop * 0.42, loopEnd: endLoop };
+  const bScale7 = 1.0 - smooth01((u - 0.65) / 0.35);
+  return {
+    shot: 7, shotTime: st, shotDur: sd, bounds,
+    ro: add3(lerp3([1.12, 0.92, 2.24], f0Ro, u), [breath[0] * bScale7, breath[1] * bScale7, breath[2] * bScale7]),
+    ta: lerp3([0.64, 0.22, 0.04], f0Ta, u),
+    fov: lerp(1.54, 1.42, u), roll: lerp(0.014, 0.01, u), split: 1.0, heatGlow: 0.9, dropH: endLoop * 0.42, loopEnd: endLoop
+  };
 }
 
 export function render3D(gl, t, dur, state) {
@@ -1295,9 +1400,9 @@ export function drawOverlay(ctx, t, dur, state) {
       drawTopHeadline(ctx, "ترتدّ وتطفو كلؤلؤة!", "#67E8F9", 285, safeFade(0.18, sd - 0.22));
     } else if (dir.shot === 2) {
       const splitT = sd * 0.38;
-      drawTopHeadline(ctx, "لا تلمس سطح المعدن!", "#67E8F9", 215, safeFade(0.15, splitT, 0.20));
-      drawTopHeadline(ctx, "تحت القطرة مباشرةً", "#67E8F9", 215, safeFade(splitT, sd - 0.22, 0.22));
-      drawProjectedGapCaliper(ctx, t, dir, "نحو عشر ملم", "وسادة بخار", "#67E8F9", safeFade(splitT + 0.10, sd - 0.22));
+      drawTopHeadline(ctx, "لا تلمس سطح المعدن!", "#67E8F9", 215, safeFade(0.06, splitT, 0.14));
+      drawTopHeadline(ctx, "تحت القطرة مباشرةً", "#67E8F9", 215, safeFade(splitT, sd - 0.18, 0.16));
+      drawProjectedGapCaliper(ctx, t, dir, "نحو عشر ملم", "وسادة بخار", "#67E8F9", safeFade(splitT + 0.08, sd - 0.18, 0.16));
     } else if (dir.shot === 3) {
       drawTopHeadline(ctx, "توصيل البخار أبطأ بأكثر من عشرين ضعفاً", "#FFAD5A", 272, safeFade(0.20, sd - 0.22));
       drawHairlineLabel(ctx, "تلامس مباشر", "توصيل سريع", 315, 505, false, "#FFAD5A", safeFade(0.50, sd - 0.22));
@@ -1313,9 +1418,9 @@ export function drawOverlay(ctx, t, dur, state) {
         safeFade(sd * 0.35, sd - 0.22)
       );
     } else if (dir.shot === 5) {
-      drawHairlineLabel(ctx, "نحو 120°", "تغلي وتلتصق", 605, 580, true, "#60A5FA", safeFade(0.18, sd - 0.18));
+      drawHairlineLabel(ctx, "نحو 120°", "تغلي وتلتصق", 450, 560, false, "#60A5FA", safeFade(0.06, sd - 0.14, 0.14));
     } else if (dir.shot === 6) {
-      drawHairlineLabel(ctx, "فوق 200°", "تنزلق بسلاسة", 605, 580, true, "#4ADE80", safeFade(0.18, sd - 0.18));
+      drawHairlineLabel(ctx, "فوق 200°", "تنزلق بسلاسة", 630, 560, true, "#4ADE80", safeFade(0.06, sd - 0.14, 0.14));
     } else if (dir.shot === 7) {
       drawTopHeadline(ctx, "للستانلس غير المطلي فقط", "#FFD166", 285, safeFade(0.18, sd - 0.65));
       const loopHeadA = smooth01((st - (sd - 0.45)) / 0.35);

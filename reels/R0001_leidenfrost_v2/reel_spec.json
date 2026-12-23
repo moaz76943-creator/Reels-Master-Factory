@@ -136,17 +136,17 @@
     }
   ],
   "sfx_events": [
-    { "t": 0.35, "kind": "soft_pop", "gain_db": -14 },
-    { "t": 0.55, "kind": "steam_hiss", "gain_db": -19 },
+    { "t": 0.34, "kind": "water_plink", "gain_db": -13 },
+    { "t": 0.48, "kind": "pan_sizzle", "gain_db": -18 },
     { "t": 3.40, "kind": "air_whoosh", "gain_db": -14 },
     { "t": 7.40, "kind": "air_whoosh", "gain_db": -13 },
-    { "t": 9.40, "kind": "steam_hiss", "gain_db": -18 },
+    { "t": 9.60, "kind": "steam_hiss", "gain_db": -18 },
     { "t": 14.50, "kind": "tick_click", "gain_db": -17 },
     { "t": 16.20, "kind": "lock_snap", "gain_db": -15 },
     { "t": 20.50, "kind": "steam_hiss", "gain_db": -18 },
-    { "t": 26.80, "kind": "soft_pop", "gain_db": -15 },
+    { "t": 26.80, "kind": "pan_sizzle", "gain_db": -17 },
     { "t": 28.93, "kind": "air_whoosh", "gain_db": -14 },
-    { "t": 31.39, "kind": "lock_snap", "gain_db": -17 },
-    { "t": 34.20, "kind": "air_whoosh", "gain_db": -15 }
+    { "t": 31.39, "kind": "lock_snap", "gain_db": -16 },
+    { "t": 34.10, "kind": "air_whoosh", "gain_db": -16 }
   ]
 }
