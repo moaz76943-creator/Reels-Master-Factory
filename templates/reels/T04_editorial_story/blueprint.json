@@ -1,0 +1,11 @@
+{
+  "template_id": "T04_editorial_story",
+  "shots": [
+    { "headline": "كيف ما يطيح؟", "badge": "بلا نقطة إسمنت", "accent": "#f97316", "dark": false },
+    { "headline": "العارضة المستقيمة تنكسر", "badge": "خطر بالمنتصف", "accent": "#ef4444", "dark": true },
+    { "headline": "رتّبها بشكل قوس!", "badge": "حيلة قديمة ذكية", "accent": "#06b6d4", "dark": true },
+    { "headline": "حجر الوسط يضغطهم", "badge": "حجر المفتاح", "accent": "#fbbf24", "dark": false },
+    { "headline": "الوزن يروح للأجناب", "badge": "قوة الضغط", "accent": "#10b981", "dark": false },
+    { "headline": "أقوى كلما ثقل!", "badge": "توازن عبقري", "accent": "#ff6b2b", "dark": false }
+  ]
+}

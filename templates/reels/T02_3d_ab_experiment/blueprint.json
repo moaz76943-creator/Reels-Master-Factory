@@ -1,0 +1,12 @@
+{
+  "template_id": "T02_3d_ab_experiment",
+  "theme": "clean_lab",
+  "shots": [
+    { "headline": "ليش الأكل يلزق؟", "badge": "تجربة بمقلاتين", "accent": "#f97316", "bg": ["#1d4f78", "#2f7ab5", "#153a59"], "dark": true },
+    { "headline": "الأبرد تحرقه فوراً!", "badge": "غليان وتبخر", "accent": "#38bdf8", "bg": ["#0f2d5e", "#1e50a2", "#0a1f42"], "dark": true },
+    { "headline": "الأسخن ترفعه بلؤلؤة", "badge": "طفو حقيقي", "accent": "#f59e0b", "bg": ["#7c2d12", "#c2410c", "#431407"], "dark": true },
+    { "headline": "وسادة بخار مخفية", "badge": "سرّ القطرة", "accent": "#22d3ee", "bg": ["#0d4e5c", "#0e7490", "#083344"], "dark": true },
+    { "headline": "البخار يعزل الحرارة", "badge": "مقارنة مباشرة", "accent": "#fbbf24", "bg": ["#713f12", "#a16207", "#422006"], "dark": true },
+    { "headline": "جرّب اختبار القطرة", "badge": "قبل الطبخ", "accent": "#34d399", "bg": ["#065f46", "#047857", "#022c22"], "dark": true }
+  ]
+}

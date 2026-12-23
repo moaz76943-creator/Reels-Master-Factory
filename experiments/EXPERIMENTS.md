@@ -114,6 +114,24 @@
   - أقوى 3 أنماط مرشحة متنوعة لـ `R0002` (تنوع `0.80`، تختلف جذرياً عن `R0001`): `mechanical_cutaway x microscopic_plunge` (`8.55 min`, `Pareto`), `hybrid_visual_storytelling x microscopic_plunge` (`7.45 min`, `Pareto`), `optical_illusions x before_after_cutaway` (`6.34 min`, `Pareto`).
 - **القرار:** **ADOPTED** كمسار تخطيط وفلترة قياسي لكل حساب `MUSE` قبل الإنتاج (لا يلغي الفحص البصري ولا سماع المالك ولا بوابات الحقوق).
 
+## EXP-011 — رفض `R0001 v3` بصراحة + محاكي المشاهد القاسي + `Three.js 0.188` + `editorial_studio` + 4 قوالب جاهزة (2026-12-23)
+- **الحكم الصريح من المالك (سليم):** رُفض `R0001 v3 cinema` إبداعياً وسردياً («كلام ممل جداً لا يفهمه المشاهد العادي، والنتيجة البصرية ضعيفة، والتقييم الذاتي سابقاً متساهل»). خُفّضت درجته بصدق في `registry/recipe_ledger.jsonl` من `89.5` إلى **`42.0`**.
+- **سبب فشل التقييم السابق:** كان `qa_gate` (`6/6`) و`creative_critic` يختبران السلامة التقنية فقط دون فحص الملل الأكاديمي أو متلازمة الفراغ الأسود والمجسم البدائي.
+- **الإصلاح الجذري (`src/quality/viewer_simulator.py`):** محاكي قاسٍ بـ `4` شخصيات (المشاهد المتعجل، المشاهد العربي العادي، المشاهد بلا صوت، المخرج القاسي) + فحص إدراكي للصور والفيديو (`dead_void_ratio`, `detail_density`, `mean_saturation`, `dynamic_range`, `cross_shot_sim`, `spatial_layout_variety`) + أداة سابعة في `MCP` (`simulate_viewer_review`).
+  - النتيجة الحقيقية على `R0001 v3` القديم: **`REJECT_BORING_OR_UGLY` (`13.4/100`)** — النص **`25.0/100`** (`CRITICAL`)، الصورة **`21.2/100`** (`EMPTY_VOID_SYNDROME 40.3%`, `LOW_GEOMETRY_BLOB_ART 8.2%`, `MUDDY_LOW_VIBRANCY 0.312`, `REPETITIVE_VISUAL_WORLD 54.5%`).
+- **الترقية الجذرية للمحركات (مجانية 100% ومحمولة أوفلاين):**
+  - **`threejs_studio` (`assets/vendor/three/` — `Three.js 0.188.0 MIT`, `2.1 MB` بلا CDN ولا `node_modules`):** مجسمات PBR حقيقية مع `RoomEnvironment` وخلفيات استوديو ملوّنة غنية. السرعة المقاسة بعاملين (`scale=0.667`, `720×1280`): **`1.52 fps`** (`120` إطاراً في `78.8s` ≈ `10.5 min` لريل `32s`، `font_loaded=true`).
+  - **`editorial_studio` (`src/visual/engines/editorial_studio.py`):** محرك قصص بصرية ملونة متعدد الطبقات (`Kurzgesagt/Vox`) بدقة `1080×1920` أصلية. السرعة المقاسة بعاملين: **`15.94 fps`** (`180` إطاراً في `11.29s` ≈ **`1.1 min`** لريل `32s`، `font_loaded=true`).
+  - **`Blender 4.0.2` اختبار سريع:** `EEVEE 540×960` = `10.56s/إطار`، `Workbench 1080×1920` = `3.82s/إطار` (يبقى ثانوياً على CPU).
+  - إصلاح خلل `ValueError: flush of closed file` عند إغلاق أنبوب FFmpeg في المحركين الجديدين.
+- **الأربعة قوالب الجاهزة (`templates/reels/T01..T04` + `scripts/init_reel_from_template.py` + `PLAIN_ARABIC_SCRIPT_BLUEPRINT.md`):**
+  - **`T01_3d_cutaway_machine` (طنجرة الضغط، `threejs_studio`):** **`98.4/100`** (`void=0.017`, `detail=0.125`, `high_sim=0.067`).
+  - **`T02_3d_ab_experiment` (تجربة مقلاتين، `threejs_studio`):** **`98.3/100`** (`void=0.026`, `detail=0.210`, `high_sim=0.133`).
+  - **`T03_3d_micro_plunge` (ورقة اللوتس، `threejs_studio`):** **`75.1/100`** (`void=0.031`, `detail=0.136`, `sat=0.453`؛ تنبيه تشابه الأرضية الخضراء فقط).
+  - **`T04_editorial_story` (القوس الحجري، `editorial_studio`):** **`100.0/100`** (`void=0.014`, `detail=0.113`, `sat=0.490`, `median_sim=0.206`، مع إصلاح مقاس نص «حجر المفتاح»).
+  - **ملاحظة صدق:** درجات المحاكي تراقب جودة الصنعة ومنع الملل فقط؛ `real_audience` يبقى **`UNKNOWN`** حتى تتوفر بيانات نشر حقيقية.
+  - **معايرة الأرشيف بعد مواءمة السجل (`n=12`، `T02` إخفاء المقياس باللقطة 4):** `1,000,000` وصفة في **`0.405s`** (`2.47M/s`) من **`331,776,000`** تركيبة، `LOO-MAE=7.198`، **`LOO-Spearman=0.797`**، `beta=1.35`، `craft_ucb` مقيّد بـ `[0,100]`، `Head B` مقفل على **`COLD_START_UNVERIFIED` (`0/10`)**.
+
 ## مؤجل صراحة (لا يُفتح بلا قرار)
 Pedalboard، DeepFilterNet، pyvips، resvg، Glaxnimate — واحدة تلو الأخرى عند حاجة سجل أخطاء. نماذج ثقيلة محلية مؤجلة لقيود CPU/RAM. أي أداة جدولة لا تؤخر تجربة المحتوى.
 

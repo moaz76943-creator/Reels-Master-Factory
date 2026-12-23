@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-23T02:47:07.719660+00:00",
+  "generated_at": "2026-12-23T03:33:30.141386+00:00",
   "config": {
     "n_samples": 1000000,
     "mode": "publish",
@@ -11,25 +11,25 @@
   },
   "filtering": {
     "sampled": 1000000,
-    "feasible": 124754,
-    "feasible_rate_pct": 12.48,
+    "feasible": 127781,
+    "feasible_rate_pct": 12.78,
     "rejected": {
-      "engine_style_incompatible": 250259,
-      "over_cpu_budget": 337128,
-      "non_commercial_voice": 163109,
-      "craft_slop_rejected": 124750,
+      "engine_style_incompatible": 261873,
+      "over_cpu_budget": 307737,
+      "non_commercial_voice": 174215,
+      "craft_slop_rejected": 128394,
       "red_line_violations": 0
     }
   },
   "bayesian_heads": {
     "head_a_craft": {
       "status": "CALIBRATED_CRAFT",
-      "n_obs": 8,
-      "sigma_noise": 2.3548,
-      "exploration_beta": 1.65,
-      "loo_cv_mae": 3.6141,
-      "loo_cv_rmse": 5.1813,
-      "loo_cv_spearman_rho": 0.9762
+      "n_obs": 12,
+      "sigma_noise": 3.3471,
+      "exploration_beta": 1.35,
+      "loo_cv_mae": 7.1981,
+      "loo_cv_rmse": 8.7307,
+      "loo_cv_spearman_rho": 0.7965
     },
     "head_b_audience": {
       "status": "COLD_START_UNVERIFIED",
@@ -46,95 +46,42 @@
     "niches_filled": 96,
     "max_niches": 96,
     "coverage_pct": 100.0,
-    "pareto_count": 8
+    "pareto_count": 3
   },
   "warnings": [
     "AUDIENCE_COLD_START_UNVERIFIED: only 0/10 real published rows exist. Head B is strictly disabled — craft_ucb measures engineering/directorial heuristics ONLY, NEVER predicted views or virality.",
-    "CRAFT_SPARSE_DATA: Head A fitted on 8 measured runs; exploration beta automatically widened to 1.65."
+    "CRAFT_SPARSE_DATA: Head A fitted on 12 measured runs; exploration beta automatically widened to 1.35."
   ],
   "top_exploit_champions": [
     {
-      "niche": "mechanical_cutaway x microscopic_plunge",
-      "primary_style": "mechanical_cutaway",
-      "hook_type": "microscopic_plunge",
+      "niche": "optical_illusions x counterintuitive_test",
+      "primary_style": "optical_illusions",
+      "hook_type": "counterintuitive_test",
       "recipe": {
-        "primary_style": "mechanical_cutaway",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
+        "primary_style": "optical_illusions",
+        "visual_engine": "editorial_studio",
+        "hook_type": "counterintuitive_test",
         "camera_language": "split_world_slider",
         "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
+        "lighting_mood": "clean_physical_studio",
         "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 8.55,
-      "cpu_efficiency": 0.5391,
-      "novelty_score": 0.8,
-      "craft_mu": 92.076,
-      "craft_sigma": 4.098,
-      "craft_ucb": 98.838,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.994,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~8.6 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "hybrid_visual_storytelling x microscopic_plunge",
-      "primary_style": "hybrid_visual_storytelling",
-      "hook_type": "microscopic_plunge",
-      "recipe": {
-        "primary_style": "hybrid_visual_storytelling",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "grazing_backlight_macro",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
+        "sfx_profile": "minimal_impact_cues",
         "voice_backend": "human_wav",
         "caption_mode": "pillow_karaoke_single_focus",
         "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 7.45,
-      "cpu_efficiency": 0.5732,
-      "novelty_score": 0.8,
-      "craft_mu": 91.015,
-      "craft_sigma": 4.533,
-      "craft_ucb": 98.494,
+      "est_cpu_render_min": 0.97,
+      "cpu_efficiency": 0.9116,
+      "novelty_score": 1.0,
+      "craft_mu": 82.832,
+      "craft_sigma": 6.068,
+      "craft_ucb": 91.023,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 108.787,
+      "acquisition_score": 104.669,
       "is_pareto": true,
       "multi_fidelity_plan": [
         {
@@ -149,7 +96,7 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.5 min CPU",
+          "est_time": "~1.0 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -160,88 +107,35 @@
       ]
     },
     {
-      "niche": "slow_motion x 3d_tracking_chase",
-      "primary_style": "slow_motion",
-      "hook_type": "3d_tracking_chase",
+      "niche": "physics_experiments x before_after_cutaway",
+      "primary_style": "physics_experiments",
+      "hook_type": "before_after_cutaway",
       "recipe": {
-        "primary_style": "slow_motion",
-        "visual_engine": "webgl_3d",
-        "hook_type": "3d_tracking_chase",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "grazing_backlight_macro",
+        "primary_style": "physics_experiments",
+        "visual_engine": "editorial_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
         "overlay_density": "minimal_hairline",
         "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 7.81,
-      "cpu_efficiency": 0.5613,
-      "novelty_score": 0.8,
-      "craft_mu": 91.25,
-      "craft_sigma": 4.22,
-      "craft_ucb": 98.214,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.459,
-      "is_pareto": false,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.8 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "hybrid_visual_storytelling x counterintuitive_test",
-      "primary_style": "hybrid_visual_storytelling",
-      "hook_type": "counterintuitive_test",
-      "recipe": {
-        "primary_style": "hybrid_visual_storytelling",
-        "visual_engine": "webgl_3d",
-        "hook_type": "counterintuitive_test",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
+        "voice_backend": "audar_gguf_local",
         "caption_mode": "pillow_karaoke_single_focus",
         "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "question_callback_loop"
       },
-      "est_cpu_render_min": 7.45,
-      "cpu_efficiency": 0.5732,
-      "novelty_score": 0.8,
-      "craft_mu": 90.868,
-      "craft_sigma": 4.403,
-      "craft_ucb": 98.133,
+      "est_cpu_render_min": 2.47,
+      "cpu_efficiency": 0.8018,
+      "novelty_score": 1.0,
+      "craft_mu": 82.799,
+      "craft_sigma": 6.237,
+      "craft_ucb": 91.22,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 108.426,
-      "is_pareto": false,
+      "acquisition_score": 104.427,
+      "is_pareto": true,
       "multi_fidelity_plan": [
         {
           "tier": "Tier 1 (Spec/Rights/Style)",
@@ -255,7 +149,7 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.5 min CPU",
+          "est_time": "~2.5 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -266,34 +160,34 @@
       ]
     },
     {
-      "niche": "mechanical_cutaway x 3d_tracking_chase",
-      "primary_style": "mechanical_cutaway",
-      "hook_type": "3d_tracking_chase",
+      "niche": "visual_storytelling x before_after_cutaway",
+      "primary_style": "visual_storytelling",
+      "hook_type": "before_after_cutaway",
       "recipe": {
-        "primary_style": "mechanical_cutaway",
-        "visual_engine": "webgl_3d",
-        "hook_type": "3d_tracking_chase",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
+        "primary_style": "visual_storytelling",
+        "visual_engine": "editorial_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "single_callout_focal",
+        "sfx_profile": "micro_ambience_clean",
         "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
+        "caption_mode": "pillow_karaoke_2_3w",
         "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
+        "loop_strategy": "question_callback_loop"
       },
-      "est_cpu_render_min": 8.55,
-      "cpu_efficiency": 0.5391,
-      "novelty_score": 0.8,
-      "craft_mu": 91.116,
-      "craft_sigma": 4.301,
-      "craft_ucb": 98.213,
+      "est_cpu_render_min": 1.12,
+      "cpu_efficiency": 0.899,
+      "novelty_score": 1.0,
+      "craft_mu": 82.275,
+      "craft_sigma": 6.226,
+      "craft_ucb": 90.68,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 108.369,
+      "acquisition_score": 104.276,
       "is_pareto": false,
       "multi_fidelity_plan": [
         {
@@ -308,7 +202,60 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~8.6 min CPU",
+          "est_time": "~1.1 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "visual_storytelling x counterintuitive_test",
+      "primary_style": "visual_storytelling",
+      "hook_type": "counterintuitive_test",
+      "recipe": {
+        "primary_style": "visual_storytelling",
+        "visual_engine": "editorial_studio",
+        "hook_type": "counterintuitive_test",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "minimal_hairline",
+        "sfx_profile": "minimal_impact_cues",
+        "voice_backend": "audar_gguf_local",
+        "caption_mode": "pillow_clean_phrase",
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "seamless_crane_return"
+      },
+      "est_cpu_render_min": 2.52,
+      "cpu_efficiency": 0.7985,
+      "novelty_score": 1.0,
+      "craft_mu": 83.437,
+      "craft_sigma": 5.36,
+      "craft_ucb": 90.673,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 103.867,
+      "is_pareto": false,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~2.5 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -324,82 +271,29 @@
       "hook_type": "before_after_cutaway",
       "recipe": {
         "primary_style": "slow_motion",
-        "visual_engine": "webgl_3d",
+        "visual_engine": "threejs_studio",
         "hook_type": "before_after_cutaway",
-        "camera_language": "split_world_slider",
+        "camera_language": "orbital_arc_3quarter",
         "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "grazing_backlight_macro",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "question_callback_loop"
-      },
-      "est_cpu_render_min": 7.81,
-      "cpu_efficiency": 0.5613,
-      "novelty_score": 0.8,
-      "craft_mu": 90.278,
-      "craft_sigma": 4.748,
-      "craft_ucb": 98.112,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.358,
-      "is_pareto": false,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.8 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "optical_illusions x before_after_cutaway",
-      "primary_style": "optical_illusions",
-      "hook_type": "before_after_cutaway",
-      "recipe": {
-        "primary_style": "optical_illusions",
-        "visual_engine": "webgl_3d",
-        "hook_type": "before_after_cutaway",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
         "lighting_mood": "clean_physical_studio",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
+        "overlay_density": "minimal_hairline",
+        "sfx_profile": "minimal_impact_cues",
         "voice_backend": "human_wav",
         "caption_mode": "pillow_karaoke_single_focus",
         "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 6.34,
-      "cpu_efficiency": 0.6118,
-      "novelty_score": 0.8,
-      "craft_mu": 90.287,
-      "craft_sigma": 4.588,
-      "craft_ucb": 97.857,
+      "est_cpu_render_min": 10.35,
+      "cpu_efficiency": 0.4913,
+      "novelty_score": 1.0,
+      "craft_mu": 83.921,
+      "craft_sigma": 5.666,
+      "craft_ucb": 91.571,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 108.305,
+      "acquisition_score": 103.536,
       "is_pareto": true,
       "multi_fidelity_plan": [
         {
@@ -414,7 +308,7 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~6.3 min CPU",
+          "est_time": "~10.3 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -425,241 +319,35 @@
       ]
     },
     {
-      "niche": "photorealistic_object_rendering x microscopic_plunge",
-      "primary_style": "photorealistic_object_rendering",
-      "hook_type": "microscopic_plunge",
-      "recipe": {
-        "primary_style": "photorealistic_object_rendering",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "deep_35_40s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 11.51,
-      "cpu_efficiency": 0.4649,
-      "novelty_score": 0.8,
-      "craft_mu": 91.696,
-      "craft_sigma": 4.082,
-      "craft_ucb": 98.432,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.291,
-      "is_pareto": false,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~11.5 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "miniature_worlds x microscopic_plunge",
-      "primary_style": "miniature_worlds",
-      "hook_type": "microscopic_plunge",
-      "recipe": {
-        "primary_style": "miniature_worlds",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "grazing_backlight_macro",
-        "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 9.28,
-      "cpu_efficiency": 0.5186,
-      "novelty_score": 0.8,
-      "craft_mu": 91.294,
-      "craft_sigma": 4.144,
-      "craft_ucb": 98.131,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.205,
-      "is_pareto": false,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~9.3 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "optical_illusions x counterintuitive_test",
-      "primary_style": "optical_illusions",
+      "niche": "procedural_animation x counterintuitive_test",
+      "primary_style": "procedural_animation",
       "hook_type": "counterintuitive_test",
       "recipe": {
-        "primary_style": "optical_illusions",
-        "visual_engine": "webgl_3d",
-        "hook_type": "counterintuitive_test",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "seamless_crane_return"
-      },
-      "est_cpu_render_min": 6.34,
-      "cpu_efficiency": 0.6118,
-      "novelty_score": 0.8,
-      "craft_mu": 90.095,
-      "craft_sigma": 4.634,
-      "craft_ucb": 97.742,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.189,
-      "is_pareto": false,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~6.3 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    }
-  ],
-  "top_explore_probes": [
-    {
-      "niche": "optical_illusions x counterintuitive_test",
-      "primary_style": "optical_illusions",
-      "hook_type": "counterintuitive_test",
-      "recipe": {
-        "primary_style": "optical_illusions",
-        "visual_engine": "canvas2d",
-        "hook_type": "counterintuitive_test",
-        "camera_language": "locked_cross_section",
-        "pacing_profile": "fast_kinetic_2s",
-        "lighting_mood": "flat_ambient_unlit",
-        "overlay_density": "moderate_editorial",
-        "sfx_profile": "micro_ambience_clean",
-        "voice_backend": "silma_local",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "extended_40_45s",
-        "loop_strategy": "question_callback_loop"
-      },
-      "est_cpu_render_min": 5.47,
-      "cpu_efficiency": 0.6464,
-      "novelty_score": 0.8,
-      "craft_mu": 69.061,
-      "craft_sigma": 5.303,
-      "craft_ucb": 77.811,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "explore_score": 6.503,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~5.5 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "hybrid_visual_storytelling x counterintuitive_test",
-      "primary_style": "hybrid_visual_storytelling",
-      "hook_type": "counterintuitive_test",
-      "recipe": {
-        "primary_style": "hybrid_visual_storytelling",
-        "visual_engine": "canvas2d",
+        "primary_style": "procedural_animation",
+        "visual_engine": "editorial_studio",
         "hook_type": "counterintuitive_test",
         "camera_language": "locked_cross_section",
         "pacing_profile": "slowmo_ramp_hybrid",
         "lighting_mood": "clean_physical_studio",
-        "overlay_density": "moderate_editorial",
+        "overlay_density": "minimal_hairline",
         "sfx_profile": "micro_ambience_clean",
-        "voice_backend": "human_wav",
+        "voice_backend": "audar_gguf_local",
         "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "extended_40_45s",
-        "loop_strategy": "question_callback_loop"
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 2.42,
-      "cpu_efficiency": 0.8053,
-      "novelty_score": 0.8,
-      "craft_mu": 76.254,
-      "craft_sigma": 5.297,
-      "craft_ucb": 84.993,
+      "est_cpu_render_min": 2.44,
+      "cpu_efficiency": 0.8038,
+      "novelty_score": 1.0,
+      "craft_mu": 81.282,
+      "craft_sigma": 6.467,
+      "craft_ucb": 90.012,
       "audience_status": "COLD_START_UNVERIFIED",
-      "explore_score": 6.497,
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 103.227,
+      "is_pareto": false,
       "multi_fidelity_plan": [
         {
           "tier": "Tier 1 (Spec/Rights/Style)",
@@ -684,396 +372,35 @@
       ]
     },
     {
-      "niche": "visual_storytelling x counterintuitive_test",
-      "primary_style": "visual_storytelling",
-      "hook_type": "counterintuitive_test",
-      "recipe": {
-        "primary_style": "visual_storytelling",
-        "visual_engine": "canvas2d",
-        "hook_type": "counterintuitive_test",
-        "camera_language": "locked_cross_section",
-        "pacing_profile": "fast_kinetic_2s",
-        "lighting_mood": "dramatic_volumetric_key",
-        "overlay_density": "moderate_editorial",
-        "sfx_profile": "micro_ambience_clean",
-        "voice_backend": "silma_local",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "extended_40_45s",
-        "loop_strategy": "seamless_crane_return"
-      },
-      "est_cpu_render_min": 5.82,
-      "cpu_efficiency": 0.6322,
-      "novelty_score": 0.8,
-      "craft_mu": 71.901,
-      "craft_sigma": 5.281,
-      "craft_ucb": 80.614,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "explore_score": 6.481,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~5.8 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "procedural_animation x counterintuitive_test",
-      "primary_style": "procedural_animation",
-      "hook_type": "counterintuitive_test",
-      "recipe": {
-        "primary_style": "procedural_animation",
-        "visual_engine": "canvas2d",
-        "hook_type": "counterintuitive_test",
-        "camera_language": "locked_cross_section",
-        "pacing_profile": "fast_kinetic_2s",
-        "lighting_mood": "grazing_backlight_macro",
-        "overlay_density": "moderate_editorial",
-        "sfx_profile": "micro_ambience_clean",
-        "voice_backend": "audar_gguf_local",
-        "caption_mode": "pillow_clean_phrase",
-        "duration_bucket": "extended_40_45s",
-        "loop_strategy": "question_callback_loop"
-      },
-      "est_cpu_render_min": 3.63,
-      "cpu_efficiency": 0.7335,
-      "novelty_score": 0.8,
-      "craft_mu": 72.983,
-      "craft_sigma": 5.275,
-      "craft_ucb": 81.687,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "explore_score": 6.475,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~3.6 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
       "niche": "scientific_simulation x counterintuitive_test",
       "primary_style": "scientific_simulation",
       "hook_type": "counterintuitive_test",
       "recipe": {
         "primary_style": "scientific_simulation",
-        "visual_engine": "canvas2d",
+        "visual_engine": "editorial_studio",
         "hook_type": "counterintuitive_test",
-        "camera_language": "scale_plunge_macro",
-        "pacing_profile": "fast_kinetic_2s",
-        "lighting_mood": "dramatic_volumetric_key",
-        "overlay_density": "moderate_editorial",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "extended_40_45s",
-        "loop_strategy": "question_callback_loop"
-      },
-      "est_cpu_render_min": 2.3,
-      "cpu_efficiency": 0.8129,
-      "novelty_score": 0.8,
-      "craft_mu": 76.343,
-      "craft_sigma": 5.268,
-      "craft_ucb": 85.035,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "explore_score": 6.468,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~2.3 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    }
-  ],
-  "pareto_front": [
-    {
-      "niche": "mechanical_cutaway x microscopic_plunge",
-      "primary_style": "mechanical_cutaway",
-      "hook_type": "microscopic_plunge",
-      "recipe": {
-        "primary_style": "mechanical_cutaway",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "minimal_hairline",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 8.55,
-      "cpu_efficiency": 0.5391,
-      "novelty_score": 0.8,
-      "craft_mu": 92.076,
-      "craft_sigma": 4.098,
-      "craft_ucb": 98.838,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.994,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~8.6 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "hybrid_visual_storytelling x microscopic_plunge",
-      "primary_style": "hybrid_visual_storytelling",
-      "hook_type": "microscopic_plunge",
-      "recipe": {
-        "primary_style": "hybrid_visual_storytelling",
-        "visual_engine": "webgl_3d",
-        "hook_type": "microscopic_plunge",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "grazing_backlight_macro",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 7.45,
-      "cpu_efficiency": 0.5732,
-      "novelty_score": 0.8,
-      "craft_mu": 91.015,
-      "craft_sigma": 4.533,
-      "craft_ucb": 98.494,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.787,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.5 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "optical_illusions x before_after_cutaway",
-      "primary_style": "optical_illusions",
-      "hook_type": "before_after_cutaway",
-      "recipe": {
-        "primary_style": "optical_illusions",
-        "visual_engine": "webgl_3d",
-        "hook_type": "before_after_cutaway",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
+        "camera_language": "orbital_arc_3quarter",
+        "pacing_profile": "dynamic_3s_4s",
         "lighting_mood": "clean_physical_studio",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 6.34,
-      "cpu_efficiency": 0.6118,
-      "novelty_score": 0.8,
-      "craft_mu": 90.287,
-      "craft_sigma": 4.588,
-      "craft_ucb": 97.857,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 108.305,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~6.3 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "procedural_animation x before_after_cutaway",
-      "primary_style": "procedural_animation",
-      "hook_type": "before_after_cutaway",
-      "recipe": {
-        "primary_style": "procedural_animation",
-        "visual_engine": "webgl_3d",
-        "hook_type": "before_after_cutaway",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "grazing_backlight_macro",
         "overlay_density": "minimal_hairline",
         "sfx_profile": "physics_foley_dense",
         "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "short_26_30s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 5.91,
-      "cpu_efficiency": 0.6284,
-      "novelty_score": 0.8,
-      "craft_mu": 90.431,
-      "craft_sigma": 4.145,
-      "craft_ucb": 97.27,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 107.783,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~5.9 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "macro_microscopic_journey x visual_paradox_slomo",
-      "primary_style": "macro_microscopic_journey",
-      "hook_type": "visual_paradox_slomo",
-      "recipe": {
-        "primary_style": "macro_microscopic_journey",
-        "visual_engine": "webgl_3d",
-        "hook_type": "visual_paradox_slomo",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
         "caption_mode": "pillow_karaoke_single_focus",
         "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 7.81,
-      "cpu_efficiency": 0.5613,
-      "novelty_score": 0.55,
-      "craft_mu": 92.074,
-      "craft_sigma": 4.312,
-      "craft_ucb": 99.188,
+      "est_cpu_render_min": 1.07,
+      "cpu_efficiency": 0.9032,
+      "novelty_score": 1.0,
+      "craft_mu": 81.63,
+      "craft_sigma": 5.877,
+      "craft_ucb": 89.564,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 106.933,
-      "is_pareto": true,
+      "acquisition_score": 103.177,
+      "is_pareto": false,
       "multi_fidelity_plan": [
         {
           "tier": "Tier 1 (Spec/Rights/Style)",
@@ -1087,60 +414,7 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.8 min CPU",
-          "gate": "qa_gate 6/6 + creative_critic --timing"
-        },
-        {
-          "tier": "Tier 4 (Real Audience Ingest)",
-          "est_time": "48h/7d post-publish",
-          "gate": "record_experiment -> unlocks Head B at >=10 rows"
-        }
-      ]
-    },
-    {
-      "niche": "hybrid_visual_storytelling x visual_paradox_slomo",
-      "primary_style": "hybrid_visual_storytelling",
-      "hook_type": "visual_paradox_slomo",
-      "recipe": {
-        "primary_style": "hybrid_visual_storytelling",
-        "visual_engine": "webgl_3d",
-        "hook_type": "visual_paradox_slomo",
-        "camera_language": "split_world_slider",
-        "pacing_profile": "beat_locked_varied",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "single_callout_focal",
-        "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "sweet_spot_30_35s",
-        "loop_strategy": "match_cut_bridge"
-      },
-      "est_cpu_render_min": 7.45,
-      "cpu_efficiency": 0.5732,
-      "novelty_score": 0.55,
-      "craft_mu": 91.731,
-      "craft_sigma": 4.399,
-      "craft_ucb": 98.989,
-      "audience_status": "COLD_START_UNVERIFIED",
-      "audience_mu": null,
-      "audience_sigma": null,
-      "audience_ucb": null,
-      "acquisition_score": 106.782,
-      "is_pareto": true,
-      "multi_fidelity_plan": [
-        {
-          "tier": "Tier 1 (Spec/Rights/Style)",
-          "est_time": "~3s",
-          "gate": "script_validator + rights_gate + style_registry"
-        },
-        {
-          "tier": "Tier 2 (Stills-First)",
-          "est_time": "~8s",
-          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
-        },
-        {
-          "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~7.5 min CPU",
+          "est_time": "~1.1 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -1156,30 +430,30 @@
       "hook_type": "before_after_cutaway",
       "recipe": {
         "primary_style": "interactive_comparisons",
-        "visual_engine": "webgl_3d",
+        "visual_engine": "editorial_studio",
         "hook_type": "before_after_cutaway",
         "camera_language": "locked_cross_section",
         "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "single_callout_focal",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "minimal_hairline",
         "sfx_profile": "physics_foley_dense",
-        "voice_backend": "human_wav",
-        "caption_mode": "pillow_karaoke_2_3w",
-        "duration_bucket": "short_26_30s",
+        "voice_backend": "audar_gguf_local",
+        "caption_mode": "pillow_clean_phrase",
+        "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 5.79,
-      "cpu_efficiency": 0.6334,
-      "novelty_score": 0.8,
-      "craft_mu": 88.387,
-      "craft_sigma": 4.39,
-      "craft_ucb": 95.631,
+      "est_cpu_render_min": 2.42,
+      "cpu_efficiency": 0.8051,
+      "novelty_score": 1.0,
+      "craft_mu": 81.613,
+      "craft_sigma": 6.099,
+      "craft_ucb": 89.847,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 106.164,
-      "is_pareto": true,
+      "acquisition_score": 103.067,
+      "is_pareto": false,
       "multi_fidelity_plan": [
         {
           "tier": "Tier 1 (Spec/Rights/Style)",
@@ -1193,7 +467,7 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~5.8 min CPU",
+          "est_time": "~2.4 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {
@@ -1204,34 +478,389 @@
       ]
     },
     {
-      "niche": "advanced_motion_graphics x 3d_tracking_chase",
-      "primary_style": "advanced_motion_graphics",
-      "hook_type": "3d_tracking_chase",
+      "niche": "scientific_simulation x before_after_cutaway",
+      "primary_style": "scientific_simulation",
+      "hook_type": "before_after_cutaway",
       "recipe": {
-        "primary_style": "advanced_motion_graphics",
-        "visual_engine": "webgl_3d",
-        "hook_type": "3d_tracking_chase",
-        "camera_language": "split_world_slider",
+        "primary_style": "scientific_simulation",
+        "visual_engine": "editorial_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "orbital_arc_3quarter",
         "pacing_profile": "slowmo_ramp_hybrid",
-        "lighting_mood": "dual_temp_rim_amber_cyan",
-        "overlay_density": "single_callout_focal",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "moderate_editorial",
         "sfx_profile": "physics_foley_dense",
         "voice_backend": "human_wav",
         "caption_mode": "pillow_karaoke_single_focus",
-        "duration_bucket": "short_26_30s",
+        "duration_bucket": "sweet_spot_30_35s",
         "loop_strategy": "match_cut_bridge"
       },
-      "est_cpu_render_min": 5.47,
-      "cpu_efficiency": 0.6463,
-      "novelty_score": 0.65,
-      "craft_mu": 86.029,
-      "craft_sigma": 4.425,
-      "craft_ucb": 93.33,
+      "est_cpu_render_min": 1.07,
+      "cpu_efficiency": 0.9032,
+      "novelty_score": 1.0,
+      "craft_mu": 80.523,
+      "craft_sigma": 6.601,
+      "craft_ucb": 89.435,
       "audience_status": "COLD_START_UNVERIFIED",
       "audience_mu": null,
       "audience_sigma": null,
       "audience_ucb": null,
-      "acquisition_score": 102.415,
+      "acquisition_score": 103.048,
+      "is_pareto": false,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~1.1 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "optical_illusions x before_after_cutaway",
+      "primary_style": "optical_illusions",
+      "hook_type": "before_after_cutaway",
+      "recipe": {
+        "primary_style": "optical_illusions",
+        "visual_engine": "editorial_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "single_callout_focal",
+        "sfx_profile": "minimal_impact_cues",
+        "voice_backend": "audar_gguf_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "seamless_crane_return"
+      },
+      "est_cpu_render_min": 2.37,
+      "cpu_efficiency": 0.8084,
+      "novelty_score": 1.0,
+      "craft_mu": 81.259,
+      "craft_sigma": 6.191,
+      "craft_ucb": 89.617,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 102.851,
+      "is_pareto": false,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~2.4 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    }
+  ],
+  "top_explore_probes": [
+    {
+      "niche": "interactive_comparisons x 3d_tracking_chase",
+      "primary_style": "interactive_comparisons",
+      "hook_type": "3d_tracking_chase",
+      "recipe": {
+        "primary_style": "interactive_comparisons",
+        "visual_engine": "editorial_studio",
+        "hook_type": "3d_tracking_chase",
+        "camera_language": "orbital_arc_3quarter",
+        "pacing_profile": "fast_kinetic_2s",
+        "lighting_mood": "dramatic_volumetric_key",
+        "overlay_density": "moderate_editorial",
+        "sfx_profile": "micro_ambience_clean",
+        "voice_backend": "voxcpm2_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "extended_40_45s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 7.71,
+      "cpu_efficiency": 0.5647,
+      "novelty_score": 1.0,
+      "craft_mu": 62.82,
+      "craft_sigma": 7.56,
+      "craft_ucb": 73.026,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "explore_score": 9.06,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~7.7 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "scientific_simulation x microscopic_plunge",
+      "primary_style": "scientific_simulation",
+      "hook_type": "microscopic_plunge",
+      "recipe": {
+        "primary_style": "scientific_simulation",
+        "visual_engine": "editorial_studio",
+        "hook_type": "microscopic_plunge",
+        "camera_language": "low_chase_dolly",
+        "pacing_profile": "fast_kinetic_2s",
+        "lighting_mood": "flat_ambient_unlit",
+        "overlay_density": "moderate_editorial",
+        "sfx_profile": "micro_ambience_clean",
+        "voice_backend": "silma_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "extended_40_45s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 4.77,
+      "cpu_efficiency": 0.6768,
+      "novelty_score": 1.0,
+      "craft_mu": 57.455,
+      "craft_sigma": 7.471,
+      "craft_ucb": 67.541,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "explore_score": 8.971,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~4.8 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "interactive_comparisons x microscopic_plunge",
+      "primary_style": "interactive_comparisons",
+      "hook_type": "microscopic_plunge",
+      "recipe": {
+        "primary_style": "interactive_comparisons",
+        "visual_engine": "editorial_studio",
+        "hook_type": "microscopic_plunge",
+        "camera_language": "low_chase_dolly",
+        "pacing_profile": "fast_kinetic_2s",
+        "lighting_mood": "dual_temp_rim_amber_cyan",
+        "overlay_density": "moderate_editorial",
+        "sfx_profile": "micro_ambience_clean",
+        "voice_backend": "voxcpm2_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "extended_40_45s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 7.71,
+      "cpu_efficiency": 0.5647,
+      "novelty_score": 1.0,
+      "craft_mu": 60.365,
+      "craft_sigma": 7.451,
+      "craft_ucb": 70.424,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "explore_score": 8.951,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~7.7 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "optical_illusions x microscopic_plunge",
+      "primary_style": "optical_illusions",
+      "hook_type": "microscopic_plunge",
+      "recipe": {
+        "primary_style": "optical_illusions",
+        "visual_engine": "editorial_studio",
+        "hook_type": "microscopic_plunge",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "fast_kinetic_2s",
+        "lighting_mood": "flat_ambient_unlit",
+        "overlay_density": "moderate_editorial",
+        "sfx_profile": "micro_ambience_clean",
+        "voice_backend": "voxcpm2_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "extended_40_45s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 7.64,
+      "cpu_efficiency": 0.5669,
+      "novelty_score": 1.0,
+      "craft_mu": 62.51,
+      "craft_sigma": 7.428,
+      "craft_ucb": 72.538,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "explore_score": 8.928,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~7.6 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "procedural_animation x counterintuitive_test",
+      "primary_style": "procedural_animation",
+      "hook_type": "counterintuitive_test",
+      "recipe": {
+        "primary_style": "procedural_animation",
+        "visual_engine": "editorial_studio",
+        "hook_type": "counterintuitive_test",
+        "camera_language": "low_chase_dolly",
+        "pacing_profile": "fast_kinetic_2s",
+        "lighting_mood": "dramatic_volumetric_key",
+        "overlay_density": "single_callout_focal",
+        "sfx_profile": "micro_ambience_clean",
+        "voice_backend": "voxcpm2_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "extended_40_45s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 7.73,
+      "cpu_efficiency": 0.5639,
+      "novelty_score": 1.0,
+      "craft_mu": 63.205,
+      "craft_sigma": 7.426,
+      "craft_ucb": 73.23,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "explore_score": 8.926,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~7.7 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    }
+  ],
+  "pareto_front": [
+    {
+      "niche": "optical_illusions x counterintuitive_test",
+      "primary_style": "optical_illusions",
+      "hook_type": "counterintuitive_test",
+      "recipe": {
+        "primary_style": "optical_illusions",
+        "visual_engine": "editorial_studio",
+        "hook_type": "counterintuitive_test",
+        "camera_language": "split_world_slider",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "minimal_hairline",
+        "sfx_profile": "minimal_impact_cues",
+        "voice_backend": "human_wav",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "match_cut_bridge"
+      },
+      "est_cpu_render_min": 0.97,
+      "cpu_efficiency": 0.9116,
+      "novelty_score": 1.0,
+      "craft_mu": 82.832,
+      "craft_sigma": 6.068,
+      "craft_ucb": 91.023,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 104.669,
       "is_pareto": true,
       "multi_fidelity_plan": [
         {
@@ -1246,7 +875,113 @@
         },
         {
           "tier": "Tier 3 (Full 2-Worker Render)",
-          "est_time": "~5.5 min CPU",
+          "est_time": "~1.0 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "physics_experiments x before_after_cutaway",
+      "primary_style": "physics_experiments",
+      "hook_type": "before_after_cutaway",
+      "recipe": {
+        "primary_style": "physics_experiments",
+        "visual_engine": "editorial_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "locked_cross_section",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "minimal_hairline",
+        "sfx_profile": "physics_foley_dense",
+        "voice_backend": "audar_gguf_local",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "question_callback_loop"
+      },
+      "est_cpu_render_min": 2.47,
+      "cpu_efficiency": 0.8018,
+      "novelty_score": 1.0,
+      "craft_mu": 82.799,
+      "craft_sigma": 6.237,
+      "craft_ucb": 91.22,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 104.427,
+      "is_pareto": true,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~2.5 min CPU",
+          "gate": "qa_gate 6/6 + creative_critic --timing"
+        },
+        {
+          "tier": "Tier 4 (Real Audience Ingest)",
+          "est_time": "48h/7d post-publish",
+          "gate": "record_experiment -> unlocks Head B at >=10 rows"
+        }
+      ]
+    },
+    {
+      "niche": "slow_motion x before_after_cutaway",
+      "primary_style": "slow_motion",
+      "hook_type": "before_after_cutaway",
+      "recipe": {
+        "primary_style": "slow_motion",
+        "visual_engine": "threejs_studio",
+        "hook_type": "before_after_cutaway",
+        "camera_language": "orbital_arc_3quarter",
+        "pacing_profile": "slowmo_ramp_hybrid",
+        "lighting_mood": "clean_physical_studio",
+        "overlay_density": "minimal_hairline",
+        "sfx_profile": "minimal_impact_cues",
+        "voice_backend": "human_wav",
+        "caption_mode": "pillow_karaoke_single_focus",
+        "duration_bucket": "sweet_spot_30_35s",
+        "loop_strategy": "match_cut_bridge"
+      },
+      "est_cpu_render_min": 10.35,
+      "cpu_efficiency": 0.4913,
+      "novelty_score": 1.0,
+      "craft_mu": 83.921,
+      "craft_sigma": 5.666,
+      "craft_ucb": 91.571,
+      "audience_status": "COLD_START_UNVERIFIED",
+      "audience_mu": null,
+      "audience_sigma": null,
+      "audience_ucb": null,
+      "acquisition_score": 103.536,
+      "is_pareto": true,
+      "multi_fidelity_plan": [
+        {
+          "tier": "Tier 1 (Spec/Rights/Style)",
+          "est_time": "~3s",
+          "gate": "script_validator + rights_gate + style_registry"
+        },
+        {
+          "tier": "Tier 2 (Stills-First)",
+          "est_time": "~8s",
+          "gate": "Inspect 0s/1.8s/key/loop stills BEFORE full render"
+        },
+        {
+          "tier": "Tier 3 (Full 2-Worker Render)",
+          "est_time": "~10.3 min CPU",
           "gate": "qa_gate 6/6 + creative_critic --timing"
         },
         {

@@ -1,0 +1,102 @@
+{
+  "reel_id": "T04_stone_arch_demo",
+  "title": "لماذا يحمل القوس الحجري أطناناً بدون إسمنت؟",
+  "topic": "قصة بصرية ملونة لهندسة القوس الحجري",
+  "kind": "cultural",
+  "target_duration_s": 32.0,
+  "visual_engine": "editorial_studio",
+  "scene_module": "src/visual/templates/t04_editorial_story.js",
+  "blueprint_path": "blueprint.json",
+  "render_scale": 1.0,
+  "style_profile": {
+    "version": "v1",
+    "topic_family": "everyday_structural_engineering",
+    "primary_style": "visual_storytelling",
+    "secondary_styles": ["advanced_motion_graphics"],
+    "hook_type": "contradiction",
+    "opening_composition": "warm_desert_arch_heavy_load",
+    "palette_family": "cream_cobalt_teal_coral_emerald"
+  },
+  "hook_text": "كَيْفَ يَحْمِلُ هَذَا الْقَوْسُ أَطْنَانًا بِلَا إِسْمَنْتٍ؟",
+  "hook_complete_by_s": 1.0,
+  "benefit_promise_by_s": 3.0,
+  "closing_question": "أَيُّ هَنْدَسَةٍ أَبْسَطُ مِنْ هَذِهِ؟",
+  "sources": [
+    {
+      "title": "Heyman, J. (1995) — The Stone Skeleton: Structural Engineering of Masonry Architecture",
+      "citation": "Cambridge University Press — voussoir arches convert vertical loads into compressive thrust directed into abutments."
+    },
+    {
+      "title": "MIT OpenCourseWare — Arch Mechanics & Thrust Lines",
+      "citation": "Stone masonry resists compression strongly while pure bending tension cracks flat beams across the midspan."
+    }
+  ],
+  "hooks_compared": [
+    { "id": "A", "type": "contradiction", "text": "كيف ما يطيح هذا القوس وبلا نقطة إسمنت؟", "selected": true, "reason": "مفارقة واضحة للعين من الثانية الصفر." },
+    { "id": "B", "type": "before_after_cutaway", "text": "عارضة مستقيمة تنكسر، ونفس الحجارة بشكل قوس تعيش قروناً!", "selected": false, "reason": "أدمجت كلقطة ثانية/ثالثة!" },
+    { "id": "C", "type": "counterintuitive_test", "text": "اضغط عليه أكثر فيصير أقوى!", "selected": false, "reason": "ممتازة للخاتمة." }
+  ],
+  "visual_options": [
+    { "id": "V1", "engine": "editorial_studio T04 vibrant layered chapters", "selected": true, "reason": "6 ألوان مشرقة متباينة ورسوم حادة سريعة على CPU." },
+    { "id": "V2", "engine": "threejs_studio", "selected": false, "reason": "أبطأ قليلاً لهذه الفكرة التخطيطية." },
+    { "id": "V3", "engine": "canvas2d v1 old infographic", "selected": false, "reason": "قديم ومزدحم بالبطاقات." }
+  ],
+  "on_screen_numbers": [],
+  "beats": [
+    {
+      "id": "b1_hook",
+      "target_start_s": 0.0,
+      "text_tts_vocalized": "كَيْفَ يَحْمِلُ هَذَا الْقَوْسُ أَطْنَانًا كَامِلَةً؟ وَلَا تَسْقُطُ حِجَارَتُهُ بِلَا إِسْمَنْتٍ!",
+      "text_subtitle": "كيف يحمل هذا القوس أطناناً كاملة؟ ولا تسقط حجارته بلا إسمنت!",
+      "text_display": "كيف ما يطيح؟",
+      "visual_description": "قوس حجري ملون دافئ تسقط فوقه كتلة ثقيلة."
+    },
+    {
+      "id": "b2_beam",
+      "target_start_s": 5.0,
+      "text_tts_vocalized": "لَوْ وَضَعْتَهَا مُسْتَقِيمَةً، لَانْكَسَرَتْ مِنَ الْوَسَطِ! لِأَنَّ الثِّقْلَ يَشُدُّ أَسْفَلَهَا.",
+      "text_subtitle": "لو وضعتها مستقيمة، لانكسرت من الوسط! لأن الثقل يشدّ أسفلها.",
+      "text_display": "العارضة المستقيمة تنكسر",
+      "visual_description": "مخطط أزرق داكن لعارضة مستقيمة تنثني وتنكسر."
+    },
+    {
+      "id": "b3_curve",
+      "target_start_s": 10.4,
+      "text_tts_vocalized": "لَكِنْ عِنْدَمَا تُرَتِّبُهَا بِشَكْلِ قَوْسٍ، يَتَغَيَّرُ كُلُّ شَيْءٍ فَوْرًا!",
+      "text_subtitle": "لكن عندما ترتّبها بشكل قوس، يتغيّر كل شيء فوراً!",
+      "text_display": "رتّبها بشكل قوس!",
+      "visual_description": "مشهد تركوازي تترتب فيه القطع الحجرية بشكل قوس دائري."
+    },
+    {
+      "id": "b4_keystone",
+      "target_start_s": 16.0,
+      "text_tts_vocalized": "حَجَرُ الْوَسَطِ يَنْزِلُ كَإِسْفِينٍ! فَيَضْغَطُ جِيرَانَهُ بِإِحْكَامٍ شَدِيدٍ.",
+      "text_subtitle": "حجر الوسط ينزل كإسفين! فيضغط جيرانه بإحكام شديد.",
+      "text_display": "حجر الوسط يضغطهم",
+      "visual_description": "تقريب مرجاني على حجر المفتاح الذهبي وهو يقفل البناء."
+    },
+    {
+      "id": "b5_flow",
+      "target_start_s": 21.8,
+      "text_tts_vocalized": "وَيَتَّجِهُ كُلُّ الْوَزْنِ نَحْوَ الْجَانِبَيْنِ! ثُمَّ مُبَاشَرَةً إِلَى الْأَرْضِ الصُّلْبَةِ.",
+      "text_subtitle": "ويتّجه كل الوزن نحو الجانبين! ثم مباشرةً إلى الأرض الصلبة.",
+      "text_display": "الوزن يروح للأجناب",
+      "visual_description": "خلفية خضراء مضيئة مع أسهم تدفق القوة نحو الأعمدة."
+    },
+    {
+      "id": "b6_strong",
+      "target_start_s": 27.2,
+      "text_tts_vocalized": "لِذَلِكَ يَصِيرُ أَقْوَى كُلَّمَا زَادَ الثِّقْلُ فَوْقَهُ! فِكْرَةٌ عَبْقَرِيَّةٌ، صَحِيحٌ؟",
+      "text_subtitle": "لذلك يصير أقوى كلما زاد الثقل فوقه! فكرة عبقرية، صحيح؟",
+      "text_display": "أقوى كلما ثقل!",
+      "visual_description": "تكدس كتل إضافية بثبات ثم عودة ناعمة لإطار الصفر."
+    }
+  ],
+  "sfx_events": [
+    { "t": 0.4, "kind": "lock_snap", "gain_db": -14 },
+    { "t": 5.5, "kind": "tick_click", "gain_db": -15 },
+    { "t": 10.6, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 16.3, "kind": "lock_snap", "gain_db": -13 },
+    { "t": 22.0, "kind": "air_whoosh", "gain_db": -15 }
+  ]
+}

@@ -303,7 +303,17 @@ def run_pipeline(
         print("[2/5] build_audio (cached)", flush=True)
 
     # Stage 3: render_visual (full-file SHA-256 across engine deps, spec, timing, cues + output integrity check)
+    bp_raw = spec.get("blueprint_path")
+    bp_path = None
+    if bp_raw:
+        cand = Path(bp_raw)
+        if not cand.is_absolute():
+            cand = (reel_dir / cand) if (reel_dir / cand).is_file() else (ROOT / cand)
+        if cand.is_file():
+            bp_path = cand.resolve()
     dep_files = [*engine_dependency_files(sel), spec_path, timing_path, cues_path]
+    if bp_path is not None:
+        dep_files.append(bp_path)
     vis_hash = _fingerprint(
         {
             "audio_hash": audio_hash,
@@ -326,17 +336,22 @@ def run_pipeline(
             f"variant={sel.scene_variant}, scale={sel.render_scale})...",
             flush=True,
         )
+        rv_kwargs = {
+            "scene_module": sel.scene_module,
+            "spec_json": spec_path,
+            "scene_variant": sel.scene_variant,
+            "render_scale": sel.render_scale,
+            "preset": preset,
+            "crf": crf,
+            "max_frames": max_frames,
+        }
+        if bp_path is not None and sel.name in ("threejs_studio", "editorial_studio"):
+            rv_kwargs["blueprint_json"] = bp_path
         rmet = sel.module.render_video(
             timing_path,
             cues_path,
             visual_mp4,
-            scene_module=sel.scene_module,
-            spec_json=spec_path,
-            scene_variant=sel.scene_variant,
-            render_scale=sel.render_scale,
-            preset=preset,
-            crf=crf,
-            max_frames=max_frames,
+            **rv_kwargs,
         )
         (out_dir / "render_metrics.json").write_text(
             json.dumps(rmet, ensure_ascii=False, indent=2), encoding="utf-8"

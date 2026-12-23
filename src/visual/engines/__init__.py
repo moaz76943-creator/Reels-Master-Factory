@@ -5,11 +5,13 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from src.visual.engines import blender_cli, canvas2d, webgl_3d
+from src.visual.engines import blender_cli, canvas2d, editorial_studio, threejs_studio, webgl_3d
 
 ENGINES: dict[str, Any] = {
     "canvas2d": canvas2d,
     "webgl_3d": webgl_3d,
+    "threejs_studio": threejs_studio,
+    "editorial_studio": editorial_studio,
     "blender_cli": blender_cli,
 }
 
@@ -47,7 +49,7 @@ def resolve_engine(
     scene_variant = variant_override or spec.get("scene_variant") or "default"
     raw_scale = scale_override if scale_override is not None else spec.get("render_scale")
     if raw_scale is None:
-        render_scale = 0.667 if name == "webgl_3d" else 1.0
+        render_scale = 0.667 if name in ("webgl_3d", "threejs_studio") else 1.0
     else:
         render_scale = float(raw_scale)
     if not (0.25 <= render_scale <= 2.0):

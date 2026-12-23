@@ -1,0 +1,28 @@
+{
+  "reel_id": "T02_pan_ab_demo",
+  "voice": {
+    "engine_id": "silent_master",
+    "provider": "local_template",
+    "commercial_eligible": false,
+    "publish_blocked": true,
+    "owner_listening_approved": false,
+    "layers": {
+      "code": "Repo first-party MIT",
+      "weights_or_service": "UNKNOWN_SELECT_COMMERCIAL_MALE_VOICE",
+      "training_data": "UNKNOWN_SELECT_COMMERCIAL_MALE_VOICE",
+      "reference_voice": "UNKNOWN_SELECT_COMMERCIAL_MALE_VOICE",
+      "voice_identity": "UNKNOWN_SELECT_COMMERCIAL_MALE_VOICE",
+      "output": "UNKNOWN_SELECT_COMMERCIAL_MALE_VOICE"
+    }
+  },
+  "fonts": [{ "name": "Cairo-Variable.ttf", "license": "SIL-OFL-1.1", "commercial_eligible": true }],
+  "sfx": [{ "name": "sfx_synth.py procedural Foley", "license": "Repo first-party", "commercial_eligible": true, "kind": "non_music_foley" }],
+  "visuals": [
+    { "name": "Three.js 0.188.0 vendored", "license": "MIT", "commercial_eligible": true },
+    { "name": "t02_ab_experiment.js", "license": "Repo first-party", "commercial_eligible": true }
+  ],
+  "script_sources": [
+    { "title": "Bernardin & Mudawar (1999) ASME" },
+    { "title": "Quéré (2013) Annu. Rev. Fluid Mech." }
+  ]
+}

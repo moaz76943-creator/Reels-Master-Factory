@@ -21,32 +21,39 @@ Supports **both** standard MCP `Content-Length` framing and newline-delimited JS
 }
 ```
 
-### Exposed Tools (6)
+### Exposed Tools (7)
 | Tool | Purpose | Key Parameters |
 |---|---|---|
 | `simulate_recipes` | Run 1M-scale Multi-Fidelity Bayesian Ridge + MAP-Elites + Pareto optimization | `n_samples`, `mode` (`publish`/`prototype`), `budget_min`, `top_exploit`, `top_explore`, `seed`, `archive_out` |
 | `validate_reel_spec` | 3-text Arabic separation, TTS lint, 1:1 numbers, red lines, style diversity | `spec_path` or `spec`, `dictionary_path`, `min_diacritics`, `check_diversity` |
 | `check_rights_gate` | Fail-closed 6-layer rights gate | `manifest_path` or `manifest`, `mode` (`publish`/`prototype`) |
 | `run_creative_critic` | Opening hold, UI clutter, ghost spikes, phone contrast, beat-sync & A/B diff | `video_path`, `timing_path`, `compare_prev_path`, `fps` |
+| `simulate_viewer_review` | Harsh 4-persona mobile viewer & perceptual anti-void/blob/boredom critic | `spec_path` or `spec`, `video_path`, `stills_dir` |
 | `record_experiment` | Append real measured run / real audience retention row to `registry/recipe_ledger.jsonl` | `entry`, `ledger_path` |
 | `get_factory_status` | Branch/commit, ledger counts, Head B calibration status, archive summary, red lines | `{}` |
 
 ### Direct CLI Equivalents (Without Any MCP Client)
 ```bash
-# 1. Run 1,000,000-recipe Bayesian + MAP-Elites + Pareto simulation
+# 1. Scaffold a new Reel from ready-to-use templates (T01..T04)
+python3 scripts/init_reel_from_template.py --template T01_3d_cutaway_machine --reel-id R0002_topic --title "عنوان الفيديو"
+
+# 2. Run harsh 4-persona viewer simulation BEFORE rendering
+python3 src/quality/viewer_simulator.py --spec reels/R0002_topic/reel_spec.json
+
+# 3. Run 1,000,000-recipe Bayesian + MAP-Elites + Pareto simulation
 python3 src/optimizer/recipe_simulator.py simulate \
   --n 1000000 --mode publish --budget-min 12 --seed 42 \
   --archive-out registry/map_elites_archive.json \
   --out-json /tmp/reels_build/sim_1m_report.json \
   --out-md /tmp/reels_build/sim_1m_report.md
 
-# 2. Record a real measured experiment or 48h/7d published video
+# 4. Record a real measured experiment or 48h/7d published video
 python3 src/optimizer/recipe_simulator.py record \
-  --entry-json '{"run_id":"R0002_v1","experiment":"EXP-011","recipe":{"primary_style":"macro_microscopic_journey","visual_engine":"webgl_3d","hook_type":"microscopic_plunge"},"cpu_render_min":8.2,"craft_score":87.0,"audience_retention_pct":null}'
+  --entry-json '{"run_id":"R0002_v1","experiment":"EXP-012","recipe":{"primary_style":"mechanical_cutaway","visual_engine":"threejs_studio","hook_type":"before_after_cutaway"},"cpu_render_min":10.5,"craft_score":86.0,"audience_retention_pct":null}'
 
-# 3. Validate script, rights, diversity, and creative critic
-python3 src/arabic/script_validator.py reels/R0001_leidenfrost_v2/reel_spec.json
-python3 src/pipeline/style_registry.py reels/R0001_leidenfrost_v2/reel_spec.json
+# 5. Validate script, rights, diversity, and creative critic
+python3 src/arabic/script_validator.py templates/reels/T01_3d_cutaway_machine/reel_spec.json
+python3 src/pipeline/style_registry.py templates/reels/T01_3d_cutaway_machine/reel_spec.json
 python3 src/quality/creative_critic.py /path/to/video.mp4 --timing /path/to/timing_plan.json
 ```
 

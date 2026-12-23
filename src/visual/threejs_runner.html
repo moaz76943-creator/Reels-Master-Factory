@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Reels-Master-Factory Three.js Studio Runner</title>
+  <style>
+    @font-face {
+      font-family: "CairoLocal";
+      src: url("/assets/fonts/Cairo-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 1080px; height: 1920px;
+      overflow: hidden; background: #e9dfd1;
+    }
+    #stage { display: block; width: 1080px; height: 1920px; }
+    #gl { display: none; }
+  </style>
+</head>
+<body>
+  <canvas id="gl" width="720" height="1280"></canvas>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <script type="module">
+    const params = new URLSearchParams(window.location.search);
+    const sceneUrl = params.get("scene") || "/src/visual/templates/t01_cutaway_machine.js";
+    const queryVariant = params.get("variant") || "default";
+    const queryScale = Math.max(0.25, Math.min(2.0, Number(params.get("scale") || "0.667")));
+
+    const glCanvas = document.getElementById("gl");
+    const outCanvas = document.getElementById("stage");
+    const outCtx = outCanvas.getContext("2d", { willReadFrequently: false });
+
+    let SCENE = null;
+    let STATE = {};
+
+    window.initScene = async function (timingUrl, cuesUrl, specUrl, options = {}) {
+      const variant = options.variant || queryVariant;
+      const scale = Math.max(0.25, Math.min(2.0, Number(options.scale || queryScale)));
+      const glW = Math.round((1080 * scale) / 2) * 2;
+      const glH = Math.round((1920 * scale) / 2) * 2;
+      glCanvas.width = glW;
+      glCanvas.height = glH;
+
+      // Eagerly force-load CairoLocal BEFORE Frame 0.
+      await Promise.all([
+        document.fonts.load('800 58px "CairoLocal"', 'طنجرة الضغط صمام بخار 0123456789° ليش تطفو'),
+        document.fonts.load('700 36px "CairoLocal"', 'مقطع حراري ورقة اللوتس قوس حجري'),
+        document.fonts.load('600 28px "CairoLocal"', 'تفاصيل ميكانيكية مدهشة'),
+      ]);
+      await document.fonts.ready;
+      const loadedFaces = [...document.fonts]
+        .filter(f => f.family.includes("CairoLocal"))
+        .map(f => ({ family: f.family, weight: f.weight, status: f.status }));
+      const fontLoaded = loadedFaces.some(f => f.status === "loaded");
+
+      const probeText = "ليش الأكل يلزق بالمقلاة؟";
+      outCtx.font = '800 52px "CairoLocal"';
+      const cairoWidthPx = Number(outCtx.measureText(probeText).width.toFixed(2));
+      outCtx.font = '800 52px "Noto Sans Arabic"';
+      const notoWidthPx = Number(outCtx.measureText(probeText).width.toFixed(2));
+
+      const blueprintUrl = options.blueprintUrl || "";
+      const [tRaw, cRaw, sRaw, bRaw] = await Promise.all([
+        timingUrl ? fetch(timingUrl).then(r => r.json()) : Promise.resolve(null),
+        cuesUrl ? fetch(cuesUrl).then(r => r.json()) : Promise.resolve([]),
+        specUrl ? fetch(specUrl).then(r => r.json()) : Promise.resolve(null),
+        blueprintUrl ? fetch(blueprintUrl).then(r => r.json()) : Promise.resolve(null),
+      ]);
+
+      const cues = Array.isArray(cRaw) ? cRaw : ((cRaw && cRaw.cues) || []);
+      const totalDurationS = (tRaw && tRaw.total_duration_s)
+        ? Number(tRaw.total_duration_s)
+        : Number((sRaw && sRaw.target_duration_s) || options.totalDurationS || 34.0);
+
+      const mod = await import(sceneUrl);
+      SCENE = mod.default || mod;
+      if (!SCENE || typeof SCENE.init !== "function" || typeof SCENE.render !== "function") {
+        throw new Error(`Invalid Three.js scene module: ${sceneUrl}`);
+      }
+
+      STATE = {
+        variant,
+        scale,
+        glWidth: glW,
+        glHeight: glH,
+        timing: tRaw,
+        cues,
+        spec: sRaw,
+        blueprint: bRaw || {},
+        totalDurationS,
+      };
+
+      // IMPORTANT: Scene creates THREE.WebGLRenderer({ canvas: glCanvas }) directly.
+      const info = await SCENE.init(glCanvas, STATE);
+      return {
+        fontLoaded,
+        loadedFaces,
+        cairoWidthPx,
+        notoWidthPx,
+        webglRenderer: (info && info.webglRenderer) || "Three.js WebGL2",
+        glWidth: glW,
+        glHeight: glH,
+        totalDurationS,
+        cueCount: cues.length,
+        variant,
+      };
+    };
+
+    function compositeFrame(t, dur) {
+      SCENE.render(t, dur, STATE);
+      outCtx.imageSmoothingEnabled = true;
+      outCtx.imageSmoothingQuality = "high";
+      outCtx.drawImage(glCanvas, 0, 0, 1080, 1920);
+      if (typeof SCENE.drawOverlay === "function") {
+        SCENE.drawOverlay(outCtx, t, dur, STATE);
+      }
+    }
+
+    window.renderFrameAtTime = function (t, dur) {
+      compositeFrame(t, dur || STATE.totalDurationS || 34.0);
+      return true;
+    };
+
+    window.getShotSchedule = function () {
+      return (SCENE && typeof SCENE.getShotSchedule === "function")
+        ? SCENE.getShotSchedule(STATE.totalDurationS, STATE.timing)
+        : null;
+    };
+
+    window.renderAndPushFrame = async function (frameIdx, totalFrames, fps, startTimeS = 0.0) {
+      const totalDur = STATE.totalDurationS || (totalFrames / fps);
+      const tLocal = (frameIdx === totalFrames - 1 && totalFrames > 1)
+        ? totalDur
+        : (frameIdx / fps);
+      compositeFrame(startTimeS + tLocal, totalDur);
+      const blob = await new Promise((resolve) => outCanvas.toBlob(resolve, "image/jpeg", 0.92));
+      await fetch(`/frame/${frameIdx}`, {
+        method: "POST",
+        headers: { "Content-Type": "image/jpeg" },
+        body: blob,
+      });
+      return true;
+    };
+  </script>
+</body>
+</html>

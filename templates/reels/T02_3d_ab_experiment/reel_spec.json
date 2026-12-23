@@ -1,0 +1,102 @@
+{
+  "reel_id": "T02_pan_ab_demo",
+  "title": "ليش الأكل يلزق بالمقلاة؟",
+  "topic": "مقارنة بصرية مباشرة بين مقلاتين",
+  "kind": "cultural",
+  "target_duration_s": 32.0,
+  "visual_engine": "threejs_studio",
+  "scene_module": "src/visual/templates/t02_ab_experiment.js",
+  "blueprint_path": "blueprint.json",
+  "render_scale": 0.667,
+  "style_profile": {
+    "version": "v1",
+    "topic_family": "everyday_kitchen_science",
+    "primary_style": "physics_experiments",
+    "secondary_styles": ["interactive_comparisons", "slow_motion"],
+    "hook_type": "counterintuitive_test",
+    "opening_composition": "bright_tiled_kitchen_twin_pans",
+    "palette_family": "ceramic_white_orange_cyan"
+  },
+  "hook_text": "لِمَاذَا يَلْزَقُ الطَّعَامُ بِالْمِقْلَاةِ؟",
+  "hook_complete_by_s": 1.0,
+  "benefit_promise_by_s": 3.0,
+  "closing_question": "هَلْ تُجَرِّبُهَا قَبْلَ الطَّبْخِ؟",
+  "sources": [
+    {
+      "title": "The Leidenfrost Point: Experimental Study (Bernardin & Mudawar, 1999)",
+      "citation": "ASME Journal of Heat Transfer 121(4):894-903 — film boiling onset occurs on heated stainless steel surfaces."
+    },
+    {
+      "title": "Leidenfrost Dynamics (Quéré, 2013)",
+      "citation": "Annu. Rev. Fluid Mech. 45:197-215 — a self-generated vapor cushion levitates droplets and slashes heat transfer."
+    }
+  ],
+  "hooks_compared": [
+    { "id": "A", "type": "counterintuitive_test", "text": "ليش الأكل يلزق؟ سر القطرة اللي ما تحترق!", "selected": true, "reason": "فائدة يومية فورية يفهمها كل مشاهد على الهاتف." },
+    { "id": "B", "type": "visual_paradox_slomo", "text": "مقلاة أبرد تحرقها والأسخن تحفظها!", "selected": false, "reason": "قوية لكنها أضعف ارتباطاً بمشكلة المشاهد اليومية." },
+    { "id": "C", "type": "microscopic_plunge", "text": "ادخل تحت قطرة الماء!", "selected": false, "reason": "مبهرة للقطة الثالثة لا البداية." }
+  ],
+  "visual_options": [
+    { "id": "V1", "engine": "threejs_studio T02 twin pans lab", "selected": true, "reason": "مطبخ مشرق ببلاط ومقلاتين حقيقيتين وعدادات حرارة وبخار." },
+    { "id": "V2", "engine": "webgl_3d raw sphere shader", "selected": false, "reason": "مرفوض لأنه بدا مظلماً وفارغاً." },
+    { "id": "V3", "engine": "editorial_studio", "selected": false, "reason": "أفضل لموضوع هندسي تخطيطي." }
+  ],
+  "on_screen_numbers": [],
+  "beats": [
+    {
+      "id": "b1_hook",
+      "target_start_s": 0.0,
+      "text_tts_vocalized": "لِمَاذَا يَلْزَقُ الطَّعَامُ فِي الْمِقْلَاةِ دَائِمًا؟ جَرِّبْ قَطْرَةَ مَاءٍ فَسَتَفْهَمُ السِّرَّ!",
+      "text_subtitle": "لماذا يلزق الطعام في المقلاة دائماً؟ جرّب قطرة ماء فستفهم السرّ!",
+      "text_display": "ليش الأكل يلزق؟",
+      "visual_description": "مقلاتان حقيقيتان فوق مطبخ مضيء بالبلاط الأبيض وعدادات."
+    },
+    {
+      "id": "b2_cold",
+      "target_start_s": 5.0,
+      "text_tts_vocalized": "عَلَى الْمِقْلَاةِ الدَّافِئَةِ، تَفْرِشُ الْقَطْرَةُ فَوْرًا! ثُمَّ تَغْلِي وَتَتَبَخَّرُ بِسُرْعَةٍ.",
+      "text_subtitle": "على المقلاة الدافئة، تفرش القطرة فوراً! ثم تغلي وتتبخّر بسرعة.",
+      "text_display": "الأبرد تحرقه فوراً!",
+      "visual_description": "تقريب للمقلاة اليسرى مع تناثر قطرات الماء وتصاعد البخار."
+    },
+    {
+      "id": "b3_hot",
+      "target_start_s": 10.4,
+      "text_tts_vocalized": "لَكِنْ عَلَى الْأَسْخَنِ، تَرْكُضُ كَالْكُرَةِ اللَّامِعَةِ! كَأَنَّهَا تَطِيرُ فَوْقَ الْمَعْدِنِ.",
+      "text_subtitle": "لكن على الأسخن، تركض كالكرة اللامعة! كأنها تطير فوق المعدن.",
+      "text_display": "الأسخن ترفعه بلؤلؤة",
+      "visual_description": "تقريب سينمائي للمقلاة اليمنى مع لؤلؤة لامعة تتزلج بسلاسة."
+    },
+    {
+      "id": "b4_vapor",
+      "target_start_s": 16.0,
+      "text_tts_vocalized": "اِقْتَرِبْ أَكْثَرَ! أَسْفَلُهَا يَتَبَخَّرُ لَحْظِيًّا، فَيَصْنَعُ وِسَادَةً تُرْفِعُهَا عَنِ السَّطْحِ.",
+      "text_subtitle": "اقترب أكثر! أسفلها يتبخّر لحظياً، فيصنع وسادة ترفعها عن السطح.",
+      "text_display": "وسادة بخار مخفية",
+      "visual_description": "زوم قريب يكشف وسادة البخار المضيئة تحت اللؤلؤة."
+    },
+    {
+      "id": "b5_shield",
+      "target_start_s": 21.8,
+      "text_tts_vocalized": "هَذَا الْبُخَارُ يَعْزِلُ الْحَرَارَةَ بِقُوَّةٍ! فَلَا تَحْتَرِقُ الْقَطْرَةُ، بَلْ تَنْزَلِقُ.",
+      "text_subtitle": "هذا البخار يعزل الحرارة بقوة! فلا تحترق القطرة، بل تنزلق.",
+      "text_display": "البخار يعزل الحرارة",
+      "visual_description": "لقطة مقارنة متوازنة للمقلاتين بحلقات حرارية ملونة."
+    },
+    {
+      "id": "b6_cta",
+      "target_start_s": 27.2,
+      "text_tts_vocalized": "قَبْلَ الطَّبْخِ، رُشَّ قَطْرَةً! إِنْ رَكَضَتْ، فَالْمِقْلَاةُ جَاهِزَةٌ. هَلْ تُجَرِّبُهَا؟",
+      "text_subtitle": "قبل الطبخ، رشّ قطرة! إن ركضت، فالمقلاة جاهزة. هل تجرّبها؟",
+      "text_display": "جرّب اختبار القطرة",
+      "visual_description": "عودة هادئة ومتصلة لزاوية الافتتاحية المشرقة."
+    }
+  ],
+  "sfx_events": [
+    { "t": 0.4, "kind": "water_plink", "gain_db": -14 },
+    { "t": 5.2, "kind": "pan_sizzle", "gain_db": -16 },
+    { "t": 10.6, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 16.2, "kind": "steam_hiss", "gain_db": -16 },
+    { "t": 22.0, "kind": "lock_snap", "gain_db": -16 }
+  ]
+}

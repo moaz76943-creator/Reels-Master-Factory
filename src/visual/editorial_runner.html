@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Reels-Master-Factory Editorial Studio Runner</title>
+  <style>
+    @font-face {
+      font-family: "CairoLocal";
+      src: url("/assets/fonts/Cairo-Variable.ttf") format("truetype");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0; padding: 0; width: 1080px; height: 1920px;
+      overflow: hidden; background: #fbf4e8;
+    }
+    #stage { display: block; width: 1080px; height: 1920px; }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="1080" height="1920"></canvas>
+  <script type="module">
+    const params = new URLSearchParams(window.location.search);
+    const sceneUrl = params.get("scene") || "/src/visual/templates/t04_editorial_story.js";
+    const queryVariant = params.get("variant") || "default";
+
+    const outCanvas = document.getElementById("stage");
+    const outCtx = outCanvas.getContext("2d");
+
+    let SCENE = null;
+    let STATE = {};
+
+    window.initScene = async function (timingUrl, cuesUrl, specUrl, options = {}) {
+      await Promise.all([
+        document.fonts.load('800 62px "CairoLocal"', 'القوس الحجري يحمل أطناناً بدون إسمنت 0123456789'),
+        document.fonts.load('700 38px "CairoLocal"', 'قصة بصرية ذكية وواضحة'),
+      ]);
+      await document.fonts.ready;
+      const loadedFaces = [...document.fonts]
+        .filter(f => f.family.includes("CairoLocal"))
+        .map(f => ({ family: f.family, weight: f.weight, status: f.status }));
+      const fontLoaded = loadedFaces.some(f => f.status === "loaded");
+
+      const probeText = "لماذا لا يسقط القوس؟";
+      outCtx.font = '800 54px "CairoLocal"';
+      const cairoWidthPx = Number(outCtx.measureText(probeText).width.toFixed(2));
+      outCtx.font = '800 54px "Noto Sans Arabic"';
+      const notoWidthPx = Number(outCtx.measureText(probeText).width.toFixed(2));
+
+      const blueprintUrl = options.blueprintUrl || "";
+      const [tRaw, cRaw, sRaw, bRaw] = await Promise.all([
+        timingUrl ? fetch(timingUrl).then(r => r.json()) : Promise.resolve(null),
+        cuesUrl ? fetch(cuesUrl).then(r => r.json()) : Promise.resolve([]),
+        specUrl ? fetch(specUrl).then(r => r.json()) : Promise.resolve(null),
+        blueprintUrl ? fetch(blueprintUrl).then(r => r.json()) : Promise.resolve(null),
+      ]);
+
+      const cues = Array.isArray(cRaw) ? cRaw : ((cRaw && cRaw.cues) || []);
+      const totalDurationS = (tRaw && tRaw.total_duration_s)
+        ? Number(tRaw.total_duration_s)
+        : Number((sRaw && sRaw.target_duration_s) || options.totalDurationS || 34.0);
+
+      const mod = await import(sceneUrl);
+      SCENE = mod.default || mod;
+      STATE = {
+        variant: options.variant || queryVariant,
+        timing: tRaw,
+        cues,
+        spec: sRaw,
+        blueprint: bRaw || {},
+        totalDurationS,
+      };
+      if (typeof SCENE.init === "function") {
+        await SCENE.init(outCtx, STATE);
+      }
+      return { fontLoaded, loadedFaces, cairoWidthPx, notoWidthPx, totalDurationS, cueCount: cues.length };
+    };
+
+    window.renderFrameAtTime = function (t, dur) {
+      SCENE.render(outCtx, t, dur || STATE.totalDurationS || 34.0, STATE);
+      return true;
+    };
+
+    window.renderAndPushFrame = async function (frameIdx, totalFrames, fps, startTimeS = 0.0) {
+      const totalDur = STATE.totalDurationS || (totalFrames / fps);
+      const tLocal = (frameIdx === totalFrames - 1 && totalFrames > 1)
+        ? totalDur
+        : (frameIdx / fps);
+      SCENE.render(outCtx, startTimeS + tLocal, totalDur, STATE);
+      const blob = await new Promise((resolve) => outCanvas.toBlob(resolve, "image/jpeg", 0.94));
+      await fetch(`/frame/${frameIdx}`, {
+        method: "POST",
+        headers: { "Content-Type": "image/jpeg" },
+        body: blob,
+      });
+      return true;
+    };
+  </script>
+</body>
+</html>

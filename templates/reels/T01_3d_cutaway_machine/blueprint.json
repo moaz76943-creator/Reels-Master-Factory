@@ -1,0 +1,12 @@
+{
+  "template_id": "T01_3d_cutaway_machine",
+  "theme": "warm_studio",
+  "shots": [
+    { "headline": "كيف ما تنفجر؟", "badge": "طنجرة الضغط", "accent": "#f97316", "bg": ["#c9823d", "#f4b56a", "#8c531e"] },
+    { "headline": "الغطاء مقفل تماماً", "badge": "حرارة وضغط", "accent": "#0ea5e9", "bg": ["#10355f", "#1d64a6", "#0c2340"] },
+    { "headline": "خلّينا نفتحها!", "badge": "مقطع داخلي", "accent": "#10b981", "bg": ["#0e6e58", "#1fb592", "#094a3b"] },
+    { "headline": "ثِقْل يحرس البخار", "badge": "صمّام الأمان", "accent": "#f59e0b", "bg": ["#2c180f", "#7a3f1a", "#b85a10"] },
+    { "headline": "البخار يهرب بذكاء", "badge": "لحظة التنفيس", "accent": "#ef4444", "bg": ["#8a1c1c", "#d9483b", "#521010"] },
+    { "headline": "سرّها في قطعة", "badge": "ثابت وبسيط", "accent": "#ff6b2b", "bg": ["#c9823d", "#f4b56a", "#8c531e"] }
+  ]
+}

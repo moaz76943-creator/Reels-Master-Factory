@@ -6,13 +6,14 @@ JSON-RPC 2.0 lines so Antigravity, Claude/Cursor, and all 4 MUSE accounts can
 automate optimization, validation, rights checks, creative critique, and ledger
 recording identically — 100% locally on CPU with zero AI quota or network needed.
 
-Exposed tools (6):
+Exposed tools (7):
   1. simulate_recipes
   2. validate_reel_spec
   3. check_rights_gate
   4. run_creative_critic
-  5. record_experiment
-  6. get_factory_status
+  5. simulate_viewer_review
+  6. record_experiment
+  7. get_factory_status
 
 Safety: stdout carries ONLY JSON-RPC frames; logs go to stderr.
 """
@@ -31,7 +32,7 @@ if str(ROOT) not in sys.path:
 from src.arabic import arabic_tts_lint, script_validator  # noqa: E402
 from src.optimizer import recipe_simulator  # noqa: E402
 from src.pipeline import style_registry  # noqa: E402
-from src.quality import creative_critic, rights_gate  # noqa: E402
+from src.quality import creative_critic, rights_gate, viewer_simulator  # noqa: E402
 
 SERVER_INFO = {"name": "reels-master-factory", "version": "1.0.0"}
 PROTOCOL_VERSION = "2024-11-05"
@@ -104,6 +105,23 @@ TOOLS: list[dict[str, Any]] = [
                 "timing_path": {"type": "string"},
                 "compare_prev_path": {"type": "string"},
                 "fps": {"type": "number", "default": 2.0},
+            },
+        },
+    },
+    {
+        "name": "simulate_viewer_review",
+        "description": (
+            "Run harsh 4-persona mobile viewer simulation & perceptual anti-programmer-art "
+            "audit (checks boring academic Arabic, dark empty void, blob geometry, repetition). "
+            "Real audience virality always remains UNKNOWN."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "spec_path": {"type": "string"},
+                "spec": {"type": "object"},
+                "video_path": {"type": "string"},
+                "stills_dir": {"type": "string"},
             },
         },
     },
@@ -200,6 +218,21 @@ def _tool_run_creative_critic(args: dict[str, Any]) -> dict[str, Any]:
     return {"report": report, "comparison": diff} if diff else report
 
 
+def _tool_simulate_viewer_review(args: dict[str, Any]) -> dict[str, Any]:
+    spec = args.get("spec")
+    if spec is None and args.get("spec_path"):
+        spec = json.loads(Path(args["spec_path"]).read_text(encoding="utf-8"))
+    stills = None
+    if args.get("stills_dir"):
+        sd = Path(args["stills_dir"])
+        stills = sorted(p for p in sd.iterdir() if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".jpeg"))
+    return viewer_simulator.simulate_mobile_retention(
+        spec=spec,
+        video_path=args.get("video_path"),
+        stills=stills,
+    )
+
+
 def _tool_record_experiment(args: dict[str, Any]) -> dict[str, Any]:
     ledger_path = args.get("ledger_path") or recipe_simulator.DEFAULT_LEDGER
     recorded = recipe_simulator.append_ledger_entry(ledger_path, args["entry"])
@@ -269,6 +302,7 @@ DISPATCH = {
     "validate_reel_spec": _tool_validate_reel_spec,
     "check_rights_gate": _tool_check_rights_gate,
     "run_creative_critic": _tool_run_creative_critic,
+    "simulate_viewer_review": _tool_simulate_viewer_review,
     "record_experiment": _tool_record_experiment,
     "get_factory_status": _tool_get_factory_status,
 }

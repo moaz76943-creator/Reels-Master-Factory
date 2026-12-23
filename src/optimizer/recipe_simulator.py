@@ -656,8 +656,9 @@ def simulate_recipes(
         # Global column indices for fast exact quadratic form.
         g_idx = f_idx + offsets_arr
 
-        mu_a, sig_a = head_a.predict_indexed(g_idx)
-        craft_ucb = mu_a + head_a.beta * sig_a
+        mu_a_raw, sig_a = head_a.predict_indexed(g_idx)
+        mu_a = np.clip(mu_a_raw, 0.0, 100.0)
+        craft_ucb = np.clip(mu_a_raw + head_a.beta * sig_a, 0.0, 100.0)
 
         if head_b.status == "CALIBRATED_LIVE":
             mu_b, sig_b = head_b.predict_indexed(g_idx)

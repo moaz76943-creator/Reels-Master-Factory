@@ -72,19 +72,25 @@
       }
     },
     "visual_engine": {
-      "values": ["webgl_3d", "blender_cli", "canvas2d"],
+      "values": ["threejs_studio", "editorial_studio", "webgl_3d", "blender_cli", "canvas2d"],
       "base_cpu_render_min": {
+        "threejs_studio": 10.5,
+        "editorial_studio": 1.1,
         "webgl_3d": 7.9,
         "blender_cli": 650.0,
         "canvas2d": 1.9
       },
       "prior_craft": {
-        "webgl_3d": 4.5,
+        "threejs_studio": 6.5,
+        "editorial_studio": 5.5,
+        "webgl_3d": -1.5,
         "blender_cli": 5.0,
-        "canvas2d": -2.5
+        "canvas2d": -3.0
       },
       "evidence": {
-        "webgl_3d": "EXP-009: 2-worker parallel SwiftShader WebGL2 = 2.32 fps (473.63s for 1098 frames)",
+        "threejs_studio": "EXP-011: vendored Three.js 0.188.0 (MIT), 2-worker CPU = 1.52 fps at 720x1280 (~10.5 min/32s), T01 98.4/100, T02 98.3/100",
+        "editorial_studio": "EXP-011: vibrant layered Canvas2D studio, 2-worker CPU = 15.94 fps native 1080x1920 (~1.1 min/32s), T04 100.0/100",
+        "webgl_3d": "EXP-009/011: 2-worker SwiftShader 2.32 fps, but raw sphere shader R0001 v3 REJECTED (13.4/100, 40.3% dark void, 8.2% detail)",
         "blender_cli": "EXP-007: Blender 4.0.2 Cycles CPU = 0.027 fps (~650 min per 35s reel)",
         "canvas2d": "EXP-006: Playwright Canvas2D mjpeg pipe = 9.17-11.9 fps (~1.9 min per 35s reel)"
       }

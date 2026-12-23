@@ -1,0 +1,102 @@
+{
+  "reel_id": "T01_pressure_valve_demo",
+  "title": "كيف لا تنفجر طنجرة الضغط؟",
+  "topic": "مقطع ثلاثي الأبعاد لآلية صمام الأمان",
+  "kind": "cultural",
+  "target_duration_s": 32.0,
+  "visual_engine": "threejs_studio",
+  "scene_module": "src/visual/templates/t01_cutaway_machine.js",
+  "blueprint_path": "blueprint.json",
+  "render_scale": 0.667,
+  "style_profile": {
+    "version": "v1",
+    "topic_family": "kitchen_mechanics",
+    "primary_style": "mechanical_cutaway",
+    "secondary_styles": ["cinematic_3d"],
+    "hook_type": "before_after_cutaway",
+    "opening_composition": "warm_workshop_pressure_vessel",
+    "palette_family": "warm_cream_amber_cobalt"
+  },
+  "hook_text": "كَيْفَ لَا تَنْفَجِرُ طَنْجَرَةُ الضَّغْطِ؟",
+  "hook_complete_by_s": 1.0,
+  "benefit_promise_by_s": 3.0,
+  "closing_question": "هَلْ سَمِعْتَ صَفِيرَ الصَّمَّامِ؟",
+  "sources": [
+    {
+      "title": "ASME Boiler and Pressure Vessel Code — Safety Valve Relief Principles",
+      "citation": "Weighted and spring-loaded relief valves lift automatically when internal vapor force exceeds the valve seat load."
+    },
+    {
+      "title": "NIST Water Vapor Saturation Curve & Cooking Pressure Physics",
+      "citation": "Sealed vessels elevate boiling point via trapped steam pressure while maintaining safe equilibrium through controlled venting."
+    }
+  ],
+  "hooks_compared": [
+    { "id": "A", "type": "before_after_cutaway", "text": "كيف ما تنفجر طنجرة الضغط؟ خلينا نفتحها!", "selected": true, "reason": "سؤال يومي بسيط يفتح الفضول فوراً ويشوّق للمقطع الداخلي." },
+    { "id": "B", "type": "contradiction", "text": "حبس البخار يطبخ أسرع بس ممكن يدمّرها!", "selected": false, "reason": "ممتاز لكن أقل مباشرة من السؤال." },
+    { "id": "C", "type": "3d_tracking_chase", "text": "قطعة معدنية صغيرة تحميك كل يوم!", "selected": false, "reason": "غامض أكثر من اللازم." }
+  ],
+  "visual_options": [
+    { "id": "V1", "engine": "threejs_studio T01 cutaway machine", "selected": true, "reason": "مجسم حقيقي بملمس معدن مصقول وإضاءة استوديو ساطعة." },
+    { "id": "V2", "engine": "editorial_studio T04 vector diagram", "selected": false, "reason": "ممتاز كبديل أسرع." },
+    { "id": "V3", "engine": "blender_cli Cycles CPU", "selected": false, "reason": "بطيء جداً دون بطاقة رسوميات." }
+  ],
+  "on_screen_numbers": [],
+  "beats": [
+    {
+      "id": "b1_hook",
+      "target_start_s": 0.0,
+      "text_tts_vocalized": "كَيْفَ تَتَحَمَّلُ هَذِهِ الطَّنْجَرَةُ كُلَّ هَذَا الْبُخَارِ؟ وَلِمَاذَا لَا تَنْفَجِرُ؟",
+      "text_subtitle": "كيف تتحمّل هذه الطنجرة كل هذا البخار؟ ولماذا لا تنفجر؟",
+      "text_display": "كيف ما تنفجر؟",
+      "visual_description": "لقطة استوديو دافئة واسعة للطنجرة والعدّاد والتروس."
+    },
+    {
+      "id": "b2_locked",
+      "target_start_s": 5.0,
+      "text_tts_vocalized": "الْغِطَاءُ مُقْفَلٌ بِإِحْكَامٍ شَدِيدٍ! فَالْحَرَارَةُ تَرْفَعُ الضَّغْطَ فِي الدَّاخِلِ بِسُرْعَةٍ.",
+      "text_subtitle": "الغطاء مقفل بإحكام شديد! فالحرارة ترفع الضغط في الداخل بسرعة.",
+      "text_display": "الغطاء مقفل تماماً",
+      "visual_description": "تقريب على البراغي السداسية وتبدل الخلفية للأزرق."
+    },
+    {
+      "id": "b3_cutaway",
+      "target_start_s": 10.2,
+      "text_tts_vocalized": "دَعْنَا نَفْتَحُهَا الْآنَ! هُنَا تَبْدَأُ الْحِيلَةُ الْبَسِيطَةُ الَّتِي تَحْمِيهَا.",
+      "text_subtitle": "دعنا نفتحها الآن! هنا تبدأ الحيلة البسيطة التي تحميها.",
+      "text_display": "خلّينا نفتحها!",
+      "visual_description": "انزلاق الغطاء الأمامي ليكشف غرفة البخار والنابض."
+    },
+    {
+      "id": "b4_valve",
+      "target_start_s": 15.8,
+      "text_tts_vocalized": "يَجْلِسُ ثِقْلٌ مَعْدِنِيٌّ فَوْقَ فُوهَةٍ ضَيِّقَةٍ! يَحْجِزُ الْبُخَارَ حَتَّى يَبْلُغَ حَدَّهُ.",
+      "text_subtitle": "يجلس ثقل معدني فوق فوهة ضيّقة! يحجز البخار حتى يبلغ حدّه.",
+      "text_display": "ثِقْل يحرس البخار",
+      "visual_description": "تقريب سينمائي على المكبس النحاسي والنابض."
+    },
+    {
+      "id": "b5_vent",
+      "target_start_s": 21.8,
+      "text_tts_vocalized": "فَإِذَا زَادَ الضَّغْطُ، دَفَعَ الثِّقْلَ لِلْأَعْلَى! وَخَرَجَ الْبُخَارُ بِصَفِيرٍ هَادِئٍ.",
+      "text_subtitle": "فإذا زاد الضغط، دفع الثقل للأعلى! وخرج البخار بصفير هادئ.",
+      "text_display": "البخار يهرب بذكاء",
+      "visual_description": "ارتفاع الصمام وخروج نفثات بخار متصاعدة والمؤشر بالمنطقة الحمراء."
+    },
+    {
+      "id": "b6_loop",
+      "target_start_s": 27.2,
+      "text_tts_vocalized": "قِطْعَةٌ صَغِيرَةٌ بِلَا كَهْرَبَاءَ تُنْقِذُ الْمَطْبَخَ كُلَّ يَوْمٍ! هَلْ سَمِعْتَ صَفِيرَهَا؟",
+      "text_subtitle": "قطعة صغيرة بلا كهرباء تنقذ المطبخ كل يوم! هل سمعت صفيرها؟",
+      "text_display": "سرّها في قطعة",
+      "visual_description": "إغلاق المقطع وعودة الكاميرا السلسة للقطة الافتتاحية."
+    }
+  ],
+  "sfx_events": [
+    { "t": 0.4, "kind": "tick_click", "gain_db": -16 },
+    { "t": 10.4, "kind": "air_whoosh", "gain_db": -14 },
+    { "t": 16.0, "kind": "lock_snap", "gain_db": -15 },
+    { "t": 22.0, "kind": "steam_hiss", "gain_db": -15 },
+    { "t": 29.0, "kind": "air_whoosh", "gain_db": -16 }
+  ]
+}

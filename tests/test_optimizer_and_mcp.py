@@ -156,7 +156,7 @@ class TestOptimizerAndMcp(unittest.TestCase):
     def test_loo_cv_calibration_runs_on_real_seeded_ledger(self) -> None:
         report = recipe_simulator.simulate_recipes(n_samples=5_000, mode="publish", seed=1)
         ha = report["bayesian_heads"]["head_a_craft"]
-        self.assertEqual(ha["n_obs"], 8)
+        self.assertGreaterEqual(ha["n_obs"], 8)
         self.assertIsNotNone(ha["loo_cv_mae"])
         self.assertIsNotNone(ha["loo_cv_rmse"])
         self.assertIsNotNone(ha["loo_cv_spearman_rho"])
@@ -164,7 +164,10 @@ class TestOptimizerAndMcp(unittest.TestCase):
         self.assertTrue(math.isfinite(ha["loo_cv_rmse"]))
         self.assertGreaterEqual(ha["loo_cv_spearman_rho"], -1.0)
         self.assertLessEqual(ha["loo_cv_spearman_rho"], 1.0)
-        self.assertEqual(ha["exploration_beta"], 1.65)
+        self.assertEqual(ha["exploration_beta"], 1.35)
+        for cand in report["top_exploit_champions"]:
+            self.assertLessEqual(cand["craft_ucb"], 100.0)
+            self.assertLessEqual(cand["craft_mu"], 100.0)
 
     def test_mcp_server_stdio_initialize_list_and_tool_calls(self) -> None:
         server = ROOT / "src" / "mcp" / "factory_mcp_server.py"
@@ -212,6 +215,7 @@ class TestOptimizerAndMcp(unittest.TestCase):
                     "validate_reel_spec",
                     "check_rights_gate",
                     "run_creative_critic",
+                    "simulate_viewer_review",
                     "record_experiment",
                     "get_factory_status",
                 },

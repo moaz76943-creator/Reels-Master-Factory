@@ -1,0 +1,102 @@
+{
+  "reel_id": "T03_lotus_micro_demo",
+  "title": "لماذا لا تتسخ ورقة اللوتس؟",
+  "topic": "غوص مجهري ثلاثي الأبعاد داخل غابة النتوءات الشمعية",
+  "kind": "cultural",
+  "target_duration_s": 32.0,
+  "visual_engine": "threejs_studio",
+  "scene_module": "src/visual/templates/t03_micro_plunge.js",
+  "blueprint_path": "blueprint.json",
+  "render_scale": 0.667,
+  "style_profile": {
+    "version": "v1",
+    "topic_family": "nature_material_physics",
+    "primary_style": "macro_microscopic_journey",
+    "secondary_styles": ["scientific_simulation"],
+    "hook_type": "microscopic_plunge",
+    "opening_composition": "emerald_botanical_lotus_slab",
+    "palette_family": "emerald_teal_amber"
+  },
+  "hook_text": "لِمَاذَا لَا تَتَّسِخُ وَرَقَةُ اللُّوتُسِ أَبَدًا؟",
+  "hook_complete_by_s": 1.0,
+  "benefit_promise_by_s": 3.0,
+  "closing_question": "أَلَيْسَ هَذَا ذَكَاءً مُذْهِلًا؟",
+  "sources": [
+    {
+      "title": "Purity of the sacred lotus, or escape from contamination in biological surfaces (Barthlott & Neinhuis, 1997)",
+      "citation": "Planta 202(1):1-8 (DOI: 10.1007/s004250050096) — micro-scale roughness combined with hydrophobic wax drives self-cleaning."
+    },
+    {
+      "title": "Superhydrophobic and self-cleaning surfaces (Bhushan & Jung, 2011)",
+      "citation": "Progress in Materials Science 56(1):1-108 — Cassie-Baxter air pockets reduce droplet adhesion so rolling water removes dust."
+    }
+  ],
+  "hooks_compared": [
+    { "id": "A", "type": "microscopic_plunge", "text": "ليش الطين يرفض يلتصق بورقة اللوتس؟ نغوص تحت السطح!", "selected": true, "reason": "لغز بصري نظيف ومشرق يناسب الغوص المجهري." },
+    { "id": "B", "type": "counterintuitive_test", "text": "نقطة ماء واحدة تغسل الورقة أحسن من الفرك!", "selected": false, "reason": "قوي لكن اللغز الأول أسرع." },
+    { "id": "C", "type": "contradiction", "text": "سطح خشن جداً لكنه أنظف من الزجاج!", "selected": false, "reason": "ممتاز للعنوان الفرعي." }
+  ],
+  "visual_options": [
+    { "id": "V1", "engine": "threejs_studio T03 micro-pillar forest", "selected": true, "reason": "169 عموداً سداسياً مجسّماً وحبات ماء لامعة تميل وتنظف نفسها." },
+    { "id": "V2", "engine": "editorial_studio", "selected": false, "reason": "أقل عمقاً من الغوص المجهري ثلاثي الأبعاد." },
+    { "id": "V3", "engine": "blender_cli", "selected": false, "reason": "أبطأ كثيراً على CPU." }
+  ],
+  "on_screen_numbers": [],
+  "beats": [
+    {
+      "id": "b1_hook",
+      "target_start_s": 0.0,
+      "text_tts_vocalized": "لِمَاذَا تَبْقَى وَرَقَةُ اللُّوتُسِ نَظِيفَةً دَائِمًا؟ مَهْمَا وَقَعَ عَلَيْهَا طِينٌ وَغُبَارٌ!",
+      "text_subtitle": "لماذا تبقى ورقة اللوتس نظيفة دائماً؟ مهما وقع عليها طين وغبار!",
+      "text_display": "ليه ما تتّسخ أبداً؟",
+      "visual_description": "ورقة خضراء ثلاثية الأبعاد مشرقة وعليها لآلئ ماء لامعة."
+    },
+    {
+      "id": "b2_mud",
+      "target_start_s": 5.0,
+      "text_tts_vocalized": "الْغُبَارُ يَتَجَمَّعُ فَوْقَهَا بِسُهُولَةٍ! لَكِنَّهُ لَا يَلْتَصِقُ بِهَا كَمَا نَتَوَقَّعُ.",
+      "text_subtitle": "الغبار يتجمّع فوقها بسهولة! لكنه لا يلتصق بها كما نتوقّع.",
+      "text_display": "الطين يقع عليها",
+      "visual_description": "تبدّل للخلفية الدافئة وتجمع ذرات الطين فوق السطح."
+    },
+    {
+      "id": "b3_dive",
+      "target_start_s": 10.4,
+      "text_tts_vocalized": "لِنَغُصْ الْآنَ تَحْتَ السَّطْحِ! سَتُفَاجِئُكَ طَبَقَةٌ غَرِيبَةٌ جِدًّا.",
+      "text_subtitle": "لنغص الآن تحت السطح! ستفاجئك طبقة غريبة جداً.",
+      "text_display": "نغوص تحت السطح!",
+      "visual_description": "هبوط كاميرا مجهري حاد نحو سطح الورقة."
+    },
+    {
+      "id": "b4_pillars",
+      "target_start_s": 16.0,
+      "text_tts_vocalized": "تُغَطِّيهَا غَابَةٌ مِنْ أَعْمِدَةٍ شَمْعِيَّةٍ صَغِيرَةٍ! وَبَيْنَهَا هَوَاءٌ يَمْنَعُ الْبَلَلَ.",
+      "text_subtitle": "تغطّيها غابة من أعمدة شمعية صغيرة! وبينها هواء يمنع البلل.",
+      "text_display": "غابة أعمدة شمعية",
+      "visual_description": "استعراض سينمائي قريب لغابة الأعمدة السداسية."
+    },
+    {
+      "id": "b5_ball",
+      "target_start_s": 21.8,
+      "text_tts_vocalized": "فَتَبْقَى الْقَطْرَةُ كَكُرَةٍ مُعَلَّقَةٍ! لَا تَلْمِسُ الْقَاعَ أَبَدًا.",
+      "text_subtitle": "فتبقى القطرة ككرة معلّقة! لا تلمس القاع أبداً.",
+      "text_display": "الماء يبقى كالكرة",
+      "visual_description": "حلقات هواء مضيئة تفصل اللؤلؤة عن القاع."
+    },
+    {
+      "id": "b6_clean",
+      "target_start_s": 27.2,
+      "text_tts_vocalized": "وَحِينَ تَمِيلُ، تَتَدَحْرَجُ وَتَصْحَبُ كُلَّ الْغُبَارِ مَعَهَا! أَلَيْسَتْ فِكْرَةً ذَكِيَّةً؟",
+      "text_subtitle": "وحين تميل، تتدحرج وتصحب كل الغبار معها! أليست فكرة ذكية؟",
+      "text_display": "يتدحرج ويأخذ الوسخ!",
+      "visual_description": "ميل الورقة وتدحرج الكرة مع الطين ثم عودة للبداية."
+    }
+  ],
+  "sfx_events": [
+    { "t": 0.4, "kind": "water_plink", "gain_db": -14 },
+    { "t": 10.6, "kind": "air_whoosh", "gain_db": -13 },
+    { "t": 16.2, "kind": "tick_click", "gain_db": -16 },
+    { "t": 22.0, "kind": "lock_snap", "gain_db": -16 },
+    { "t": 27.4, "kind": "water_plink", "gain_db": -15 }
+  ]
+}
