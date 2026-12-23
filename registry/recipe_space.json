@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "description": "Zero-red-line combinatorial production recipe space for Reels-Master-Factory Multi-Fidelity Bayesian + MAP-Elites optimization. Excludes music, female voices, libass karaoke, hard-banned TTS engines, and non-commercial runtimes.",
+  "hard_exclusions_verified": [
+    "zero_music_or_melody",
+    "male_arabic_voice_only",
+    "no_libass_for_arabic_karaoke",
+    "no_banned_tts_piper_tinyvoca_supertonic_taim_xtts_fasih_habibi",
+    "no_polyform_nc_ttf_home",
+    "no_people_faces_women_animals_sharp_tools_alcohol_smoking_religious_astronomy_evolution"
+  ],
+  "craft_slop_traps": {
+    "camera_language": ["static_pan_trap"],
+    "pacing_profile": ["stagnant_opening"],
+    "overlay_density": ["card_heavy_dashboard"]
+  },
+  "dimensions": {
+    "primary_style": {
+      "values": [
+        "cinematic_3d",
+        "scientific_simulation",
+        "macro_microscopic_journey",
+        "mechanical_cutaway",
+        "exploded_view",
+        "miniature_worlds",
+        "slow_motion",
+        "physics_experiments",
+        "visual_storytelling",
+        "optical_illusions",
+        "interactive_comparisons",
+        "advanced_motion_graphics",
+        "procedural_animation",
+        "photorealistic_object_rendering",
+        "stylized_3d",
+        "hybrid_visual_storytelling"
+      ],
+      "cost_mult": {
+        "cinematic_3d": 1.0,
+        "scientific_simulation": 0.95,
+        "macro_microscopic_journey": 1.05,
+        "mechanical_cutaway": 1.15,
+        "exploded_view": 1.2,
+        "miniature_worlds": 1.25,
+        "slow_motion": 1.05,
+        "physics_experiments": 0.95,
+        "visual_storytelling": 1.0,
+        "optical_illusions": 0.85,
+        "interactive_comparisons": 0.9,
+        "advanced_motion_graphics": 0.85,
+        "procedural_animation": 0.92,
+        "photorealistic_object_rendering": 1.35,
+        "stylized_3d": 1.1,
+        "hybrid_visual_storytelling": 1.0
+      },
+      "prior_craft": {
+        "cinematic_3d": 3.5,
+        "scientific_simulation": 2.5,
+        "macro_microscopic_journey": 3.2,
+        "mechanical_cutaway": 3.0,
+        "exploded_view": 2.8,
+        "miniature_worlds": 2.4,
+        "slow_motion": 3.1,
+        "physics_experiments": 2.6,
+        "visual_storytelling": 2.4,
+        "optical_illusions": 2.7,
+        "interactive_comparisons": 1.8,
+        "advanced_motion_graphics": -1.5,
+        "procedural_animation": 2.2,
+        "photorealistic_object_rendering": 3.4,
+        "stylized_3d": 2.4,
+        "hybrid_visual_storytelling": 2.9
+      }
+    },
+    "visual_engine": {
+      "values": ["webgl_3d", "blender_cli", "canvas2d"],
+      "base_cpu_render_min": {
+        "webgl_3d": 7.9,
+        "blender_cli": 650.0,
+        "canvas2d": 1.9
+      },
+      "prior_craft": {
+        "webgl_3d": 4.5,
+        "blender_cli": 5.0,
+        "canvas2d": -2.5
+      },
+      "evidence": {
+        "webgl_3d": "EXP-009: 2-worker parallel SwiftShader WebGL2 = 2.32 fps (473.63s for 1098 frames)",
+        "blender_cli": "EXP-007: Blender 4.0.2 Cycles CPU = 0.027 fps (~650 min per 35s reel)",
+        "canvas2d": "EXP-006: Playwright Canvas2D mjpeg pipe = 9.17-11.9 fps (~1.9 min per 35s reel)"
+      }
+    },
+    "hook_type": {
+      "values": [
+        "visual_paradox_slomo",
+        "contradiction",
+        "3d_tracking_chase",
+        "microscopic_plunge",
+        "counterintuitive_test",
+        "before_after_cutaway"
+      ],
+      "prior_craft": {
+        "visual_paradox_slomo": 4.0,
+        "contradiction": 0.5,
+        "3d_tracking_chase": 2.5,
+        "microscopic_plunge": 3.0,
+        "counterintuitive_test": 3.2,
+        "before_after_cutaway": 3.3
+      }
+    },
+    "camera_language": {
+      "values": [
+        "low_chase_dolly",
+        "scale_plunge_macro",
+        "orbital_arc_3quarter",
+        "locked_cross_section",
+        "split_world_slider",
+        "static_pan_trap"
+      ],
+      "prior_craft": {
+        "low_chase_dolly": 2.2,
+        "scale_plunge_macro": 2.8,
+        "orbital_arc_3quarter": 2.0,
+        "locked_cross_section": 1.8,
+        "split_world_slider": 2.8,
+        "static_pan_trap": -3.5
+      }
+    },
+    "pacing_profile": {
+      "values": [
+        "fast_kinetic_2s",
+        "dynamic_3s_4s",
+        "beat_locked_varied",
+        "slowmo_ramp_hybrid",
+        "stagnant_opening"
+      ],
+      "prior_craft": {
+        "fast_kinetic_2s": 1.8,
+        "dynamic_3s_4s": 2.0,
+        "beat_locked_varied": 3.8,
+        "slowmo_ramp_hybrid": 3.0,
+        "stagnant_opening": -4.0
+      }
+    },
+    "lighting_mood": {
+      "values": [
+        "dual_temp_rim_amber_cyan",
+        "dramatic_volumetric_key",
+        "clean_physical_studio",
+        "grazing_backlight_macro",
+        "flat_ambient_unlit"
+      ],
+      "prior_craft": {
+        "dual_temp_rim_amber_cyan": 3.0,
+        "dramatic_volumetric_key": 2.2,
+        "clean_physical_studio": 1.8,
+        "grazing_backlight_macro": 2.6,
+        "flat_ambient_unlit": -2.5
+      }
+    },
+    "overlay_density": {
+      "values": [
+        "minimal_hairline",
+        "single_callout_focal",
+        "moderate_editorial",
+        "card_heavy_dashboard"
+      ],
+      "prior_craft": {
+        "minimal_hairline": 3.2,
+        "single_callout_focal": 2.0,
+        "moderate_editorial": 0.2,
+        "card_heavy_dashboard": -3.5
+      }
+    },
+    "sfx_profile": {
+      "values": [
+        "physics_foley_dense",
+        "minimal_impact_cues",
+        "micro_ambience_clean",
+        "voice_only_dry"
+      ],
+      "prior_craft": {
+        "physics_foley_dense": 2.5,
+        "minimal_impact_cues": 1.0,
+        "micro_ambience_clean": 0.8,
+        "voice_only_dry": -1.5
+      }
+    },
+    "voice_backend": {
+      "values": [
+        "human_wav",
+        "voxcpm2_local",
+        "audar_gguf_local",
+        "silma_local",
+        "edge_tts_prototype",
+        "silent_master"
+      ],
+      "commercial_eligible": {
+        "human_wav": true,
+        "voxcpm2_local": true,
+        "audar_gguf_local": true,
+        "silma_local": true,
+        "edge_tts_prototype": false,
+        "silent_master": false
+      },
+      "voice_cpu_min": {
+        "human_wav": 0.1,
+        "voxcpm2_local": 6.5,
+        "audar_gguf_local": 1.5,
+        "silma_local": 3.5,
+        "edge_tts_prototype": 0.2,
+        "silent_master": 0.05
+      },
+      "adapter_status": {
+        "human_wav": "WIRED_OWNER_CONSENT_REQUIRED",
+        "voxcpm2_local": "BENCHMARKED_CPU_ADAPTER_PENDING",
+        "audar_gguf_local": "WIRED_HF_TOKEN_REQUIRED",
+        "silma_local": "WIRED_OWNER_REF_WAV_REQUIRED",
+        "edge_tts_prototype": "WIRED_PROTOTYPE_ONLY",
+        "silent_master": "WIRED_TIMING_ONLY"
+      },
+      "prior_craft": {
+        "human_wav": 3.0,
+        "voxcpm2_local": 2.2,
+        "audar_gguf_local": 2.0,
+        "silma_local": 1.2,
+        "edge_tts_prototype": 1.5,
+        "silent_master": -1.5
+      }
+    },
+    "caption_mode": {
+      "values": [
+        "pillow_karaoke_2_3w",
+        "pillow_karaoke_single_focus",
+        "pillow_clean_phrase"
+      ],
+      "prior_craft": {
+        "pillow_karaoke_2_3w": 1.8,
+        "pillow_karaoke_single_focus": 1.4,
+        "pillow_clean_phrase": 0.6
+      }
+    },
+    "duration_bucket": {
+      "values": [
+        "short_26_30s",
+        "sweet_spot_30_35s",
+        "deep_35_40s",
+        "extended_40_45s"
+      ],
+      "cost_mult": {
+        "short_26_30s": 0.8,
+        "sweet_spot_30_35s": 0.93,
+        "deep_35_40s": 1.07,
+        "extended_40_45s": 1.22
+      },
+      "prior_craft": {
+        "short_26_30s": 0.5,
+        "sweet_spot_30_35s": 1.5,
+        "deep_35_40s": 1.2,
+        "extended_40_45s": -0.5
+      }
+    },
+    "loop_strategy": {
+      "values": [
+        "seamless_crane_return",
+        "match_cut_bridge",
+        "question_callback_loop",
+        "hard_end_fade"
+      ],
+      "prior_craft": {
+        "seamless_crane_return": 2.2,
+        "match_cut_bridge": 1.5,
+        "question_callback_loop": 1.2,
+        "hard_end_fade": -2.0
+      }
+    }
+  },
+  "baseline_craft_intercept": 58.0,
+  "baseline_craft_noise_sigma": 4.2,
+  "prior_ridge_lambda": 3.0,
+  "notes": "Engineering priors encode documented findings from EXP-001 through EXP-009 only (never audience virality). Audience retention is modeled by a separate Head B posterior stamped COLD_START_UNVERIFIED until >= 10 real published rows exist in recipe_ledger.jsonl."
+}

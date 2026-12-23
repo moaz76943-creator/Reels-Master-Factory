@@ -97,6 +97,23 @@
   - **`Audar-TTS-V1-Flash` (`AudarAI Open License v1.0`):** رُفعت عينتا المعرض الرجالية غير المقيدة (`1WtQQDvVahIQCEb3ln3NrGT3jll23ZX5E`، `1S98FqY-Jb_ROoDk_7EHLNXR_grw5JqlA`) وأُضيف محوّل `audar_gguf_local` fail-closed إلى `voice_engine.py` و`build_reel.py` (ينتظر `HF_TOKEN` مجانياً لـ `neuphonic/neucodec`).
   - **رفض صريح:** `oguzeldereli/ttf-home` (`PolyForm Noncommercial 1.0.0`) و`oddadmix/Nabra-82M-v0.1` (صوت نسائي فقط).
 
+## EXP-010 — محاكي الوصفات الإحصائي متعدد الدقة (`Bayesian Ridge + MAP-Elites + Pareto`) وخادم MCP محلي + 3 مهارات (2026-12-23)
+- **الفرضية:** تطوير مقترح `MUSE` (محاكاة مليون تركيبة) لمعالجة 6 ثغرات حرجة: (1) انهيار القوالب المتكررة، (2) خلط جودة الصنعة ببيانات الجمهور الصفرية (`Goodhart's Law`)، (3) غياب اللايقين المعرفي التحليلي والمعايرة `LOO-CV`، (4) غياب مصفوفة التوافق وميزانية CPU وجبهة `Pareto`، (5) غياب القمع متعدد الدقة، (6) غياب عقد `MCP` والمهارات المشتركة.
+- **البناء:**
+  - `registry/recipe_space.json` (`12` بُعداً، `199,065,600` تركيبة خام، `0` خطوط حمراء، موازنة `prior_craft` عند `baseline=58.0` بعد اكتشاف انحراف `+69.3` على `R0001_v1` وتعديله!).
+  - `registry/recipe_ledger.jsonl`: مزروع بـ `8` تشغيلات فعلية فقط (`EXP-006..009`) وجميعها تختم `"audience_status": "UNKNOWN"`.
+  - `src/optimizer/recipe_simulator.py`: متجهي بـ NumPy نقي (استخلاص الشكل التربيعي `x^T A^-1 x` عبر فهرسة متناثرة دون مصفوفة `N x D` ضخمة)، رأس `Head A` للصنعة ورأس `Head B` للجمهور مفصول تماماً (`COLD_START_UNVERIFIED` حتى `>= 10` فيديوهات منشورة حقيقية)، `MAP-Elites (16 × 6 = 96)`، تنوع ضد `style_history.json`، وجبهة `Pareto` ثلاثية الأهداف.
+  - `src/mcp/factory_mcp_server.py`: خادم MCP `stdio` محلي بلا أي تبعيات (يدعم `Content-Length` وJSON-RPC السطري) بـ `6` أدوات: `simulate_recipes`, `validate_reel_spec`, `check_rights_gate`, `run_creative_critic`, `record_experiment`, `get_factory_status`.
+  - `3` مهارات قابلة لإعادة الاستخدام في `.agents/skills/`: `reels-factory-optimize`, `reels-factory-produce`, `reels-factory-audit` + دليل `docs/factory/MCP_AND_SKILLS_GUIDE.md`.
+- **نتائج القياس الحي (`N = 1,000,000`، وضع `publish`، ميزانية `<= 12 min CPU`، `seed=42`):**
+  - الزمن الفعلي: **`0.443s`** (**`2,258,419` وصفة/ثانية** على CPU فقط، `0` حصة AI).
+  - الناجي القابل للتنفيذ: **`124,754` (`12.48%`)** | المرفوض: `engine_style_incompatible=250,259`، `over_cpu_budget=337,128`، `non_commercial_voice=163,109`، `craft_slop_rejected=124,750`، **`red_line_violations=0`**.
+  - معايرة `Head A`: `n=8`، `LOO-MAE = 3.6141`، `LOO-Spearman = 0.9762` (مرتفع جزئياً لأنه يعتمد على `priors` مبنية من `EXP-001..009` وسيصبح مستقلاً تماماً عند `n >= 15–20`)، `beta = 1.65` (توسيع استكشاف تلقائي).
+  - معايرة `Head B` (الجمهور): **`COLD_START_UNVERIFIED` (`n=0/10`)** — لا توجد أي ادعاءات فيروسية كاذبة.
+  - تغطية `MAP-Elites`: **`96/96` (`100.0%`)** | جبهة **`Pareto`**: **`8`** أبطال غير مُسيطَر عليهم.
+  - أقوى 3 أنماط مرشحة متنوعة لـ `R0002` (تنوع `0.80`، تختلف جذرياً عن `R0001`): `mechanical_cutaway x microscopic_plunge` (`8.55 min`, `Pareto`), `hybrid_visual_storytelling x microscopic_plunge` (`7.45 min`, `Pareto`), `optical_illusions x before_after_cutaway` (`6.34 min`, `Pareto`).
+- **القرار:** **ADOPTED** كمسار تخطيط وفلترة قياسي لكل حساب `MUSE` قبل الإنتاج (لا يلغي الفحص البصري ولا سماع المالك ولا بوابات الحقوق).
+
 ## مؤجل صراحة (لا يُفتح بلا قرار)
 Pedalboard، DeepFilterNet، pyvips، resvg، Glaxnimate — واحدة تلو الأخرى عند حاجة سجل أخطاء. نماذج ثقيلة محلية مؤجلة لقيود CPU/RAM. أي أداة جدولة لا تؤخر تجربة المحتوى.
 
