@@ -1,0 +1,65 @@
+{
+ "title": "Crystallized honey is not spoiled",
+ "description": "Those pale crystals are glucose separating. Set the jar in a bowl of warm water, keep the water below the rim and never boiling, and stir as the crystals melt back in. Store honey sealed at room temperature and keep moisture out.",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#kitchenscience",
+  "#honey"
+ ],
+ "identity": "smart-glimpse-daily",
+ "slot": "12:00",
+ "timezone": "Asia/Amman",
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-26 OWNER FINAL ORDER internal deterministic >=85 preliminary screening only; NOT Gemini-approved yet - pending Gemini batch 1 (5of5) approval >=85 zero defects before any scheduling/publishing; no publish",
+ "gemini_approval": "pending - not approved yet",
+ "score": 100,
+ "score_breakdown": {
+  "gate_8of8": 60,
+  "structure": 15,
+  "images": 15,
+  "content_license_daily_use": 10
+ },
+ "sev0": 0,
+ "gate": "PASS 8/8 verified 2026-12-26: bitrate3124k freeze=False black=False maxshot2.42 I=-14.4 TP=-1.5 LRA=4.2 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions36 gap_ok unique12 hero_w_min0.696 hook_hero0.999 font94",
+ "measurements": {
+  "duration_s": 28.477,
+  "words": 74,
+  "wpm": 155.9,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "unique_images": 12,
+  "hero_w_min": 0.696,
+  "caption_font": 94,
+  "images": "Flow Nano Banana 3, 0 credits shown, sali97m@gmail.com, project cab88e38-47be-4dd6-b065-649f34ef67a8"
+ },
+ "sources": [
+  "National Honey Board honey crystallization guidance",
+  "Clemson Extension HGIC 0917 honey storage",
+  "Southern Cross University Crystallisation in Honey fact sheet",
+  "Flow Nano Banana 3 images 2026-12-26, 0 credits shown, sali97m@gmail.com"
+ ],
+ "sha256": "e3127085abbc05eb3556b9c3756f442b916e6c0c1eabd5eb25fcb5d12c6b0564",
+ "target_channel": {
+  "id": "CH3",
+  "handle": "deepfocus7547",
+  "platform": "youtube",
+  "slot": "20:00",
+  "timezone": "Asia/Amman"
+ },
+ "topic_key": "crystallized_honey_not_spoiled",
+ "dedup": {
+  "topic_key": "crystallized_honey_not_spoiled",
+  "sha256": "e3127085abbc05eb3556b9c3756f442b916e6c0c1eabd5eb25fcb5d12c6b0564",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "pending Gemini batch approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

@@ -1,0 +1,121 @@
+[
+ {
+  "slug": "golden_v1_microwave_bowl",
+  "title": "Why is the soup boiling, not the bowl?",
+  "status": "reserved_CH10_pending_gemini_approval_do_not_schedule",
+  "matrix": 92,
+  "sources": [
+   "FDA microwave ovens",
+   "DOE microwave heating booklet"
+  ],
+  "gate": "8/8 I=-14.1 TP=-1.6 LRA=3.8 WER=0 font94 hero_bottom_max=0.999",
+  "deterministic_score": 100,
+  "queue": "queue/smart-glimpse-daily/golden_v1_microwave_bowl.mp4",
+  "target_channel": {
+   "id": "CH10",
+   "handle": "smartglimpse.shorts",
+   "slot": "12:00"
+  },
+  "topic_key": "microwave_bowl_soup",
+  "gemini_status": "batch4: Gemini 90 conditional, sound UNKNOWN, zero Sev0; fixes applied, pending re-approval"
+ },
+ {
+  "slug": "metal_ice_en",
+  "title": "Why does colder metal melt ice faster?",
+  "status": "reserved_CH8_pending_gemini_approval_do_not_schedule",
+  "matrix": 90,
+  "sources": [
+   "Yale University Physics Lab Demonstrations 4B30.13 Melting Blocks",
+   "Purdue University Physics Demos 3B-05 Ice Melting Blocks",
+   "UC Santa Cruz Physics Demo Room Ice Melting Blocks"
+  ],
+  "gate": "8/8 I=-14.2 TP=-1.6 LRA=4.0 WER=0 font86 hero_w_min=0.776",
+  "deterministic_score": 100,
+  "queue": "queue/smart-glimpse-daily/metal_ice_melts_faster.mp4",
+  "target_channel": {
+   "id": "CH8",
+   "handle": "whyithappensclips",
+   "slot": "20:00"
+  },
+  "topic_key": "metal_ice_melts_faster",
+  "gemini_status": "batch4: Gemini 64 reject; fixes applied, pending re-approval"
+ },
+ {
+  "slug": "balloon_water_en",
+  "title": "Can a balloon bend falling water?",
+  "status": "reserved_CH7_pending_gemini_approval_do_not_schedule",
+  "matrix": 90,
+  "sources": [
+   "static electricity water-stream attraction: charged balloon attracts polar water molecules (standard physics demonstration)"
+  ],
+  "gate": "8/8 I=-14.0 TP=-1.0 LRA=4.4 WER=0 font96 hero_w_min=0.71 unique11",
+  "deterministic_score": 100,
+  "queue": "queue/smart-glimpse-daily/balloon_bends_water.mp4",
+  "target_channel": {
+   "id": "CH7",
+   "handle": "curious.every.day.1",
+   "slot": "12:00"
+  },
+  "topic_key": "balloon_bends_water",
+  "gemini_status": "batch4: Gemini 63 reject Sev0 water-touch; fixes applied, pending re-approval"
+ },
+ {
+  "slug": "tomato_bag_en",
+  "title": "Can a paper bag ripen tomatoes?",
+  "status": "reserved_CH4_pending_gemini_approval_do_not_schedule",
+  "matrix": 90,
+  "sources": [
+   "Nebraska Extension: paper bag for tomatoes (food.unl.edu/article/tomatoes/)",
+   "Maryland Extension: ethylene, bag with apple or banana",
+   "Flow Nano Banana 3 images 2026-12-26, 0 credits shown, sali97m@gmail.com"
+  ],
+  "gate": "8/8 I=-14.4 TP=-1.6 LRA=4.3 WER=0 font66 hero_w_min=0.892 unique12",
+  "deterministic_score": 100,
+  "queue": "queue/smart-glimpse-daily/paper_bag_ripens_tomatoes.mp4",
+  "target_channel": {
+   "id": "CH4",
+   "handle": "learnenglishdaily-m4h",
+   "slot": "12:00"
+  },
+  "topic_key": "paper_bag_ripens_tomatoes",
+  "gemini_status": "batch4: Gemini 70 reject Sev0 glyph; fixes applied, pending re-approval"
+ },
+ {
+  "slug": "honey_crystal_en",
+  "title": "Crystallized honey is not spoiled",
+  "status": "reserved_CH3_pending_gemini_approval_do_not_schedule",
+  "matrix": 90,
+  "sources": [
+   "National Honey Board honey crystallization guidance",
+   "Clemson Extension HGIC 0917 honey storage",
+   "Southern Cross University Crystallisation in Honey fact sheet",
+   "Flow Nano Banana 3 images 2026-12-26, 0 credits shown, sali97m@gmail.com"
+  ],
+  "gate": "PASS 8/8 verified 2026-12-26: bitrate3124k freeze=False black=False maxshot2.42 I=-14.4 TP=-1.5 LRA=4.2 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions36 gap_ok unique12 hero_w_min0.696 hook_hero0.999 font94",
+  "deterministic_score_preliminary": 100,
+  "queue": "queue/smart-glimpse-daily/crystallized_honey_not_spoiled.mp4",
+  "sha256": "e3127085abbc05eb3556b9c3756f442b916e6c0c1eabd5eb25fcb5d12c6b0564",
+  "target_channel": {
+   "id": "CH3",
+   "handle": "deepfocus7547",
+   "slot": "20:00"
+  },
+  "topic_key": "crystallized_honey_not_spoiled",
+  "gemini_status": "pending Gemini batch approval"
+ },
+ {
+  "slug": "bread_freezer_en",
+  "title": "Your fridge is making bread stale faster",
+  "status": "queued_pending_gemini_approval_smart-glimpse-daily_2000_batch2_1of5",
+  "matrix": 90,
+  "sources": [
+   "Cornell Extension bread storage: refrigerator speeds staling, freezer better",
+   "NDSU Extension freezing sliced bread",
+   "Flow Nano Banana 3 s01-s10 2026-12-26, 0 credits, sali97m@gmail.com, project 0221052d; s11/s12 Meta fallback announced (Flow usage limit)"
+  ],
+  "gate": "PASS 8/8 verified 2026-12-26: bitrate3192k freeze=False black=False maxshot2.70 I=-14.4 TP=-1.5 LRA=4.4 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions37 gap_ok unique12 hero_w_min0.769 hook_hero0.984 font94 dur28.50",
+  "deterministic_score_preliminary": 100,
+  "queue": "queue/smart-glimpse-daily/fridge_makes_bread_stale.mp4",
+  "sha256": "e5e874e2d5af947d46787ec1072fe8a1cd187d7a02376b2f95237ee393939efd"
+ }
+]

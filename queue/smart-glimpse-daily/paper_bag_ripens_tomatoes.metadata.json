@@ -1,0 +1,64 @@
+{
+ "title": "Can a paper bag ripen tomatoes?",
+ "description": "Put firm tomatoes in a paper bag with a ripe banana and fold the top loosely. The banana releases ethylene, the bag traps that ripening gas, and pale green shoulders turn deep red. Check daily, because ripe fruit spoils fast.",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#kitchenscience",
+  "#tomatoes"
+ ],
+ "identity": "smart-glimpse-daily",
+ "slot": "20:00",
+ "timezone": "Asia/Amman",
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-26 OWNER FINAL ORDER internal deterministic >=85 preliminary screening only; NOT Gemini-approved yet - pending Gemini batch approval >=85 zero defects before any scheduling/publishing; slot 20:00 (golden 12:00, metal 20:00, balloon 12:00 already queued); no publish",
+ "gemini_approval": "pending - not approved yet",
+ "score": 100,
+ "score_breakdown": {
+  "gate_8of8": 60,
+  "structure": 15,
+  "images": 15,
+  "content_license_daily_use": 10
+ },
+ "sev0": 0,
+ "gate": "PASS 8/8 verified 2026-12-26: bitrate3134k freeze=False black=False maxshot2.44 I=-14.4 TP=-1.6 LRA=4.3 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions37 gap_ok unique12 hero_w_min0.892 hook_hero0.913 font94",
+ "measurements": {
+  "duration_s": 28.007,
+  "words": 76,
+  "wpm": 162.8,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "unique_images": 12,
+  "hero_w_min": 0.892,
+  "caption_font": 66,
+  "images": "Flow Nano Banana 3, 0 credits shown, sali97m@gmail.com"
+ },
+ "sources": [
+  "Nebraska Extension: paper bag for tomatoes (food.unl.edu/article/tomatoes/)",
+  "Maryland Extension: ethylene, bag with apple or banana",
+  "Flow Nano Banana 3 images 2026-12-26, 0 credits shown, sali97m@gmail.com"
+ ],
+ "sha256": "a1cc16d54e57ca6314c374b7bf83c9934fbe5fe7c7220b4b13060bd46714cf1a",
+ "target_channel": {
+  "id": "CH4",
+  "handle": "learnenglishdaily-m4h",
+  "platform": "youtube",
+  "slot": "12:00",
+  "timezone": "Asia/Amman"
+ },
+ "topic_key": "paper_bag_ripens_tomatoes",
+ "dedup": {
+  "topic_key": "paper_bag_ripens_tomatoes",
+  "sha256": "a1cc16d54e57ca6314c374b7bf83c9934fbe5fe7c7220b4b13060bd46714cf1a",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "batch4: Gemini 70 reject Sev0 glyph; fixes applied, pending re-approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

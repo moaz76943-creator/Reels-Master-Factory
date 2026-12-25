@@ -1,0 +1,60 @@
+{
+ "description": "A cool rim never proves cool food. Stir well, pause, and check the center. One useful idea every day.",
+ "gate": "PASS 8/8 verified 2026-12-25: bitrate3170k freeze=False black=False maxshot2.40 I=-14.1 TP=-1.6 LRA=3.8 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions37 gap_ok unique12 hero_w_min0.994 hook_hero0.999 font94",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#microwave",
+  "#kitchenscience"
+ ],
+ "identity": "smart-glimpse-daily",
+ "measurements": {
+  "duration_s": 27.6,
+  "hero_w_min": 0.994,
+  "unique_images": 12,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "words": 74,
+  "wpm": 160.9
+ },
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-25 OWNER OVERRIDE deterministic >=85 zero defects; no instant publish; APIs scheduling only",
+ "score": 100,
+ "score_breakdown": {
+  "content_license_daily_use": 10,
+  "gate_8of8": 60,
+  "images": 15,
+  "structure": 15
+ },
+ "sev0": 0,
+ "sha256": "04fe89d4a4d3b364a76ba7439d387b2a2e3c0b42e43fe7e1c7d4f4eb32d3b479",
+ "slot": "12:00",
+ "sources": [
+  "FDA microwave ovens",
+  "DOE microwave heating booklet"
+ ],
+ "timezone": "Asia/Amman",
+ "title": "Why is the soup boiling, not the bowl?",
+ "target_channel": {
+  "id": "CH10",
+  "handle": "smartglimpse.shorts",
+  "platform": "youtube",
+  "slot": "12:00",
+  "timezone": "Asia/Amman"
+ },
+ "topic_key": "microwave_bowl_soup",
+ "dedup": {
+  "topic_key": "microwave_bowl_soup",
+  "sha256": "04fe89d4a4d3b364a76ba7439d387b2a2e3c0b42e43fe7e1c7d4f4eb32d3b479",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "batch4: Gemini 90 conditional, sound UNKNOWN, zero Sev0; fixes applied, pending re-approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

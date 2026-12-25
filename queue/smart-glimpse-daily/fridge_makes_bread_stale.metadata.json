@@ -1,0 +1,56 @@
+{
+ "title": "Your fridge is making bread stale faster",
+ "description": "Bread firms as starch crystals realign, and that staling peaks near refrigerator temperature. Keep today's loaf sealed at room temperature, slice and freeze the rest while fresh, then put frozen slices straight into the toaster.",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#kitchenscience",
+  "#bread"
+ ],
+ "identity": "smart-glimpse-daily",
+ "slot": "20:00",
+ "timezone": "Asia/Amman",
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-26 OWNER FINAL ORDER internal deterministic >=85 preliminary screening only; NOT Gemini-approved yet - pending Gemini batch 2 (1of5) approval >=85 zero defects before any scheduling/publishing; no publish",
+ "gemini_approval": "pending - not approved yet",
+ "score": 100,
+ "score_breakdown": {
+  "gate_8of8": 60,
+  "structure": 15,
+  "images": 15,
+  "content_license_daily_use": 10
+ },
+ "sev0": 0,
+ "gate": "PASS 8/8 verified 2026-12-26: bitrate3192k freeze=False black=False maxshot2.70 I=-14.4 TP=-1.5 LRA=4.4 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions37 gap_ok unique12 hero_w_min0.769 hook_hero0.984 font94 dur28.50",
+ "measurements": {
+  "duration_s": 28.5,
+  "words": 73,
+  "wpm": 153.7,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "unique_images": 12,
+  "hero_w_min": 0.769,
+  "caption_font": 94,
+  "images": "Flow Nano Banana 3 s01-s10, 0 credits shown, sali97m@gmail.com, project 0221052d-d31c-48cb-b1b5-68783c3e3ac3; s11/s12 Meta Image fallback announced after Flow usage limit (not charged)"
+ },
+ "sources": [
+  "Cornell Extension bread storage: refrigerator speeds staling, freezer better",
+  "NDSU Extension freezing sliced bread"
+ ],
+ "sha256": "e5e874e2d5af947d46787ec1072fe8a1cd187d7a02376b2f95237ee393939efd",
+ "topic_key": "fridge_makes_bread_stale",
+ "dedup": {
+  "topic_key": "fridge_makes_bread_stale",
+  "sha256": "e5e874e2d5af947d46787ec1072fe8a1cd187d7a02376b2f95237ee393939efd",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "pending Gemini batch 2 approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

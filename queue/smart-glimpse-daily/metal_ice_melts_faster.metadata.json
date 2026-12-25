@@ -1,0 +1,62 @@
+{
+ "title": "Why does colder metal melt ice faster?",
+ "description": "Both blocks start at room temperature. Aluminum only feels colder because it moves heat faster, so its ice collapses first. A metal tray thaws frozen food faster, but never leave perishable food sitting out.",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#physics",
+  "#kitchenscience"
+ ],
+ "identity": "smart-glimpse-daily",
+ "slot": "20:00",
+ "timezone": "Asia/Amman",
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-25 OWNER OVERRIDE deterministic >=85 zero defects; no instant publish; APIs scheduling only",
+ "score": 100,
+ "score_breakdown": {
+  "gate_8of8": 60,
+  "structure": 15,
+  "images": 15,
+  "content_license_daily_use": 10
+ },
+ "sev0": 0,
+ "gate": "PASS 8/8 verified 2026-12-26: bitrate3118k freeze=False black=False maxshot2.38 I=-14.2 TP=-1.6 LRA=4.0 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions35 gap_ok unique12 hero_w_min0.776 hook_hero0.999 font86",
+ "measurements": {
+  "duration_s": 27.772,
+  "words": 76,
+  "wpm": 164.2,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "unique_images": 12,
+  "hero_w_min": 0.776,
+  "images": "Flow Nano Banana 3, 0 credits shown, sali97m@gmail.com"
+ },
+ "sources": [
+  "Yale University Physics Lab Demonstrations 4B30.13 Melting Blocks",
+  "Purdue University Physics Demos 3B-05 Ice Melting Blocks",
+  "UC Santa Cruz Physics Demo Room Ice Melting Blocks"
+ ],
+ "sha256": "67d2e19ee3bd492fd8680b7fc7721a8d4f1d5c97f670e25a99996702df6bedb0",
+ "target_channel": {
+  "id": "CH8",
+  "handle": "whyithappensclips",
+  "platform": "youtube",
+  "slot": "20:00",
+  "timezone": "Asia/Amman"
+ },
+ "topic_key": "metal_ice_melts_faster",
+ "dedup": {
+  "topic_key": "metal_ice_melts_faster",
+  "sha256": "67d2e19ee3bd492fd8680b7fc7721a8d4f1d5c97f670e25a99996702df6bedb0",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "batch4: Gemini 64 reject; fixes applied, pending re-approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

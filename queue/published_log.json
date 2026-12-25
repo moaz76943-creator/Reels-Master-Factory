@@ -1,0 +1,4 @@
+{
+ "rule": "Append {topic_key, sha256, target_channel, platform, published_at} on every publish; dedup check topic+sha256 before render/upload",
+ "entries": []
+}

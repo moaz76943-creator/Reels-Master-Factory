@@ -1,0 +1,60 @@
+{
+ "title": "Can a balloon bend falling water?",
+ "description": "Rub a balloon on wool and it gains a negative charge. Water molecules have positive and negative ends, so the positive ends turn toward the balloon and pull the whole stream sideways. Humidity leaks the charge away, so dry air makes it strongest.",
+ "hashtags": [
+  "#science",
+  "#shorts",
+  "#physics",
+  "#staticelectricity"
+ ],
+ "identity": "smart-glimpse-daily",
+ "slot": "12:00",
+ "timezone": "Asia/Amman",
+ "platforms": [
+  "facebook",
+  "instagram",
+  "pinterest",
+  "youtube",
+  "tiktok"
+ ],
+ "queued": "2026-12-26 OWNER OVERRIDE deterministic >=85 zero defects; slot 12:00 after golden/metal 12:00+20:00 to avoid collision; no instant publish; APIs scheduling only",
+ "score": 100,
+ "score_breakdown": {
+  "gate_8of8": 60,
+  "structure": 15,
+  "images": 15,
+  "content_license_daily_use": 10
+ },
+ "sev0": 0,
+ "gate": "PASS 8/8 verified 2026-12-26: bitrate3099k freeze=False black=False maxshot2.70 I=-14.0 TP=-1.0 LRA=4.4 tail0.25 WER=0 pivot_missing=[] cut_dev0.000 captions38 gap_ok unique11 hero_w_min0.71 hook_hero0.944 font96",
+ "measurements": {
+  "duration_s": 27.571,
+  "words": 75,
+  "wpm": 163.2,
+  "voice": "am_michael 1.05",
+  "wer": 0.0,
+  "unique_images": 11,
+  "hero_w_min": 0.71,
+  "images": "Flow Nano Banana 3, 0 credits shown, sali97m@gmail.com, 12 generated, s12 dropped (rembg hero<0.65), s11 tight crop reused"
+ },
+ "sources": [
+  "static electricity water-stream attraction: charged balloon attracts polar water molecules (standard physics demonstration)"
+ ],
+ "sha256": "20549d39d2085429868f616281300c2152385c4e68ad48c4f35163de9c5177f0",
+ "target_channel": {
+  "id": "CH7",
+  "handle": "curious.every.day.1",
+  "platform": "youtube",
+  "slot": "12:00",
+  "timezone": "Asia/Amman"
+ },
+ "topic_key": "balloon_bends_water",
+ "dedup": {
+  "topic_key": "balloon_bends_water",
+  "sha256": "20549d39d2085429868f616281300c2152385c4e68ad48c4f35163de9c5177f0",
+  "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+ },
+ "gemini_status": "batch4: Gemini 63 reject Sev0 water-touch; fixes applied, pending re-approval",
+ "scheduling_status": "pending_gemini_approval_do_not_schedule",
+ "upload_route": "GitHub Actions only (reels-auto-publisher); no direct agent upload/scheduling"
+}

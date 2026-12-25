@@ -1,0 +1,81 @@
+{
+ "rule": "Reserve topic before render with exactly one target_channel; one reel to one YouTube channel only; cross-post different platforms allowed; Actions only upload/schedule",
+ "channels": {
+  "CH1": "hikmakulyawm (Arabic)",
+  "CH2": "offscriptdailyfacts",
+  "CH3": "deepfocus7547",
+  "CH4": "learnenglishdaily-m4h (Learn English A2-B1)",
+  "CH5": "offscriptfacts",
+  "CH6": "hikmakulyawm1 (Arabic)",
+  "CH7": "curious.every.day.1",
+  "CH8": "whyithappensclips",
+  "CH9": "lamha.thakiya",
+  "CH10": "smartglimpse.shorts"
+ },
+ "basics_first": [
+  "CH10",
+  "CH8",
+  "CH4",
+  "CH3"
+ ],
+ "slots": [
+  "12:00",
+  "20:00"
+ ],
+ "timezone": "Asia/Amman",
+ "reservations": [
+  {
+   "topic_key": "microwave_bowl_soup",
+   "slug": "golden_v1_microwave_bowl",
+   "target_channel": "CH10",
+   "handle": "smartglimpse.shorts",
+   "slot": "12:00",
+   "status": "reserved_pending_gemini_approval",
+   "sha256_current_queue_file": "04fe89d4a4d3b364a76ba7439d387b2a2e3c0b42e43fe7e1c7d4f4eb32d3b479"
+  },
+  {
+   "topic_key": "metal_ice_melts_faster",
+   "slug": "metal_ice_melts_faster",
+   "target_channel": "CH8",
+   "handle": "whyithappensclips",
+   "slot": "20:00",
+   "status": "reserved_pending_gemini_approval",
+   "sha256_current_queue_file": "67d2e19ee3bd492fd8680b7fc7721a8d4f1d5c97f670e25a99996702df6bedb0"
+  },
+  {
+   "topic_key": "paper_bag_ripens_tomatoes",
+   "slug": "paper_bag_ripens_tomatoes",
+   "target_channel": "CH4",
+   "handle": "learnenglishdaily-m4h",
+   "slot": "12:00",
+   "status": "reserved_pending_gemini_approval",
+   "sha256_current_queue_file": "a1cc16d54e57ca6314c374b7bf83c9934fbe5fe7c7220b4b13060bd46714cf1a"
+  },
+  {
+   "topic_key": "crystallized_honey_not_spoiled",
+   "slug": "crystallized_honey_not_spoiled",
+   "target_channel": "CH3",
+   "handle": "deepfocus7547",
+   "slot": "20:00",
+   "status": "reserved_pending_gemini_approval",
+   "sha256_current_queue_file": "e3127085abbc05eb3556b9c3756f442b916e6c0c1eabd5eb25fcb5d12c6b0564"
+  },
+  {
+   "topic_key": "balloon_bends_water",
+   "slug": "balloon_bends_water",
+   "target_channel": "CH7",
+   "handle": "curious.every.day.1",
+   "slot": "12:00",
+   "status": "reserved_pending_gemini_approval",
+   "sha256_current_queue_file": "20549d39d2085429868f616281300c2152385c4e68ad48c4f35163de9c5177f0"
+  },
+  {
+   "topic_key": "cold_glass_condensation",
+   "slug": "cold_glass_en",
+   "target_channel": "CH2",
+   "handle": "offscriptdailyfacts",
+   "slot": "12:00",
+   "status": "reserved_before_render_pending_gemini_approval"
+  }
+ ]
+}
