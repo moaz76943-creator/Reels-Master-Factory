@@ -30,8 +30,9 @@
    "target_channel": "CH10",
    "handle": "smartglimpse.shorts",
    "slot": "12:00",
-   "status": "reserved_pending_gemini_approval",
-   "sha256_current_queue_file": "04fe89d4a4d3b364a76ba7439d387b2a2e3c0b42e43fe7e1c7d4f4eb32d3b479"
+   "status": "approved_gemini_conditional_audio_verified_ready_for_actions",
+   "sha256_current_queue_file": "c70e09d5b447f99649176225a40a391d9e254b6dbcc8e836b99bdc8ddae24879",
+   "gemini_round2_score": 93
   },
   {
    "topic_key": "metal_ice_melts_faster",
@@ -39,26 +40,9 @@
    "target_channel": "CH8",
    "handle": "whyithappensclips",
    "slot": "20:00",
-   "status": "reserved_pending_gemini_approval",
-   "sha256_current_queue_file": "67d2e19ee3bd492fd8680b7fc7721a8d4f1d5c97f670e25a99996702df6bedb0"
-  },
-  {
-   "topic_key": "paper_bag_ripens_tomatoes",
-   "slug": "paper_bag_ripens_tomatoes",
-   "target_channel": "CH4",
-   "handle": "learnenglishdaily-m4h",
-   "slot": "12:00",
-   "status": "reserved_pending_gemini_approval",
-   "sha256_current_queue_file": "a1cc16d54e57ca6314c374b7bf83c9934fbe5fe7c7220b4b13060bd46714cf1a"
-  },
-  {
-   "topic_key": "crystallized_honey_not_spoiled",
-   "slug": "crystallized_honey_not_spoiled",
-   "target_channel": "CH3",
-   "handle": "deepfocus7547",
-   "slot": "20:00",
-   "status": "reserved_pending_gemini_approval",
-   "sha256_current_queue_file": "e3127085abbc05eb3556b9c3756f442b916e6c0c1eabd5eb25fcb5d12c6b0564"
+   "status": "approved_gemini_conditional_audio_verified_ready_for_actions",
+   "sha256_current_queue_file": "e4d6cf5d6d5b9b37a8020065750754dcc3c6d4cbb4a718bd75b49f2340029f7b",
+   "gemini_round2_score": 88
   },
   {
    "topic_key": "balloon_bends_water",
@@ -66,16 +50,143 @@
    "target_channel": "CH7",
    "handle": "curious.every.day.1",
    "slot": "12:00",
-   "status": "reserved_pending_gemini_approval",
-   "sha256_current_queue_file": "20549d39d2085429868f616281300c2152385c4e68ad48c4f35163de9c5177f0"
+   "status": "approved_gemini_86_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "3c76a23f6e4cbfde2306f2c45be2f899e881fe7459bf3a7db050c5f4758847d9",
+   "gemini_score": 86
+  },
+  {
+   "topic_key": "paper_bag_ripens_tomatoes",
+   "slug": "paper_bag_ripens_tomatoes",
+   "target_channel": "CH4",
+   "handle": "learnenglishdaily-m4h",
+   "slot": "12:00",
+   "status": "approved_gemini_89_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "fb41942d51d2622f2ba3d21f1f212d80429034743661d7d4c3e18dfe67540131",
+   "gemini_score": 89
+  },
+  {
+   "topic_key": "crystallized_honey_not_spoiled",
+   "slug": "crystallized_honey_not_spoiled",
+   "target_channel": "CH3",
+   "handle": "deepfocus7547",
+   "slot": "20:00",
+   "status": "approved_gemini_conditional_audio_verified_ready_for_actions",
+   "sha256_current_queue_file": "18e1f234b19b65f7d84759419895a55b3c1a9582363111e09286b5e6afee0191",
+   "gemini_round2_score": 87
+  },
+  {
+   "topic_key": "fridge_makes_bread_stale",
+   "slug": "fridge_makes_bread_stale",
+   "target_channel": "CH5",
+   "handle": "offscriptfacts",
+   "slot": "20:00",
+   "status": "approved_gemini_conditional_audio_verified_ready_for_actions",
+   "sha256_current_queue_file": "b012f4dba65ad14358dda5c27de9d3a62e09e653622b30a6401bcc88107cb117",
+   "gemini_round2_score": 87
   },
   {
    "topic_key": "cold_glass_condensation",
-   "slug": "cold_glass_en",
+   "slug": "why_cold_glass_sweats",
    "target_channel": "CH2",
    "handle": "offscriptdailyfacts",
    "slot": "12:00",
-   "status": "reserved_before_render_pending_gemini_approval"
+   "status": "approved_gemini_90_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "27e019581fc8fd203534394f57dde40fb0e93b9e9ca06eba43cedc2b757d83b6",
+   "gemini_score": 90
+  },
+  {
+   "topic_key": "salt_melts_ice_brine",
+   "slug": "salt_melts_ice",
+   "target_channel": "CH9",
+   "handle": "lamha.thakiya",
+   "slot": "20:00",
+   "status": "approved_gemini_86_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "ce8099dfe512fcc1d90ab87beb6d518feb0b40173f0540d11df5dae15bed23b8",
+   "deterministic_score": 100,
+   "gemini_score": 86
+  },
+  {
+   "topic_key": "popcorn_pressure_cooker",
+   "slug": "popcorn_pressure_cooker",
+   "target_channel": "CH10",
+   "handle": "smartglimpse.shorts",
+   "slot": "20:00",
+   "status": "approved_gemini_93_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "bae5c975a025719a130d925da1485115d5919f896ac9eacff8d553e1de9826db",
+   "deterministic_score": 100,
+   "gemini_score": 93
+  },
+  {
+   "topic_key": "onion_tear_gas",
+   "slug": "onion_tear_gas",
+   "target_channel": "CH8",
+   "handle": "whyithappensclips",
+   "slot": "12:00",
+   "status": "approved_gemini_89_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "bc937f17857155871558e3ab836c42e0fb4c65faab6894856cc14ac1ab276406",
+   "deterministic_score": 100,
+   "gemini_score": 89
+  },
+  {
+   "topic_key": "water_drop_stone_persistence",
+   "slug": "water_drop_stone",
+   "target_channel": "CH1",
+   "handle": "hikmakulyawm",
+   "slot": "12:00",
+   "status": "approved_gemini_92_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "64d81beaa6be147850c3c2bc589563bb6ff6ca449e5b52900b4c5b69e8d87aef",
+   "deterministic_score": 100,
+   "gemini_score": 92
+  },
+  {
+   "topic_key": "strong_words_not_very_good",
+   "slug": "strong_words_not_very_good",
+   "target_channel": "CH4",
+   "handle": "learnenglishdaily-m4h",
+   "slot": "20:00",
+   "status": "approved_gemini_91_zero_sev0_ready_for_actions",
+   "sha256_current_queue_file": "6cc78d340f861e972cd29ca493c3cd421d1e55688260a2e88abf2e6034f618eb",
+   "deterministic_score": 100,
+   "gemini_score": 91
+  },
+  {
+   "topic_key": "hourglass_time_never_returns",
+   "slug": "hourglass_time_ar",
+   "target_channel": "CH6",
+   "handle": "hikmakulyawm1",
+   "slot": "20:00",
+   "status": "preliminary_gate_pass_pending_gemini_batch_1_of_5",
+   "sha256_current_queue_file": "70d327551d3cb8545e35fc96e2de5f1b3c6707fe9547ff61ce13b36480d8fbd7",
+   "deterministic_score": 100
+  },
+  {
+   "topic_key": "phone_face_down_focus_blocks",
+   "slug": "phone_face_down_focus",
+   "target_channel": "CH3",
+   "handle": "deepfocus7547",
+   "slot": "12:00",
+   "status": "preliminary_gate_pass_pending_gemini_batch_2_of_5",
+   "sha256_current_queue_file": "dd057f4132912c5b2c4d2d7e6197677cdd4d4757529a2179ce40bcc344f3fa03",
+   "deterministic_score": 100
+  },
+  {
+   "topic_key": "mirror_fog_soap_film",
+   "slug": "mirror_fog_soap_trick",
+   "target_channel": "CH2",
+   "handle": "offscriptdailyfacts",
+   "slot": "12:00",
+   "status": "preliminary_gate_pass_pending_gemini_batch_3_of_5_do_not_schedule",
+   "gemini_batch": "next 3/5 pending",
+   "sha256_current_queue_file": "065a3d679a825e8e92d55ccd06c60c70bd5ca74bcf5a4c6af7e58dd1a02a82ce"
+  },
+  {
+   "topic_key": "orange_juice_toothpaste_bitter",
+   "slug": "orange_juice_toothpaste_bitter",
+   "target_channel": "CH5",
+   "handle": "offscriptfacts",
+   "slot": "12:00",
+   "status": "reserved_before_render_cycle_20261226_1252",
+   "deterministic_score": null
   }
  ]
 }

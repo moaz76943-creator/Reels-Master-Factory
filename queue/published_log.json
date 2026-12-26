@@ -1,4 +1,38 @@
-{
- "rule": "Append {topic_key, sha256, target_channel, platform, published_at} on every publish; dedup check topic+sha256 before render/upload",
- "entries": []
-}
+[
+ {
+  "topic": "microwave_bowl_soup",
+  "sha256": "67bd42699219cc1c22ee23d21a3cd5ac703354955f2966b42e7a8fea1835f118",
+  "channel": "CH10",
+  "url": "https://www.youtube.com/shorts/4T8Pz70UXnU",
+  "file": "golden_v1_microwave_bowl.mp4",
+  "slot": "12:00",
+  "ts_utc": "2026-12-26T09:57:11Z"
+ },
+ {
+  "topic": "balloon_bends_water",
+  "sha256": "3c76a23f6e4cbfde2306f2c45be2f899e881fe7459bf3a7db050c5f4758847d9",
+  "channel": "CH7",
+  "url": "https://www.youtube.com/shorts/DhQLwULQsNY",
+  "file": "balloon_bends_water.mp4",
+  "slot": "12:00",
+  "ts_utc": "2026-12-26T09:57:11Z"
+ },
+ {
+  "topic": "paper_bag_ripens_tomatoes",
+  "sha256": "fb41942d51d2622f2ba3d21f1f212d80429034743661d7d4c3e18dfe67540131",
+  "channel": "CH5",
+  "url": "https://www.youtube.com/shorts/z8xUPp3UOXs",
+  "file": "paper_bag_ripens_tomatoes.mp4",
+  "slot": "12:00",
+  "ts_utc": "2026-12-26T09:57:11Z"
+ },
+ {
+  "topic": "cold_glass_condensation",
+  "sha256": "27e019581fc8fd203534394f57dde40fb0e93b9e9ca06eba43cedc2b757d83b6",
+  "channel": "CH2",
+  "url": "https://www.youtube.com/shorts/Id-paCi7CZ0",
+  "file": "why_cold_glass_sweats.mp4",
+  "slot": "12:00",
+  "ts_utc": "2026-12-26T09:57:11Z"
+ }
+]

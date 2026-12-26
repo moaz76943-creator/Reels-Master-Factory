@@ -25,29 +25,25 @@ else:
 V=json.load(open(os.path.join(outdir,"voice.json")))
 BOUNDS,TOTAL=V["bounds"],V["total"]
 SHOTS=job["shots"]  # 13 shots, cuts at word ends nearest ideal spacing
-loop_img=job["shots"][0]
+loop_img=job.get("loop_shot",job["shots"][0])
 speech_end=BOUNDS[-1][1]; n=len(SHOTS)
 word_ends=sorted(w["end"] for w in V["words"])
 cuts=[0.0]
 for i in range(1,n):
-    ideal=speech_end*i/n
+    ideal=cuts[-1]+(speech_end-cuts[-1])/(n-i+1)  # remaining-spacing: anchor cuts stay monotonic
+    anchor=SHOTS[i].get("anchor_word")
+    if anchor:  # scene sync to faster-whisper word (Gemini honey/fridge): cut just before anchor word
+        _aw=[w for w in V["words"] if w["w"].strip(".,?!;,-").lower()==anchor.lower() and cuts[-1]+0.35<w["start"]<speech_end-0.6]
+        if _aw:
+            _w=min(_aw,key=lambda w:abs(w["start"]-float(SHOTS[i].get("anchor_at",ideal))))
+            _prev=[e for e in word_ends if e<=_w["start"]]
+            cuts.append(min(_w["start"]-0.02,(_prev[-1]+0.03) if _prev else _w["start"]-0.02))
+            print("anchor",i,anchor,"cut",round(cuts[-1],2),"word_start",round(_w["start"],2),flush=True)
+            continue
     cuts.append(min(word_ends,key=lambda e:abs(e-ideal)))
 cuts+=[speech_end,TOTAL]
 INTERVALS=[(cuts[i],cuts[i+1]) for i in range(len(SHOTS))]+[(cuts[-2],cuts[-1])]
 SHOT_OF=list(range(len(SHOTS)))+[-1]  # interval -> shot index (-1 = loop return)
-_max_shot=float(job.get("max_shot",0) or 0)
-if _max_shot:  # split static shots > max_shot at a word end (Gemini batch4 balloon/tomato <=2.2s)
-    _changed=True
-    while _changed:
-        _changed=False
-        for _i in range(len(INTERVALS)-1):
-            _a,_b=INTERVALS[_i]
-            if _b-_a>_max_shot:
-                _cands=[e for e in word_ends if _a+0.7<e<_b-0.7]
-                if _cands:
-                    _m=min(_cands,key=lambda e:abs(e-(_a+_b)/2))
-                    INTERVALS[_i:_i+1]=[(_a,_m),(_m,_b)]; SHOT_OF[_i:_i+1]=[SHOT_OF[_i],SHOT_OF[_i]]
-                    _changed=True; break
 print("intervals",[(round(a,2),round(b,2)) for a,b in INTERVALS],"total",TOTAL)
 
 def crop_resize(img,box):
@@ -77,6 +73,9 @@ for sh in SHOTS+[loop_img]:
     red=((a[...,0]>110)&(a[...,0]-a[...,1]>45)&(a[...,0]-a[...,2]>45))
     red_blur=np.asarray(Image.fromarray((red*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))).astype(np.float32)/255.0
     if (m>0.5).mean()<0.15: m=np.maximum(m,red_blur)
+    if (m>0.5).mean()<0.15:  # transparent hero (glass/droplets): rembg fg~0, use luminance saliency vs dark bg
+        lum=a.mean(axis=2); sal=np.asarray(Image.fromarray(((lum>55)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))).astype(np.float32)/255.0
+        m=np.maximum(m,sal)
     ys,xs=np.where(red)
     if len(xs)<200:  # no red hero (non-soup job): anchor HUD to rembg mask bbox
         ys,xs=np.where(m>0.5)
@@ -84,7 +83,10 @@ for sh in SHOTS+[loop_img]:
     fy,fx=np.where(m>0.5)
     hero_w=float((fx.max()-fx.min())/W) if len(fx) else 0
     hb=(float(fx.min()/W),float(fy.min()/H),float(fx.max()/W),float(fy.max()/H)) if len(fx) else (0,0,0,0)
-    layers[key]=dict(base=base,mask=m,soup=red_blur,bbox=(float(x0),float(y0),float(x1),float(y1)),hero_bbox=hb,
+    _raw=Image.open(os.path.join(imgdir,sh["image"])).convert("L").resize((9,8)); _px=list(_raw.getdata()); _dh=0
+    for _y in range(8):
+        for _x in range(8): _dh=(_dh<<1)|(_px[_y*9+_x]>_px[_y*9+_x+1])
+    layers[key]=dict(base=base,mask=m,soup=red_blur,bbox=(float(x0),float(y0),float(x1),float(y1)),hero_bbox=hb,dhash=f"{_dh:016x}",
         centroid=(float(xs.mean()),float(ys.mean())),hero_w=hero_w,fg=float((m>0.5).mean()))
     print("layer",sh["image"],"fg",round(layers[key]["fg"],3),"hero_w",round(hero_w,3),flush=True)
 
@@ -105,21 +107,26 @@ print("hud done",flush=True)
 # 4) captions karaoke \kf gold, clipped at cuts
 words=V["words"]; groups=[]
 from PIL import ImageFont as _IF
-_f94=_IF.truetype(os.path.join(ROOT,"assets/fonts/Inter-Bold.ttf"),94)
-def _capw(ws): return _f94.getlength(" ".join(x["w"].strip(".,?!") for x in ws))
+_LANG=job.get("lang","en"); _FONT_FILE="NotoSansArabic-Bold.ttf" if _LANG=="ar" else "Inter-Bold.ttf"
+_f94=_IF.truetype(os.path.join(ROOT,"assets/fonts",_FONT_FILE),94)
+def _capw(ws): return _f94.getlength(" ".join(x["w"].strip(".,?!;؟،؛").lstrip("-") for x in ws))
+_sent_ends=set(); _acc=0
+for _sent in job["sentences"]:
+    _acc+=len(_sent.replace("-"," ").split()); _sent_ends.add(_acc-1)
+_widx={id(w):i for i,w in enumerate(words)}
 for si,(a,b) in enumerate(INTERVALS[:-1]):
     sw=[w for w in words if a-0.02<=w["start"]<b-0.02]; cur=[]
     for w in sw:
         trial=cur+[w]
         if cur and (len(trial)>3 or _capw(trial)>770): groups.append((si,cur)); cur=[w]
         else: cur=trial
-        if w["w"].rstrip().endswith((".","?","!")):  # caption break at sentence punctuation (Gemini batch4)
+        if w["w"].rstrip().endswith((".","?","!",";",",","؟","،")) or _widx.get(id(w)) in _sent_ends:  # caption break at sentence end (Gemini batch4 + water_drop)
             groups.append((si,cur)); cur=[]
     if cur: groups.append((si,cur))
 # merge groups whose ASR start collides with next (zero-duration word, e.g. Aluminum/continuously same start) -> caption overlap
 _merged=[]
 for _si,_g in groups:
-    if _merged and _merged[-1][0]==_si and _g[0]["start"]-_merged[-1][1][0]["start"]<0.25 and not _merged[-1][1][-1]["w"].rstrip().endswith((".","?","!")) and _capw(_merged[-1][1]+_g)<=770:
+    if _merged and _merged[-1][0]==_si and _g[0]["start"]-_merged[-1][1][0]["start"]<0.25 and not _merged[-1][1][-1]["w"].rstrip().endswith((".","?","!",";",",","؟","،")) and _capw(_merged[-1][1]+_g)<=770:
         _merged[-1]=(_si,_merged[-1][1]+_g)
     else: _merged.append((_si,_g))
 groups=_merged
@@ -128,14 +135,14 @@ from PIL import ImageFont
 CAP_FONT=94
 for _sz in range(94,59,-2):
     CAP_FONT=_sz
-    _f=ImageFont.truetype(os.path.join(ROOT,"assets/fonts/Inter-Bold.ttf"),_sz)
-    if max(_f.getlength(" ".join(x["w"].strip(".,?!") for x in g)) for _,g in groups)<=770:
+    _f=ImageFont.truetype(os.path.join(ROOT,"assets/fonts",_FONT_FILE),_sz)
+    if max(_f.getlength(" ".join(x["w"].strip(".,?!;؟،؛").lstrip("-") for x in g)) for _,g in groups)<=770:
         break
 print("caption_font",CAP_FONT,flush=True)
 ass=["[Script Info]","ScriptType: v4.00+",f"PlayResX: {W}",f"PlayResY: {H}","WrapStyle: 2","",
 "[V4+ Styles]",
 "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-f"Style: Cap,Inter,{CAP_FONT},&H0000D7FF,&H00FFFFFF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,6,2,1,90,220,580,1","",
+f"Style: Cap,{'Noto Sans Arabic' if _LANG=='ar' else 'Inter'},{CAP_FONT},&H0000D7FF,&H00FFFFFF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,6,2,{2 if _LANG=='ar' else 1},90,{90 if _LANG=='ar' else 220},580,1","",
 "[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 cap_info=[]; _prev_end=-1.0
 for gi,(si,g) in enumerate(groups):
@@ -147,7 +154,7 @@ for gi,(si,g) in enumerate(groups):
     parts=[]
     for wi,w in enumerate(g):
         wend=g[wi+1]["start"] if wi+1<len(g) else end
-        parts.append("{\\kf%d}%s"%(max(1,int(round((wend-w["start"])*100))),w["w"].strip(".,?!")))
+        parts.append("{\\kf%d}%s"%(max(1,int(round((wend-w["start"])*100))),w["w"].strip(".,?!;؟،؛").lstrip("-")))
     _prev_end=end
     ass.append(f"Dialogue: 0,{ts(start)},{ts(end)},Cap,,0,0,0,,{' '.join(parts)}")
     cap_info.append([si,round(start,2),round(end,2)," ".join(x["w"] for x in g)])
@@ -185,7 +192,7 @@ for f in range(nframes):
         sx=np.clip(xx.astype(np.int32)+dx,0,W-1); sy=np.clip(yy.astype(np.int32)+dy,0,H-1)
         shifted=frame[sy,sx]; sm=(L["soup"]*0.85)[...,None]
         frame=frame*(1-sm)+shifted*sm
-        if sh["hud"]=="vortex":
+        if sh["hud"] in ("vortex","stir_swirl"):
             cx,cy=L["centroid"]; ang=math.radians(p*28); ca,sa=math.cos(ang),math.sin(ang)
             rx_=xx-cx; ry_=(yy-cy)*1.35
             srcx=np.clip((cx+rx_*ca+ry_*sa).astype(np.int32),0,W-1)
@@ -203,10 +210,14 @@ for f in range(nframes):
     if f%150==0: print("frame",f,"/",nframes,flush=True)
 ff.stdin.close(); ff.wait(); print("video_raw rc",ff.returncode)
 
-meta={"slug":job["slug"],"total":TOTAL,"intervals":INTERVALS,"captions":cap_info,"mad_samples":mad,
+meta={"slug":job["slug"],"lang":job.get("lang","en"),"total":TOTAL,"intervals":INTERVALS,"captions":cap_info,"mad_samples":mad,
  "hero_w":{k[0]:round(v["hero_w"],3) for k,v in layers.items()},
  "hero_bbox":{k[0]:[round(x,3) for x in v["hero_bbox"]] for k,v in layers.items()},
  "caption_font":CAP_FONT,
+ "shots_seq":[{"image":(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["image"],
+   "base_asset":(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img).get("base_asset",(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["image"]),
+   "dhash":layers[((SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["image"],tuple((SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["crop"]))]["dhash"],
+   "hud":(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img).get("hud","none")} for i in range(len(INTERVALS))],
  "voice":{k:V[k] for k in ("total","words_count","wpm_gross","wer","pivot_missing","speed","voice")}}
 json.dump(meta,open(os.path.join(outdir,"build_meta.json"),"w"),indent=1)
 

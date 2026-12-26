@@ -31,11 +31,22 @@ caps=meta["captions"]; gap_ok=True
 for i in range(len(caps)-1):
     if caps[i+1][1]-caps[i][2]<0.039: gap_ok=False
 cross=any(caps[i][2]>meta["intervals"][caps[i][0]][1]-0.039 for i in range(len(caps)))
-_bad_glyph=sorted({ch for c in caps for ch in c[3] if not (32<=ord(ch)<=126)})
+_ar=meta.get("lang")=="ar"
+_bad_glyph=sorted({ch for c in caps for ch in c[3] if not (32<=ord(ch)<=126 or (_ar and 0x0600<=ord(ch)<=0x06FF))})
 checks.append(("6 captions edges/gap/glyph",gap_ok and not cross and not _bad_glyph and meta.get('caption_font',94)<=94,f"groups={len(caps)} gap_ok={gap_ok} cross_cut={cross} bad_glyph={_bad_glyph} margins90/220/580 font{meta.get('caption_font',86)}"))
 hero=meta["hero_w"]; mid=list(hero.values())
-checks.append(("7 middle-shot variety/hero",len(set(hero.keys()))>=10 and min(mid)>=0.65,
-  f"unique={len(hero)} hero_w_min={min(mid)}"))
+seq=meta.get("shots_seq",[])
+uniq_raw=len({x["base_asset"] for x in seq[:-1]}) if seq else len(set(hero.keys()))
+# final->loop tail pair excluded: stay-on-final loop (Gemini metal 2026-12-26) is continuation, not a cut; merged<=3.5 still caps it
+adj_same=[(i,seq[i]["base_asset"]) for i in range(len(seq)-2) if seq[i]["base_asset"]==seq[i+1]["base_asset"]]
+adj_dh=[(i,bin(int(seq[i]["dhash"],16)^int(seq[i+1]["dhash"],16)).count("1")) for i in range(len(seq)-2)
+        if bin(int(seq[i]["dhash"],16)^int(seq[i+1]["dhash"],16)).count("1")<=6]
+merged=[]; _run=0
+for i,(a,b) in enumerate(meta["intervals"]):
+    _run=_run+(b-a) if i and seq and seq[i]["base_asset"]==seq[i-1]["base_asset"] else (b-a)
+    merged.append(round(_run,2))
+checks.append(("7 variety/hero/adjacent/dHash/merged",uniq_raw>=10 and min(mid)>=0.65 and not adj_same and not adj_dh and max(merged)<=3.5,
+  f"unique_raw={uniq_raw} hero_w_min={min(mid)} adj_same={adj_same} adj_dhash_le6={adj_dh} merged_max={max(merged)}"))
 hook=os.path.join(outdir,"hook_micro.mp4")
 hb=meta.get("hero_bbox",{}); bottoms={k:v[3] for k,v in hb.items()}
 checks.append(("8 hook micro 2.5s hero>=65%",os.path.exists(hook) and list(hero.values())[0]>=0.65,

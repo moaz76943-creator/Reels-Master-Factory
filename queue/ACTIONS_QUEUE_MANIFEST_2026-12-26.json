@@ -1,0 +1,300 @@
+{
+ "queue": "reels-auto-publisher",
+ "route": "GitHub Actions only; no direct agent upload/scheduling; no secrets in repo",
+ "slots": [
+  "12:00",
+  "20:00"
+ ],
+ "timezone": "Asia/Amman",
+ "status": "ready_for_actions_pending_platform_secrets",
+ "rule": "Gemini >=85 zero Sev0 + independent audio verified; one reel to one YouTube channel (target_channel); dedup topic_key+sha256 vs published_log before upload; same reel may cross-post other platforms on matching CH slot, never two accounts same platform",
+ "items": [
+  {
+   "slug": "golden_v1_microwave_bowl",
+   "file": "queue/smart-glimpse-daily/golden_v1_microwave_bowl.mp4",
+   "metadata": "queue/smart-glimpse-daily/golden_v1_microwave_bowl.metadata.json",
+   "sha256": "67bd42699219cc1c22ee23d21a3cd5ac703354955f2966b42e7a8fea1835f118",
+   "topic_key": "microwave_bowl_soup",
+   "target_channel": {
+    "id": "CH10",
+    "handle": "smartglimpse.shorts",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "microwave_bowl_soup",
+    "sha256": "67bd42699219cc1c22ee23d21a3cd5ac703354955f2966b42e7a8fea1835f118",
+    "rule": "one reel to one YouTube channel only; check published_log topic+sha256 before render/upload"
+   },
+   "gemini_score": 93,
+   "sev0": 0,
+   "approval": "approved_gemini_conditional_audio_verified",
+   "audio": {
+    "method": "independent faster-whisper base.en int8 on 16kHz mono extract + ffmpeg ebur128 peak=true",
+    "wer": 0.0,
+    "pivot_missing": [],
+    "lufs_i": -14.4,
+    "true_peak_dbtp": -1.5,
+    "lra": 4.0,
+    "duration_s": 27.6,
+    "wpm": 160.9,
+    "foley": "Kenney CC0 select_001.ogg at cuts, -20dB",
+    "music": "none: Kokoro voice + CC0 Foley only",
+    "verdict": "PASS LUFS -14+-0.5, TP<=-1, LRA 3.5-7, WER<=2% pivot 100%"
+   }
+  },
+  {
+   "slug": "crystallized_honey_not_spoiled",
+   "file": "queue/smart-glimpse-daily/crystallized_honey_not_spoiled.mp4",
+   "metadata": "queue/smart-glimpse-daily/crystallized_honey_not_spoiled.metadata.json",
+   "sha256": "ca0ff65d6c9b02585e48ab9fb4c5b21b69e9c6eb57ad06afd10256ec7989e269",
+   "topic_key": "crystallized_honey_not_spoiled",
+   "target_channel": {
+    "id": "CH3",
+    "handle": "deepfocus7547",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 87,
+   "sev0": 0,
+   "approval": "approved_gemini_87_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS clean synced + ASR WER0 I=-14.4 TP=-1.5 LRA=4.2 dur=28.48"
+   }
+  },
+  {
+   "slug": "metal_ice_melts_faster",
+   "file": "queue/smart-glimpse-daily/metal_ice_melts_faster.mp4",
+   "metadata": "queue/smart-glimpse-daily/metal_ice_melts_faster.metadata.json",
+   "sha256": "5d0d27d11cdfd3a9e2a4d8430fe0f47fb4459a37938dc6f1b34f5a24d835b798",
+   "topic_key": "metal_ice_melts_faster",
+   "target_channel": {
+    "id": "CH8",
+    "handle": "whyithappensclips",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 85,
+   "sev0": 0,
+   "approval": "approved_gemini_85_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS clean synced + ASR WER0 I=-14.2 TP=-1.6 LRA=4.0 dur=27.77"
+   }
+  },
+  {
+   "slug": "fridge_makes_bread_stale",
+   "file": "queue/smart-glimpse-daily/fridge_makes_bread_stale.mp4",
+   "metadata": "queue/smart-glimpse-daily/fridge_makes_bread_stale.metadata.json",
+   "sha256": "cb4f7eb09dcd3e07a1b60fc0b2f149285b5c4ff25a400d708a9e3be91116759f",
+   "topic_key": "fridge_makes_bread_stale",
+   "target_channel": {
+    "id": "CH5",
+    "handle": "offscriptfacts",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 87,
+   "sev0": 0,
+   "approval": "approved_gemini_87_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS clean synced + ASR WER0 I=-14.4 TP=-1.5 LRA=4.4 dur=28.50"
+   }
+  },
+  {
+   "slug": "paper_bag_ripens_tomatoes",
+   "file": "queue/smart-glimpse-daily/paper_bag_ripens_tomatoes.mp4",
+   "metadata": "queue/smart-glimpse-daily/paper_bag_ripens_tomatoes.metadata.json",
+   "sha256": "fb41942d51d2622f2ba3d21f1f212d80429034743661d7d4c3e18dfe67540131",
+   "topic_key": "paper_bag_ripens_tomatoes",
+   "target_channel": {
+    "id": "CH4",
+    "handle": "learnenglishdaily-m4h",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 89,
+   "sev0": 0,
+   "approval": "approved_gemini_89_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS clean synced zero music + ASR WER0 I=-14.4 TP=-1.6 LRA=4.3"
+   }
+  },
+  {
+   "slug": "balloon_bends_water",
+   "file": "queue/smart-glimpse-daily/balloon_bends_water.mp4",
+   "metadata": "queue/smart-glimpse-daily/balloon_bends_water.metadata.json",
+   "sha256": "3c76a23f6e4cbfde2306f2c45be2f899e881fe7459bf3a7db050c5f4758847d9",
+   "topic_key": "balloon_bends_water",
+   "target_channel": {
+    "id": "CH7",
+    "handle": "curious.every.day.1",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 86,
+   "sev0": 0,
+   "approval": "approved_gemini_86_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS + ASR WER0 I=-14.4 TP=-1.6 LRA=4.2"
+   }
+  },
+  {
+   "slug": "why_cold_glass_sweats",
+   "file": "queue/smart-glimpse-daily/why_cold_glass_sweats.mp4",
+   "metadata": "queue/smart-glimpse-daily/why_cold_glass_sweats.metadata.json",
+   "sha256": "27e019581fc8fd203534394f57dde40fb0e93b9e9ca06eba43cedc2b757d83b6",
+   "topic_key": "cold_glass_condensation",
+   "target_channel": {
+    "id": "CH2",
+    "handle": "offscriptdailyfacts",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "gemini_score": 90,
+   "sev0": 0,
+   "approval": "approved_gemini_90_zero_sev0_audio_heard_pass",
+   "audio": {
+    "verdict": "Gemini heard PASS + ASR WER0 I=-14.3 TP=-1.6 LRA=4.1"
+   }
+  },
+  {
+   "slug": "salt_melts_ice",
+   "file": "queue/smart-glimpse-daily/salt_melts_ice.mp4",
+   "metadata": "queue/smart-glimpse-daily/salt_melts_ice.metadata.json",
+   "sha256": "ce8099dfe512fcc1d90ab87beb6d518feb0b40173f0540d11df5dae15bed23b8",
+   "topic_key": "salt_melts_ice_brine",
+   "target_channel": {
+    "id": "CH9",
+    "handle": "lamha.thakiya",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "salt_melts_ice_brine",
+    "sha256": "ce8099dfe512fcc1d90ab87beb6d518feb0b40173f0540d11df5dae15bed23b8",
+    "rule": "one reel to one YouTube channel CH9; check published_log before upload"
+   },
+   "gemini_score": 86,
+   "sev0": 0,
+   "approval": "approved_gemini_86_zero_sev0_batch_2026-12-26_0937",
+   "audio": {
+    "verdict": "Gemini heard PASS batch 0937; gate I=-14.5 TP=-1.6 LRA=4.4 WER0 pivot100%",
+    "music": "none: Kokoro voice + CC0 Foley only"
+   }
+  },
+  {
+   "slug": "water_drop_stone",
+   "file": "queue/smart-glimpse-daily/water_drop_stone.mp4",
+   "metadata": "queue/smart-glimpse-daily/water_drop_stone.metadata.json",
+   "sha256": "64d81beaa6be147850c3c2bc589563bb6ff6ca449e5b52900b4c5b69e8d87aef",
+   "topic_key": "water_drop_stone_persistence",
+   "target_channel": {
+    "id": "CH1",
+    "handle": "hikmakulyawm",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "water_drop_stone_persistence",
+    "sha256": "64d81beaa6be147850c3c2bc589563bb6ff6ca449e5b52900b4c5b69e8d87aef",
+    "rule": "one reel to one YouTube channel CH1; check published_log before upload"
+   },
+   "gemini_score": 92,
+   "sev0": 0,
+   "approval": "approved_gemini_92_zero_sev0_reapproval_2026-12-26",
+   "audio": {
+    "verdict": "Gemini heard PASS reapproval 2026-12-26; Arabic pronunciation clean after tashkeel; gate I=-13.8 TP=-1.6 LRA=4.0 dur28.68",
+    "music": "none: voice + CC0 Foley only"
+   }
+  },
+  {
+   "slug": "onion_tear_gas",
+   "file": "queue/smart-glimpse-daily/onion_tear_gas.mp4",
+   "metadata": "queue/smart-glimpse-daily/onion_tear_gas.metadata.json",
+   "sha256": "bc937f17857155871558e3ab836c42e0fb4c65faab6894856cc14ac1ab276406",
+   "topic_key": "onion_tear_gas",
+   "target_channel": {
+    "id": "CH8",
+    "handle": "whyithappensclips",
+    "platform": "youtube",
+    "slot": "12:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "onion_tear_gas",
+    "sha256": "bc937f17857155871558e3ab836c42e0fb4c65faab6894856cc14ac1ab276406",
+    "rule": "one reel to one YouTube channel CH8; check published_log before upload"
+   },
+   "gemini_score": 89,
+   "sev0": 0,
+   "approval": "approved_gemini_89_zero_sev0_reapproval_2026-12-26",
+   "audio": {
+    "verdict": "Gemini heard PASS reapproval 2026-12-26; frost only Cold/Chill, HUD removed; gate I=-14.3 TP=-1.6 LRA=4.5 WER0.0137",
+    "music": "none: voice + CC0 Foley only"
+   }
+  },
+  {
+   "slug": "popcorn_pressure_cooker",
+   "file": "queue/smart-glimpse-daily/popcorn_pressure_cooker.mp4",
+   "metadata": "queue/smart-glimpse-daily/popcorn_pressure_cooker.metadata.json",
+   "sha256": "bae5c975a025719a130d925da1485115d5919f896ac9eacff8d553e1de9826db",
+   "topic_key": "popcorn_pressure_cooker",
+   "target_channel": {
+    "id": "CH10",
+    "handle": "smartglimpse.shorts",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "popcorn_pressure_cooker",
+    "sha256": "bae5c975a025719a130d925da1485115d5919f896ac9eacff8d553e1de9826db",
+    "rule": "one reel to one YouTube channel CH10; check published_log before upload"
+   },
+   "gemini_score": 93,
+   "sev0": 0,
+   "approval": "approved_gemini_93_zero_sev0_reapproval_2026-12-26",
+   "audio": {
+    "verdict": "Gemini heard PASS reapproval 2026-12-26; intact kernels until burst, HUD removed; gate I=-14.3 TP=-1.6 LRA=4.2 WER0",
+    "music": "none: voice + CC0 Foley only"
+   }
+  },
+  {
+   "slug": "strong_words_not_very_good",
+   "file": "queue/smart-glimpse-daily/strong_words_not_very_good.mp4",
+   "metadata": "queue/smart-glimpse-daily/strong_words_not_very_good.metadata.json",
+   "sha256": "6cc78d340f861e972cd29ca493c3cd421d1e55688260a2e88abf2e6034f618eb",
+   "topic_key": "strong_words_not_very_good",
+   "target_channel": {
+    "id": "CH4",
+    "handle": "learnenglishdaily-m4h",
+    "platform": "youtube",
+    "slot": "20:00",
+    "timezone": "Asia/Amman"
+   },
+   "dedup": {
+    "topic_key": "strong_words_not_very_good",
+    "sha256": "6cc78d340f861e972cd29ca493c3cd421d1e55688260a2e88abf2e6034f618eb",
+    "rule": "one reel to one YouTube channel CH4; check published_log before upload"
+   },
+   "gemini_score": 91,
+   "sev0": 0,
+   "approval": "approved_gemini_91_zero_sev0_reapproval_2026-12-26",
+   "audio": {
+    "verdict": "Gemini heard PASS 11:53-11:56 reapproval; balloon/people gone, verb stems clean zero /ju:s/; gate I=-14.2 TP=-1.5 LRA=4.4 WER0 dur29.48",
+    "music": "none: Kokoro voice + CC0 Foley only"
+   }
+  }
+ ],
+ "excluded": [],
+ "updated": "2026-12-26T11:56+03:00 strong_words91 CH4 APPROVE added; approved items=12 (all 4 reapproval batch approved: water92 CH1, onion89 CH8, popcorn93 CH10, strong91 CH4)"
+}
