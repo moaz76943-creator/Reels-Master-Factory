@@ -65,6 +65,10 @@ for sh in SHOTS+[loop_img]:
     key=(sh["image"],tuple(sh["crop"]))
     if key in layers: continue
     base=crop_resize(Image.open(os.path.join(imgdir,sh["image"])).convert("RGB"),sh["crop"])
+    if job.get("target_channel") in ("CH3","CH4"):
+        _a=np.asarray(base).astype(np.float32); _lum=_a.mean(axis=2,keepdims=True)
+        _light=np.zeros_like(_a); _light[...,0]=238; _light[...,1]=242; _light[...,2]=248
+        _w=np.clip((70-_lum)/70,0,1)*0.92; base=Image.fromarray(np.clip(_a*(1-_w)+_light*_w,0,255).astype(np.uint8))
     small=base.resize((540,960),Image.LANCZOS)
     mask=remove(small,session=session,only_mask=True).resize((W,H),Image.LANCZOS)
     mask=mask.filter(ImageFilter.GaussianBlur(radius=3))
@@ -130,6 +134,11 @@ for _si,_g in groups:
         _merged[-1]=(_si,_merged[-1][1]+_g)
     else: _merged.append((_si,_g))
 groups=_merged
+_orph=[]
+for _si,_g in groups:
+    if len(_g)==1 and _orph and _orph[-1][0]==_si and _capw(_orph[-1][1]+_g)<=860: _orph[-1]=(_si,_orph[-1][1]+_g)
+    else: _orph.append((_si,_g))
+groups=_orph
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 from PIL import ImageFont
 CAP_FONT=94
@@ -142,7 +151,7 @@ print("caption_font",CAP_FONT,flush=True)
 ass=["[Script Info]","ScriptType: v4.00+",f"PlayResX: {W}",f"PlayResY: {H}","WrapStyle: 2","",
 "[V4+ Styles]",
 "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding",
-f"Style: Cap,{'Noto Sans Arabic' if _LANG=='ar' else 'Inter'},{CAP_FONT},&H0000D7FF,&H00FFFFFF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,6,2,{2 if _LANG=='ar' else 1},90,{90 if _LANG=='ar' else 220},580,1","",
+f"Style: Cap,{'Noto Sans Arabic' if _LANG=='ar' else 'Inter'},{CAP_FONT},&H0000D7FF,&H00FFFFFF,&H00000000,&HFF000000,-1,0,0,0,100,100,0,0,1,6,2,2,90,90,580,1","",
 "[Events]","Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"]
 cap_info=[]; _prev_end=-1.0
 for gi,(si,g) in enumerate(groups):
@@ -176,7 +185,7 @@ for f in range(nframes):
     sh=SHOTS[SHOT_OF[si]] if SHOT_OF[si]>=0 else loop_img
     L=layers[(sh["image"],tuple(sh["crop"]))]; base=L["base"]
     a,b=INTERVALS[si]; p=min(1,(t-a)/max(b-a,1e-6)); loop=(si==len(INTERVALS)-1)
-    scale=1.0 if loop else 1.0+0.07*ease(p)
+    scale=(1.0 if loop else 1.0+0.07*ease(p))*(1.0+0.12*(1-ease(min(1,t/2.0))) if t<2.0 else 1.0)
     fg_img=base.resize((int(W*scale),int(H*scale)),Image.LANCZOS)
     x=(fg_img.width-W)//2+(0 if loop else int(18*ease(p))-9)
     y=int((fg_img.height-H)*0.62)
@@ -218,7 +227,7 @@ meta={"slug":job["slug"],"lang":job.get("lang","en"),"total":TOTAL,"intervals":I
    "base_asset":(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img).get("base_asset",(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["image"]),
    "dhash":layers[((SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["image"],tuple((SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img)["crop"]))]["dhash"],
    "hud":(SHOTS[SHOT_OF[i]] if SHOT_OF[i]>=0 else loop_img).get("hud","none")} for i in range(len(INTERVALS))],
- "voice":{k:V[k] for k in ("total","words_count","wpm_gross","wer","pivot_missing","speed","voice")}}
+ "quality_lock":{"caption_alignment":2,"caption_margins":[90,90],"decorative_percent_hud":False,"light_bg_ch3_ch4":job.get("target_channel") in ("CH3","CH4"),"foley_grid_s":3.5,"hook_shock_s":2.0},"voice":{k:V[k] for k in ("total","words_count","wpm_gross","wer","pivot_missing","speed","voice")}}
 json.dump(meta,open(os.path.join(outdir,"build_meta.json"),"w"),indent=1)
 
 if hook_only:
@@ -233,7 +242,7 @@ if hook_only:
 sfx=os.path.join(ROOT,job["sfx"]["file"])
 inputs=["-i",raw,"-i",os.path.join(outdir,"voice.wav")]
 filters=[]; labels=[]
-cut_times=[c for c in cuts[1:-2]]
+cut_times=sorted(set([round(c,2) for c in cuts[1:-2]]+[round(1.75+3.5*i,2) for i in range(int(TOTAL//3.5)) if 1.75+3.5*i<TOTAL-0.5]))
 for i,ct in enumerate(cut_times):
     inputs+=["-i",sfx]
     filters.append(f"[{i+2}:a]adelay={int(ct*1000)}|{int(ct*1000)},volume={job['sfx']['gain_db']}dB[s{i}]")

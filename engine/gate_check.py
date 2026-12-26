@@ -9,6 +9,8 @@ probe=subprocess.run(["ffprobe","-v","error","-show_entries","format=duration,bi
   "-of","json",final],capture_output=True,text=True).stdout
 P=json.loads(probe); dur=float(P["format"]["duration"]); br=int(P["format"]["bit_rate"])//1000
 checks=[]
+_q=meta.get("quality_lock",{})
+checks.append(("0 quality_lock centered/no-%HUD/foley3.5/hook2s",_q.get("caption_alignment")==2 and _q.get("decorative_percent_hud") is False and _q.get("foley_grid_s")==3.5 and _q.get("hook_shock_s")==2.0,str(_q)))
 checks.append(("1 bitrate>=2200k",br>=2200,f"{br}k"))
 fr=run(["ffmpeg","-i",final,"-vf","freezedetect=n=-60dB:d=0.5","-an","-f","null","-"])
 bl=run(["ffmpeg","-i",final,"-vf","blackdetect=d=0.2:pix_th=0.10","-an","-f","null","-"])
