@@ -224,3 +224,7 @@ A complete encoded orbit review revealed seven low-change windows despite sample
 The full export needed ONNX Runtime metadata missing from the original installer. The visual doctor could select a different Chrome. Use live-engine/muse.py, pinned browser checks and a fresh review directory after runtime changes.\n\n## ISSUE-DOT-05 — stale checksums and zero duration speech
 
 Regenerate reviewed manifest entries when source changes. A word with zero duration must be remeasured from a matching local speech window, never padded.\n
+
+## ISSUE-DOT-06 — silent studies and stale review receipts
+
+Require an observed spoken hook with local decoding. Check master and mobile digests against the original job receipts before accepting the technical review.

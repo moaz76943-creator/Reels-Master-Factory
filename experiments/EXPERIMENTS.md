@@ -43,3 +43,7 @@ Two local 30 s orbit renders, 1080×1920 at 30 fps. FFmpeg freezedetect at -50 d
 Validated a local subset of 8 bootstrap and 17 studio tests, GiveMotion inventory 136/136 and both private fixture archive hashes. Missing runtime stopped the local probe before rendering. No release or publication approval.\n\n## DOT-05 — clean CPU replay (2027-01-01)
 
 Two exact silent references and one 766-frame full visual replay matched the originals. Re-synthesis changed waveform bytes. The independent local AAC check matched all 83 words within 180 ms after measured window alignment. No publishing or automatic approval.\n
+
+## DOT-06 — scene atlas and motion trials (2027-01-01)
+
+C019 passed 14 local tests and three 90-frame silent studies. A separate 068 replay passed the receipt check. Spoken C019 and full editing remain pending. No release.

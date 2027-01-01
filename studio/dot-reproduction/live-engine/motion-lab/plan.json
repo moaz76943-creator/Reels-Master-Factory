@@ -1,0 +1,131 @@
+{
+  "repository": "Reels-Master-Factory",
+  "topic": "C019",
+  "template": "section",
+  "script_sha256": "f40967eb52e190f5aa491a18b5fd9c4c58da50f5520f43b5c133bbcbbe5547aa",
+  "duration_s": 26,
+  "controls": {
+    "panes": 2,
+    "sealed": true,
+    "absolute_savings": false
+  },
+  "hooks": [
+    "واجهة تتفكك إلى لوحين",
+    "فجوة تنكمش من عرض كبير",
+    "عدسة تتبع المسافة بين السطحين"
+  ],
+  "beats": [
+    {
+      "start_s": 0,
+      "end_s": 2,
+      "composition_id": "رسم مقطعي",
+      "source_id": "واجهة تنقسم",
+      "observable_event": "يتباعد اللوحان وينكشف الفراغ",
+      "visual_state": "طبقتان واضحتان في أول ثانية",
+      "event_type": "comparison",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — طبقتان واضحتان في أول ثانية",
+      "transition": "مطابقة حافة الزجاج"
+    },
+    {
+      "start_s": 2,
+      "end_s": 4.6,
+      "composition_id": "مقطع جانبي",
+      "source_id": "لوح منفرد",
+      "observable_event": "يمر وهج رمزي من الدافئ للبارد",
+      "visual_state": "اتجاه واحد دون مقياس رقمي",
+      "event_type": "material_detail",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — اتجاه واحد دون مقياس رقمي",
+      "transition": "تبقى الحافة اليسرى في مكانها"
+    },
+    {
+      "start_s": 4.6,
+      "end_s": 7.2,
+      "composition_id": "واجهة منقسمة",
+      "source_id": "لوح مقابل لوحين",
+      "observable_event": "ينزلق اللوح الثاني حتى تظهر الحجرة",
+      "visual_state": "نفس زاوية الكاميرا والإطار",
+      "event_type": "physical_change",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — نفس زاوية الكاميرا والإطار",
+      "transition": "تكبير الفاصل"
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 9.8,
+      "composition_id": "ماكرو حافة",
+      "source_id": "الفاصل",
+      "observable_event": "يكتمل شريط الإغلاق حول الحجرة",
+      "visual_state": "المساحة محصورة وليست فتحة تهوية",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — المساحة محصورة وليست فتحة تهوية",
+      "transition": "تتبع حدود الشريط"
+    },
+    {
+      "start_s": 9.8,
+      "end_s": 12.4,
+      "composition_id": "داخل المقطع",
+      "source_id": "الغاز",
+      "observable_event": "تتحرك علامات متفرقة داخل الحيز",
+      "visual_state": "تمييز التوضيح عن القياس",
+      "event_type": "material_detail",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — تمييز التوضيح عن القياس",
+      "transition": "كشف متزامن للمقطعين"
+    },
+    {
+      "start_s": 12.4,
+      "end_s": 15,
+      "composition_id": "مقارنة جنبًا لجنب",
+      "source_id": "انتقال الحرارة",
+      "observable_event": "يتباطأ انتشار الوهج في نموذج الفجوة",
+      "visual_state": "يبقى انتقال رمزي ولا يختفي",
+      "event_type": "mechanism_reveal",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — يبقى انتقال رمزي ولا يختفي",
+      "transition": "مسح بطبقة رقيقة"
+    },
+    {
+      "start_s": 15,
+      "end_s": 17.6,
+      "composition_id": "سطح مائل",
+      "source_id": "الطلاء",
+      "observable_event": "تظهر طبقة رقيقة ويتغير انعكاسها",
+      "visual_state": "يُفصل أثر الطلاء عن عدد الألواح",
+      "event_type": "result",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — يُفصل أثر الطلاء عن عدد الألواح",
+      "transition": "انزلاق نحو الزاوية"
+    },
+    {
+      "start_s": 17.6,
+      "end_s": 20.2,
+      "composition_id": "تفصيل زاوية",
+      "source_id": "الإطار",
+      "observable_event": "يدخل الإطار محيطًا بالزجاج",
+      "visual_state": "رؤية خط التقاء المادتين",
+      "event_type": "comparison",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — رؤية خط التقاء المادتين",
+      "transition": "تراجع إلى الواجهة"
+    },
+    {
+      "start_s": 20.2,
+      "end_s": 23,
+      "composition_id": "تجميع",
+      "source_id": "النافذة كاملة",
+      "observable_event": "تعود الطبقات لمواضعها وتظهر بطاقة الأداء",
+      "visual_state": "التقييم يخص الوحدة كاملة",
+      "event_type": "physical_change",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — التقييم يخص الوحدة كاملة",
+      "transition": "مطابقة محيط النافذة"
+    },
+    {
+      "start_s": 23,
+      "end_s": 26,
+      "composition_id": "واجهتان كاملتان",
+      "source_id": "قرار المقارنة",
+      "observable_event": "يتحول التركيز من عدد الألواح إلى بيانات الأداء",
+      "visual_state": "لا نسبة توفير مفترضة",
+      "event_type": "result",
+      "evidence_probe": "قارن بداية اللقطة بنهايتها وتحقق من الآتي — لا نسبة توفير مفترضة",
+      "transition": "خاتمة على الفجوة"
+    }
+  ],
+  "status": "DRAFT",
+  "publish": false
+}
