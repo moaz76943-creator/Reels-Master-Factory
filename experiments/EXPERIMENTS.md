@@ -37,3 +37,7 @@ Compared 16 frames at 30 fps starting at 4.2, 6, 8.33 and 9.23 seconds for orbit
 
 ## EXP-STUDIO-03 — encoded motion and track alignment
 Two local 30 s orbit renders, 1080×1920 at 30 fps. FFmpeg freezedetect at -50 dB for 0.5 s reported seven starts before and zero after emphasis changes. The final export had 900 frames, aligned AAC and video at 0–30 s, -14.1 LUFS and -1.0 dBTP. Effects only. No narrator, audience measurement or release approval. Moved the diameter cue to 1.95 s. Checked built-in caption characters against Noto Kufi Arabic Bold. Reject silent or truncated PCM takes before effects and mismatched reused pictures. Nine local studio tests passed.
+
+## DOT-04 — 2027-01-01
+
+Validated a local subset of 8 bootstrap and 17 studio tests, GiveMotion inventory 136/136 and both private fixture archive hashes. Missing runtime stopped the local probe before rendering. No release or publication approval.

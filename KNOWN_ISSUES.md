@@ -218,3 +218,7 @@ The gold diameter originally began at 3.6 s, after the opening question. Begin a
 
 ## ISSUE-STUDIO-03 — sampled motion missed dim movement, punctuation missing on fallback font
 A complete encoded orbit review revealed seven low-change windows despite sampled motion checks. Stronger focus on the tracked ball, visible secondary motion and a larger glow removed these flags in the tested export. Noto Kufi Arabic Bold lacked U+0021 and U+2026. Rephrased the affected captions. Verify again after changing fonts or encoding.
+
+## ISSUE-DOT-04 — runtime drift before review
+
+The full export needed ONNX Runtime metadata missing from the original installer. The visual doctor could select a different Chrome. Use live-engine/muse.py, pinned browser checks and a fresh review directory after runtime changes.
